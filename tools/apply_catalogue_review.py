@@ -134,6 +134,54 @@ def check_scope(conn, manifest, *, applied):
         raise ValueError("Scope does not match stage")
 
 
+def confirmed_exclusion(value, confirmation, readings):
+    """Check a manually scoped animal-free statement against both reviewers' quotations."""
+    field = confirmation.get("field")
+    quote = confirmation.get("quote")
+    text = value["product"].get(field)
+    if (
+        len(readings) != 2
+        or not isinstance(text, str)
+        or not isinstance(quote, str)
+        or "animal" not in quote.lower()
+    ):
+        return False
+    if field in value.get("manufacturer_websites", {}):
+        if (
+            text != quote
+            or not re.search(
+                r"\b(?:animal[ -](?:(?:by[ -]?)?products?|derived|free)|derived from animals?|"
+                r"ingredients derived from animal|non[ -]animal)\b",
+                quote,
+                re.I,
+            )
+            or re.search(r"\b(?:not animal[ -]free|(?:may|could) (?:also )?contain)\b", quote, re.I)
+        ):
+            return False
+    elif field in ("features", "detailed_description", "brand_marketing", "further_description"):
+        # Product information can carry the supplier's own explicit exclusion.
+        # Keep the full sentence or feature, including any qualifications.
+        if (
+            quote not in re.split(r"(?<=[.!?])\s+", text)
+            or not re.search(
+                r"\b(?:no animal[ -]derived ingredients|only non-animal[ -]derived ingredients|animal[ -]free)\b",
+                quote,
+                re.I,
+            )
+            or re.search(r"\b(?:not|except|unless|only some|may contain)\b", quote, re.I)
+        ):
+            return False
+    else:
+        return False
+    return all(
+        any(
+            q["field"] == field and "animal" in q["quote"].lower() and (q["quote"] in quote or quote in q["quote"])
+            for q in reading["support"]
+        )
+        for reading in readings
+    )
+
+
 def proposed(value, result, previous, correction=None, confirmation=None):
     """Supervisory holds may withhold a label but can never create a positive."""
     validate_result(value, result)
@@ -147,7 +195,6 @@ def proposed(value, result, previous, correction=None, confirmation=None):
     # the word vegan. Require an individual review of the entire quoted
     # statement and its scope, in addition to both independent readings.
     if confirmation is not None:
-        field = confirmation.get("field")
         if (
             set(confirmation) != {"context_hash", "field", "quote", "rationale"}
             or correction is not None
@@ -155,13 +202,7 @@ def proposed(value, result, previous, correction=None, confirmation=None):
             or (status, reason) != ("vegan", "manufacturer")
             or confirmation["context_hash"] != policy.digest(value)
             or not confirmation["rationale"].strip()
-            or field not in value.get("manufacturer_websites", {})
-            or value["product"].get(field) != confirmation["quote"]
-            or "animal" not in confirmation["quote"].lower()
-            or not all(
-                any(q["field"] == field and "animal" in q["quote"].lower() for q in reading["support"])
-                for reading in chosen
-            )
+            or not confirmed_exclusion(value, confirmation, chosen)
         ):
             raise ValueError(f"Invalid manufacturer confirmation: {pid}")
         rationale = confirmation["rationale"]

@@ -263,6 +263,32 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "confirmation"):
             app.proposed(value, result, None, confirmation=confirmation)
 
+    def test_supplier_exclusion_requires_full_sentence_and_two_matching_references(self):
+        value = self.value
+        field = "detailed_description"
+        quote = "This product contains no animal-derived ingredients."
+        value["product"][field] = "A description. " + quote
+        check = dict(field=field, quote=quote)
+        readings = [
+            dict(support=[dict(field=field, quote="no animal-derived ingredients.")]),
+            dict(support=[dict(field=field, quote=quote)]),
+        ]
+        self.assertTrue(app.confirmed_exclusion(value, check, readings))
+        self.assertFalse(app.confirmed_exclusion(value, check, readings[:1]))
+        self.assertFalse(app.confirmed_exclusion(value, check, [readings[0], dict(support=[])]))
+        for text in ("It is not animal free.", "Animal free except for the topping.", "Not tested on animals."):
+            value["product"][field] = text
+            cited = dict(support=[dict(field=field, quote=text)])
+            for fragment in (text, "animal free"):
+                self.assertFalse(app.confirmed_exclusion(value, dict(field=field, quote=fragment), [cited, cited]))
+
+        field = "website_s1234567890"
+        value["manufacturer_websites"] = {field: {"scope": "This item"}}
+        for text in ("Not tested on animals.", "It is not animal free.", "Could contain animal products."):
+            value["product"][field] = text
+            check = dict(field=field, quote=text)
+            self.assertFalse(app.confirmed_exclusion(value, check, [dict(support=[check])] * 2))
+
     def test_default_export_matches_receipt_not_last_modified_database(self):
         self.activate()
         self.activate(True)
