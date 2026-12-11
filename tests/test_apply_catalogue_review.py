@@ -324,3 +324,84 @@ class CandidateTests(unittest.TestCase):
             app.reviewed_safety.validate_review(db, finding)
             self.assertEqual(finding["support"], [{"field": "name", "quote": "Chicken"}])
             self.assertEqual(finding["status"], "nonvegan")
+
+    def add_website_review(self, cite_website=True):
+        page = dict(
+            key="apple",
+            title="Apple growers",
+            scope="Plain apples",
+            quote="These apples are suitable for vegans.",
+            url="https://example.org/apples",
+            date="2026-12-11",
+            products={"2": ["Plain apples", None, None]},
+        )
+        prep.freeze(self.db, self.root, [page], supplement=True)
+        directory = self.root / "supplement"
+        folder = directory / "passes" / "00000"
+        folder.mkdir(parents=True)
+        with closing(runner.connect(directory)) as queue, queue:
+            rows = queue.execute("SELECT id,context_json FROM products").fetchall()
+            self.assertEqual([pid for pid, _ in rows], ["2"])
+            value = json.loads(rows[0][1])
+            self.assertEqual(value["product"]["website_apple"], page["quote"])
+            self.assertNotIn("result_json", value)
+            self.assertNotIn("vegan_status", value["product"])
+            result = json.loads(json.dumps(self.result))
+            for decision in [result["decision"], *result["primary"]]:
+                decision["reason"] = "manufacturer"
+                if cite_website:
+                    decision["support"] = [dict(field="website_apple", quote=page["quote"])]
+            result["call_ids"] = ["c", "d"]
+            queue.execute("UPDATE products SET result_json=? WHERE id='2'", (policy.encoded(result),))
+            binding = policy.digest(
+                dict(
+                    version=runner.VERSION,
+                    prompt=runner.PROMPT + policy.encoded([value]),
+                    model=runner.PRIMARY[0],
+                    effort=runner.PRIMARY[1],
+                )
+            )
+            for stage, cid in enumerate(result["call_ids"], 1):
+                for path in self.passes.glob(f"primary-{stage}.attempts*.jsonl"):
+                    record = json.loads(path.read_text())
+                    record.update(call_id=cid, product_ids=["2"], context_hash=binding)
+                    if "events" in record:
+                        record["events"][0]["thread_id"] = cid
+                        payload = {"decisions": [result["decision"]]}
+                        record.update(parsed_response=payload, raw_response=policy.encoded(payload))
+                    (folder / path.name).write_text(policy.encoded(record) + "\n")
+        return folder
+
+    def test_new_evidence_is_scoped_independent_and_both_readings_survive(self):
+        self.add_website_review()
+        self.activate()
+        self.activate(True)
+        self.assertEqual(self.export()["MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS"], ["2"])
+        with closing(prep.readonly(self.fresh)) as db:
+            raw = db.execute(
+                "SELECT evidence_json FROM product_vegan_classification_audit WHERE product_id='2'"
+            ).fetchone()[0]
+            value = json.loads(raw)
+            self.assertEqual(value["initial"]["readings"], self.result)
+            self.assertNotEqual(value["initial"]["context_hash"], value["context_hash"])
+            self.assertEqual(value["readings"]["call_ids"], ["c", "d"])
+
+    def test_no_reused_supplier_sessions_or_sites(self):
+        folder = self.add_website_review()
+        path = folder / "primary-1.attempts.jsonl"
+        row = json.loads(path.read_text())
+        row["events"][0]["thread_id"] = "b"
+        path.write_text(json.dumps(row))
+        with self.assertRaisesRegex(ValueError, "independent session"):
+            self.activate()
+        old = {"2": {"website_abc": {"url": "https://example.org/apples"}}}
+        with self.assertRaisesRegex(ValueError, "Duplicate manufacturer"):
+            prep.combined_sources(old, {"2": {"new": old["2"]["website_abc"]}})
+        with self.assertRaisesRegex(ValueError, "Missing new"):
+            prep.combined_sources(old, {})
+
+    def test_new_evidence_cannot_be_used_to_bypass_missing_claim(self):
+        self.add_website_review(cite_website=False)
+        self.activate()
+        self.activate(True)
+        self.assertNotIn("2", set().union(*self.export().values()))

@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fcntl
 import gzip
 import hashlib
 import json
 import re
 import sqlite3
 from collections import Counter
-from contextlib import closing
+from contextlib import ExitStack, closing
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -30,10 +31,11 @@ ROLES = {
 }
 
 
-def check_attempts(root):
+def check_attempts(root, threads=None):
     """Check role, model, isolation, quota and retained response for every attempt."""
     finished = {}
-    threads = set()
+    if threads is None:
+        threads = set()
     admissions = {}
     for path in (root / "passes").glob("*/*.admissions.jsonl"):
         for line in path.read_text().splitlines():
@@ -234,7 +236,7 @@ def safety_finding(conn, pid, final, result, hold, completed):
     return record
 
 
-def check_selection(fresh, review, root, manifest):
+def check_selection(fresh, review, root, manifest, parent=None):
     frozen = json.loads((root / "manifest.json").read_text())
     evidence = json.loads((root / "sources.json").read_text())
     metadata = {k: json.loads(v) for k, v in review.execute("SELECT key,value FROM metadata")}
@@ -249,15 +251,37 @@ def check_selection(fresh, review, root, manifest):
     ):
         raise ValueError("Frozen review contract changed")
     expected = selection(fresh)
+    sources = prep.bind_sources(fresh, evidence)
+    if parent is not None:
+        if frozen.get("parent") != policy.digest(parent):
+            raise ValueError("Mismatched manufacturer review parent")
+        expected = {pid: v for pid, v in expected.items() if pid in sources}
+    elif len(expected) != manifest["reviewed"] or "parent" in frozen:
+        raise ValueError("Wrong initial cohort")
     bindings = [list(r) for r in review.execute("SELECT id,context_hash FROM products ORDER BY id")]
     if (
         [pid for pid, _ in bindings] != list(expected)
         or policy.digest(bindings) != frozen["cohort_hash"]
-        or len(bindings) != manifest["reviewed"]
         or len(bindings) != frozen["cohort"]
     ):
         raise ValueError("Incomplete or changed review cohort")
-    return expected, prep.bind_sources(fresh, evidence), frozen
+    return expected, sources, frozen
+
+
+def additional_readings(fresh, directory, manifest, sources, parent):
+    """Use every result from the additional evidence cohort. Preserve the initial readings."""
+    if not directory.exists():
+        return {}, None
+    with closing(prep.readonly(directory / "review.sqlite")) as db:
+        cohort, extra, frozen = check_selection(fresh, db, directory, manifest, parent)
+        combined = prep.combined_sources(sources, extra)
+        answers = {}
+        for pid, raw, bound, result in db.execute("SELECT id,context_json,context_hash,result_json FROM products"):
+            value = prep.reviewed_context(fresh, pid, cohort[pid][1], combined)
+            if value != json.loads(raw) or policy.digest(value) != bound or not result:
+                raise ValueError(f"Stale or incomplete new evidence: {pid}")
+            answers[pid] = value, bound, json.loads(result), combined[pid], set(extra[pid])
+    return answers, policy.digest(frozen)
 
 
 def update_digest(hasher, pid, final, evidence):
@@ -310,6 +334,7 @@ def validate_activation(conn):
 
 def write_candidates(root, output, fresh, review, manifest, apply, completed):
     cohort, sources, frozen = check_selection(fresh, review, root, manifest)
+    additions, supplement = additional_readings(fresh, root.parent / "supplement", manifest, sources, frozen)
     holds = json.loads((root / "holds.json").read_text()) if (root / "holds.json").exists() else {}
     if set(holds) - cohort.keys():
         raise ValueError("Hold outside cohort")
@@ -326,7 +351,7 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
     ):
         w = csv.writer(stream, lineterminator="\n")
         w.writerow(
-            "id name scope changed_fields public_group previous_status previous_reason status reason block arbitrated rationale source_sha256 url".split()
+            "id name scope changed_fields public_group previous_status previous_reason status reason block arbitrated supplement rationale source_sha256 url".split()
         )
         for pid, raw, bound, result_raw in review.execute(
             "SELECT id,context_json,context_hash,result_json FROM products ORDER BY id"
@@ -337,7 +362,23 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
             if value != json.loads(raw) or policy.digest(value) != bound or result_raw is None:
                 raise ValueError(f"Stale or unfinished outcome: {pid}")
             result = json.loads(result_raw)
+            initial = None
+            manufacturer = sources.get(pid, {})
+            if pid in additions:
+                validate_result(value, result)
+                initial = dict(context_hash=bound, readings=result, manufacturer_sources=manufacturer)
+                value, bound, result, manufacturer, new_fields = additions[pid]
             final = proposed(value, result, previous, holds.get(pid), confirmations.get(pid))
+            if initial and final["status"] == "vegan":
+                original = initial["readings"]["decision"]
+                if (final["status"], final["reason"]) != (original["status"], original["reason"]) and (
+                    final["reason"] != "manufacturer"
+                    or not all(
+                        any(q["field"] in new_fields for q in r["support"])
+                        for r in result["arbitration"] or result["primary"]
+                    )
+                ):
+                    raise ValueError(f"New positive lacks fresh manufacturer support: {pid}")
             evidence = {
                 "context_hash": bound,
                 "fresh_hash": fresh_hash,
@@ -346,14 +387,15 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
                 "override": holds.get(pid),
                 "confirmation": confirmations.get(pid),
                 "scope": action,
-                "manufacturer_sources": sources.get(pid, {}),
+                "manufacturer_sources": manufacturer,
+                "initial": initial,
                 "safety": safety_finding(fresh, pid, final, result, holds.get(pid), completed),
             }
             update_digest(h, pid, final, evidence)
             # Retain the complete input for approvals and conservatively withheld
             # cases. Safety records already include the underlying Ocado fields.
             retained = {"id": pid, "final": final, **evidence}
-            if final["status"] == "vegan" or pid in holds:
+            if final["status"] == "vegan" or pid in holds or initial:
                 retained["source"] = value
             archive.write(policy.encoded(retained).encode() + b"\n")
             status, reason, block = final["status"], final["reason"], final["block"]
@@ -376,6 +418,7 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
                     reason,
                     block,
                     int(bool(result["arbitration"])),
+                    int(initial is not None),
                     final["rationale"],
                     bound,
                     "https://www.ocado.com/products/" + pid,
@@ -401,6 +444,7 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
         decisions_hash=h.hexdigest(),
         holds=policy.digest(holds),
         confirmations=policy.digest(confirmations),
+        supplement=supplement,
         decisions=dict(counts),
         reasons=dict(reasons),
         transitions=dict(changes),
@@ -420,18 +464,21 @@ def activate(db, root, output, apply=False):
     output.mkdir(parents=True, exist_ok=True)
     if apply and not (output / "preview.json").is_file():
         raise ValueError("Preview required before activation")
-    with (directory / "coordinator.lock").open("a") as lock:
-        import fcntl
-
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if (directory / "STOP").exists():
-            raise ValueError("Review is stopped")
-        completed = check_attempts(directory)
-        if not completed:
-            raise ValueError("Missing attempt journals")
-        accounting = reporting.report(directory, output)
-        if not accounting["complete"]:
-            raise ValueError("Unfinished or unaccounted readings")
+    with ExitStack() as stack:
+        completed, threads = {}, set()
+        for work, report in [(directory, output), (root / "supplement", output / "supplement")]:
+            if work != directory and not work.exists():
+                continue
+            lock = stack.enter_context((work / "coordinator.lock").open("a"))
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if (work / "STOP").exists():
+                raise ValueError("Review is stopped")
+            calls = check_attempts(work, threads)
+            if not calls or completed.keys() & calls.keys():
+                raise ValueError("Missing or duplicate attempt journals")
+            completed.update(calls)
+            if not reporting.report(work, report)["complete"]:
+                raise ValueError("Unfinished or unaccounted readings")
         stage = root / "fresh.sqlite"
         with closing(prep.readonly(db)) as source, closing(prep.readonly(directory / "review.sqlite")) as review:
             prep.validate_source(source, prep.released_labels())

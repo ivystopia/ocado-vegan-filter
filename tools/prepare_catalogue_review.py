@@ -340,7 +340,20 @@ def reviewed_context(conn, pid, fresh_hash, sources):
     return value
 
 
-def freeze(db, root, evidence):
+def combined_sources(original, additional):
+    """Add newly located manufacturer pages without replacing any of the earlier evidence."""
+    if not additional:
+        raise ValueError("Missing new manufacturer evidence")
+    combined = {}
+    for pid, extra in additional.items():
+        previous = original.get(pid, {})
+        if set(previous) & set(extra) or {s["url"] for s in previous.values()} & {s["url"] for s in extra.values()}:
+            raise ValueError(f"Duplicate manufacturer evidence for {pid}")
+        combined[pid] = {**previous, **extra}
+    return combined
+
+
+def freeze(db, root, evidence, *, supplement=False):
     """Use the independent reading protocol on this refresh's frozen SQLite cohort."""
     with closing(readonly(db)) as source, closing(readonly(root / "fresh.sqlite")) as fresh:
         validate_source(source, released_labels())
@@ -353,6 +366,18 @@ def freeze(db, root, evidence):
             raise ValueError("Already activated")
         sources = bind_sources(fresh, evidence)
         directory = root / "review"
+        if supplement:
+            earlier = json.loads((directory / "manifest.json").read_text())
+            initial = json.loads((directory / "sources.json").read_text())
+            if earlier["stage_hash"] != policy.digest(manifest) or earlier["evidence_hash"] != policy.digest(
+                initial
+            ):
+                raise ValueError("Initial evidence changed")
+            with closing(readonly(directory / "review.sqlite")) as first:
+                if first.execute("SELECT count(result_json) FROM products").fetchone()[0] != manifest["reviewed"]:
+                    raise ValueError("Finish initial readings before adding manufacturer evidence")
+            sources = combined_sources(bind_sources(fresh, initial), sources)
+            directory = root / "supplement"
         directory.mkdir(exist_ok=False)
         with closing(reviewer.connect(directory)) as queue, queue:
             queue.executescript(
@@ -369,7 +394,7 @@ def freeze(db, root, evidence):
             for pid, action, hashed, current, status in fresh.execute(query):
                 if (action == "historical") != (current == 0) or (status is None) != (action in REVIEW):
                     raise ValueError(f"Inconsistent review selection: {pid}")
-                if action not in REVIEW:
+                if action not in REVIEW or (supplement and pid not in sources):
                     continue
                 value = reviewed_context(fresh, pid, hashed, sources)
                 raw = policy.encoded(value)
@@ -381,7 +406,7 @@ def freeze(db, root, evidence):
                 bindings.append([pid, bound])
                 count += 1
                 size += len(raw)
-            if not bindings or len(bindings) != manifest["reviewed"]:
+            if not bindings or len(bindings) != (len(sources) if supplement else manifest["reviewed"]):
                 raise ValueError("Review cohort count mismatch")
             frozen = dict(
                 version=reviewer.VERSION,
@@ -400,6 +425,8 @@ def freeze(db, root, evidence):
                 batches=batch + 1,
                 status="frozen",
             )
+            if supplement:
+                frozen["parent"] = policy.digest(earlier)
             queue.executemany(
                 "INSERT INTO metadata VALUES(?,?)", [(k, policy.encoded(v)) for k, v in frozen.items()]
             )
@@ -410,7 +437,7 @@ def freeze(db, root, evidence):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command", choices=["stage", "freeze"])
+    p.add_argument("command", choices=["stage", "freeze", "supplement"])
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--db", type=Path, default=ROOT / "ocado_products.sqlite")
     p.add_argument("--evidence", type=Path)
@@ -418,4 +445,9 @@ if __name__ == "__main__":
     if args.command == "stage":
         stage(args.db, args.root)
     else:
-        freeze(args.db, args.root, json.loads(args.evidence.read_text()) if args.evidence else [])
+        freeze(
+            args.db,
+            args.root,
+            json.loads(args.evidence.read_text()) if args.evidence else [],
+            supplement=args.command == "supplement",
+        )
