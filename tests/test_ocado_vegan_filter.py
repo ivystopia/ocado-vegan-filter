@@ -714,7 +714,9 @@ def collect_rows(driver: webdriver.Remote) -> list[dict[str, object]]:
             offerIconFill: offerIcon && getComputedStyle(offerIcon).fill,
             originalRedElements,
           };
-        });
+        // The virtualised grid also has completely empty, off-screen card shells.
+        // Keep real cards even if a link, image or button unexpectedly disappears.
+        }).filter(row => row.text || row.href || row.buttonText !== null || row.imageCurrentSrc !== null);
         """
     )
 
@@ -722,6 +724,7 @@ def collect_rows(driver: webdriver.Remote) -> list[dict[str, object]]:
 def promotions_page_smoke_test() -> None:
     driver = headless_browser()
     try:
+        driver.set_window_size(1440, 1050)
         driver.set_page_load_timeout(90)
         wait = WebDriverWait(driver, 90)
         driver.get(PROMOTIONS_URL)
@@ -733,8 +736,14 @@ def promotions_page_smoke_test() -> None:
         rows: list[dict[str, object]] = []
         for _ in range(12):
             time.sleep(0.8)
+            # In a fresh test profile this overlay prevents the rest of the grid loading.
+            for button in driver.find_elements(By.CSS_SELECTOR, '[role="dialog"] button.ot-decline-ads'):
+                if button.is_displayed() and button.text.strip().lower() == "decline advertising cookies":
+                    button.click()
+                    break
             rows = collect_rows(driver)
-            if any(row["mutedClass"] and row["offerColor"] for row in rows):
+            if (sum(bool(row["mutedClass"] and row["offerColor"]) for row in rows) >= 5
+                    and any(row["mutedClass"] and row["offerPriceColor"] for row in rows)):
                 break
             driver.execute_script("window.scrollBy(0, Math.max(800, window.innerHeight * 1.4))")
     finally:
@@ -743,7 +752,7 @@ def promotions_page_smoke_test() -> None:
     muted_rows = [row for row in rows if row["mutedClass"]]
     official_rows = [row for row in rows if row["official"]]
 
-    assert rows, "No product cards found on promotions page"
+    assert len(rows) >= 5, "Too few real product cards loaded on the promotions page"
     assert muted_rows, "No visually muted non-vegan or unknown products found in loaded promotions slice"
 
     known_non_vegan_ids = extract_userscript_id_set("KNOWN_NON_VEGAN_PRODUCT_IDS")
