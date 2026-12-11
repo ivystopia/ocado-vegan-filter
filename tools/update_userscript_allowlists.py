@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sqlite3
 from contextlib import closing
@@ -76,6 +77,9 @@ def load_allowlists(conn: sqlite3.Connection) -> dict[str, list[str]]:
         # The user restored the published decisions while retaining newer facts.
         # Validate that exact baseline plus source-bound reviews, not newly scraped tags.
         validate(conn)
+    elif conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='refresh_manifest'").fetchone():
+        from apply_catalogue_review import validate_activation
+        validate_activation(conn)
     else:
         validate_official_tag_precedence(conn)
     result = {}
@@ -158,9 +162,24 @@ def regenerate(source: str, allowlists: dict[str, list[str]], version: str | Non
     return source
 
 
+def reviewed_database(root: Path) -> Path:
+    """Resolve a tested candidate by its audit receipt, never by directory mtime."""
+    report = root / "audit/catalogue-1.9.0/application.json"
+    if report.is_file():
+        receipt = json.loads(report.read_text())
+        for path in (root / ".rollback-work").glob("refresh-1.9.0-*/fresh.sqlite"):
+            with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+                if not db.execute("SELECT 1 FROM sqlite_master WHERE name='refresh_manifest'").fetchone():
+                    continue
+                row = db.execute("SELECT activation_json FROM refresh_manifest").fetchone()
+                if row and row[0] and receipt == json.loads(row[0]):
+                    return path
+    raise ValueError("No local database matches the 1.9.0 review receipt. Supply the reviewed candidate with --db.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB)
+    parser.add_argument("--db", type=Path)
     parser.add_argument("--userscript", type=Path, default=DEFAULT_USERSCRIPT)
     parser.add_argument("--version")
     parser.add_argument(
@@ -172,7 +191,16 @@ def main() -> int:
 
     source = args.userscript.read_text(encoding="utf-8")
     before = {name: extract_set(source, name) for name in (*SET_QUERIES, "BLOCKED_UNKNOWN_PRODUCT_IDS")}
-    with closing(sqlite3.connect(f"file:{args.db}?mode=ro", uri=True)) as conn:
+    current_candidate = (
+        args.userscript.resolve() == DEFAULT_USERSCRIPT.resolve()
+        and re.search(r"(?m)^// @version\s+1\.9\.0$", source)
+    )
+    database = args.db or (reviewed_database(REPO_ROOT) if current_candidate else DEFAULT_DB)
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        conn.execute("BEGIN")
+        if (not args.dry_run and current_candidate and database.resolve() == DEFAULT_DB.resolve()
+                and not conn.execute("SELECT 1 FROM sqlite_master WHERE name='refresh_manifest'").fetchone()):
+            raise ValueError("Use the reviewed 1.9.0 candidate database with --db to preserve the refreshed lists")
         allowlists = load_allowlists(conn)
     updated = regenerate(source, allowlists, args.version)
     if not args.dry_run:

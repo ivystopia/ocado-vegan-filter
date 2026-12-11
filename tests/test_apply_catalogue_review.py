@@ -1,0 +1,326 @@
+"""Transactional activation and provenance checks on a tiny isolated catalogue."""
+
+import io
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from contextlib import closing, redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import apply_catalogue_review as app  # noqa: E402
+import prepare_catalogue_review as prep  # noqa: E402
+import published_baseline as policy  # noqa: E402
+import review_current_unknowns as runner  # noqa: E402
+
+
+class CandidateTests(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.root = Path(work.name)
+        self.output = self.root / "audit"
+        self.db = self.root / "old.sqlite"
+        self.fresh = self.root / "fresh.sqlite"
+        self.review = self.root / "review"
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.labels = {"1": "INGREDIENTS_VEGAN_PRODUCT_IDS", "3": "KNOWN_NON_VEGAN_PRODUCT_IDS"}
+        self.enterContext(patch.object(prep, "released_labels", return_value=self.labels))
+        with closing(sqlite3.connect(self.db)) as old, old, closing(sqlite3.connect(self.fresh)) as fresh, fresh:
+            prep.create_stage(old)
+            old.execute("DROP TABLE refresh_manifest")
+            old.execute("CREATE TABLE manufacturer_website_evidence(product_id,run_id,source_id)")
+            old.executemany(
+                """INSERT INTO products (id,name,vegan_status,vegan_reason,current_on_ocado,official_vegan)
+                   VALUES(?,?,?,?,1,0)""",
+                [
+                    ("1", "Carrots", "vegan", "ingredients"),
+                    ("2", "Plain apples", "unknown", None),
+                    ("3", "Milk", "nonvegan", None),
+                ],
+            )
+            prep.create_stage(fresh)
+            run = prep.sync.start_sync_run(fresh)
+            fresh.executemany(
+                """INSERT INTO products (id,name,current_on_ocado,official_vegan,has_full_product_detail,last_detail_fetch_status)
+                                  VALUES(?,?,1,0,1,200)""",
+                [("1", "Carrots"), ("2", "Plain apples"), ("4", "Chicken")],
+            )
+            prep.sync.finish_sync_run(fresh, run, "completed")
+            manifest = prep.define_scope(old, fresh, {"1", "2", "4"}, self.labels)
+            manifest.update(
+                release=prep.RELEASE,
+                script_sha256=prep.SCRIPT_SHA,
+                before_hash=prep.source_binding(old),
+                capture_hash="test",
+            )
+            fresh.execute("INSERT INTO refresh_manifest(stage_json) VALUES(?)", (policy.encoded(manifest),))
+            runner.write_json(self.root / "stage.json", manifest)
+        prep.freeze(self.db, self.root, [])
+        self.passes = self.review / "passes" / "00000"
+        self.passes.mkdir(parents=True)
+        with closing(runner.connect(self.review)) as queue, queue:
+            contexts = [json.loads(r[0]) for r in queue.execute("SELECT context_json FROM products ORDER BY id")]
+            decisions = []
+            for value in contexts:
+                product = value["product"]
+                animal = product["name"] == "Chicken"
+                assessment = dict.fromkeys(runner.DIMENSIONS, "clear")
+                if animal:
+                    assessment["identity"] = "animal"
+                reading = dict(
+                    product_id=product["id"],
+                    status="nonvegan" if animal else "vegan",
+                    reason=None if animal else "ingredients",
+                    rationale=product["name"] + ".",
+                    support=[dict(field="name", quote=product["name"])],
+                    concerns=[],
+                    assessment=assessment,
+                )
+                decisions.append(reading)
+                result = dict(decision=reading, primary=[reading, reading], arbitration=None, call_ids=["a", "b"])
+                queue.execute(
+                    "UPDATE products SET result_json=? WHERE id=?", (policy.encoded(result), product["id"])
+                )
+            self.value = contexts[0]
+            self.result = json.loads(queue.execute("SELECT result_json FROM products WHERE id='2'").fetchone()[0])
+            for cid, role in (("a", "primary-1"), ("b", "primary-2")):
+                binding = policy.digest(
+                    dict(
+                        version=runner.VERSION,
+                        prompt=runner.PROMPT + policy.encoded(contexts),
+                        model=runner.PRIMARY[0],
+                        effort=runner.PRIMARY[1],
+                    )
+                )
+                admission = dict(
+                    call_id=cid,
+                    stage=role,
+                    model=runner.PRIMARY[0],
+                    reasoning_effort=runner.PRIMARY[1],
+                    product_ids=["2", "4"],
+                    context_hash=binding,
+                    isolation_version=app.codex_evidence.ISOLATION_VERSION,
+                    started_at_epoch=100,
+                    prompt_version=runner.VERSION,
+                )
+                payload = {"decisions": decisions}
+                record = dict(
+                    **admission,
+                    invocation_started=True,
+                    exit_status=0,
+                    usage={"output_tokens": 2},
+                    events=[{"type": "thread.started", "thread_id": cid}],
+                    service_tier="standard",
+                    parsed_response=payload,
+                    raw_response=policy.encoded(payload),
+                    quota_before=dict(
+                        auth_type="chatgpt",
+                        ordinary_usage_allowed=True,
+                        buckets={"codex": {"primary": {"usedPercent": 1}}},
+                    ),
+                )
+                for suffix, body in (("admissions.jsonl", admission), ("jsonl", record)):
+                    (self.passes / f"{role}.attempts.{suffix}").write_text(policy.encoded(body) + "\n")
+
+    def activate(self, apply=False):
+        app.activate(self.db, self.root, self.output, apply)
+
+    def export(self):
+        with closing(prep.readonly(self.fresh)) as db:
+            return prep.exporter.load_allowlists(db)
+
+    def test_activation_requires_preview_and_backup_and_preserves_history(self):
+        with self.assertRaisesRegex(ValueError, "unclassified"):
+            self.export()
+        with self.assertRaisesRegex(ValueError, "Preview required"):
+            self.activate(True)
+        self.assertFalse((self.root / "before-activation.sqlite").exists())
+        self.activate()
+        self.assertFalse((self.root / "before-activation.sqlite").exists())
+        self.activate(True)
+        sets = self.export()
+        self.assertEqual(sets["INGREDIENTS_VEGAN_PRODUCT_IDS"], ["1", "2"])
+        self.assertEqual(sets["KNOWN_NON_VEGAN_PRODUCT_IDS"], ["3", "4"])
+        with closing(prep.readonly(self.root / "before-activation.sqlite")) as backup:
+            self.assertEqual(
+                backup.execute("SELECT count(*) FROM products WHERE vegan_status IS NULL").fetchone()[0], 2
+            )
+        with closing(prep.readonly(self.db)) as old:
+            self.assertEqual(old.execute("SELECT vegan_status FROM products WHERE id='2'").fetchone(), ("unknown",))
+        with self.assertRaisesRegex(ValueError, "Already activated"):
+            self.activate()
+
+    def test_canonical_or_frozen_source_changes_stop_activation(self):
+        self.activate()
+        with closing(sqlite3.connect(self.db)) as old, old:
+            old.execute("UPDATE products SET ingredients='Sugar' WHERE id='2'")
+        with self.assertRaisesRegex(ValueError, "catalogue changed"):
+            self.activate(True)
+
+    def test_stale_fresh_facts_rejected_on_export(self):
+        self.activate()
+        self.activate(True)
+        with closing(sqlite3.connect(self.fresh)) as fresh, fresh:
+            fresh.execute("UPDATE products SET ingredients='Milk' WHERE id='2'")
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            self.export()
+
+    def test_retain_or_audit_link_change_is_rejected(self):
+        self.activate()
+        self.activate(True)
+        with closing(sqlite3.connect(self.fresh)) as fresh, fresh:
+            fresh.execute("UPDATE products SET vegan_reason='tagged' WHERE id='1'")
+        with self.assertRaisesRegex(ValueError, "Out-of-scope"):
+            self.export()
+        with closing(sqlite3.connect(self.fresh)) as fresh, fresh:
+            fresh.execute("UPDATE products SET vegan_reason='ingredients' WHERE id='1'")
+            fresh.execute("UPDATE products SET vegan_audit_id=NULL WHERE id='4'")
+        with self.assertRaisesRegex(ValueError, "unlinked"):
+            self.export()
+
+    def test_changed_proposal_rolls_back_all_labels_and_audit_rows(self):
+        self.activate()
+        runner.write_json(self.output / "preview.json", {})
+        with self.assertRaisesRegex(ValueError, "differs from preview"):
+            self.activate(True)
+        with closing(prep.readonly(self.fresh)) as db:
+            self.assertEqual(
+                db.execute("SELECT count(*) FROM products WHERE vegan_status IS NULL").fetchone()[0], 2
+            )
+            self.assertEqual(db.execute("SELECT count(*) FROM product_vegan_classification_audit").fetchone()[0], 0)
+            self.assertEqual(db.execute("SELECT activation_json FROM refresh_manifest").fetchone(), (None,))
+
+    def test_attempts_require_distinct_sessions_and_exact_raw_responses(self):
+        path = self.passes / "primary-2.attempts.jsonl"
+        data = json.loads(path.read_text())
+        data["events"][0]["thread_id"] = "a"
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "independent session"):
+            self.activate()
+        data["events"][0]["thread_id"] = "b"
+        data["raw_response"] = "{}"
+        path.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Raw reading"):
+            self.activate()
+
+    def test_missing_results_are_not_unknown(self):
+        with closing(runner.connect(self.review)) as queue, queue:
+            queue.execute("UPDATE products SET result_json=NULL WHERE id='2'")
+        with self.assertRaisesRegex(ValueError, "Unfinished"):
+            self.activate()
+
+    def test_unsolicited_arbitration_or_reused_call_rejected(self):
+        result = self.result
+        result.update(call_ids=["a", "b", "c", "d"], arbitration=result["primary"])
+        with self.assertRaisesRegex(ValueError, "arbitration"):
+            app.validate_result(self.value, result)
+        result.update(call_ids=["a", "a"], arbitration=None)
+        with self.assertRaisesRegex(ValueError, "independent"):
+            app.validate_result(self.value, result)
+
+    def test_holds_cannot_promote_or_cite_stale_text(self):
+        value = self.value
+        hold = dict(
+            context_hash=policy.digest(value),
+            status="unknown",
+            block=0,
+            rationale="Contradictory description.",
+            support=[dict(field="name", quote="apples")],
+        )
+        self.assertEqual(app.proposed(value, self.result, None, hold)["status"], "unknown")
+        for changes in [
+            dict(status="vegan"),
+            dict(context_hash="stale"),
+            dict(support=[dict(field="name", quote="orange")]),
+        ]:
+            with self.assertRaisesRegex(ValueError, "hold"):
+                app.proposed(value, self.result, None, {**hold, **changes})
+
+    def test_ingredient_exclusion_requires_matching_scoped_manufacturer_review(self):
+        value, result = self.value, self.result
+        quote = "Free of animal-derived ingredients"
+        field = "website_s1234567890"
+        value["manufacturer_websites"] = {field: {"scope": "This item"}}
+        value["product"][field] = quote
+        for reading in [result["decision"], *result["primary"]]:
+            reading.update(reason="manufacturer", support=[dict(field=field, quote=quote)])
+        confirmation = dict(
+            context_hash=policy.digest(value), field=field, quote=quote, rationale="Applies to this whole formula."
+        )
+        self.assertEqual(app.proposed(value, result, None)["status"], "unknown")
+        self.assertEqual(app.proposed(value, result, None, confirmation=confirmation)["reason"], "manufacturer")
+        for changes in [dict(context_hash="old"), dict(field="name"), dict(quote="animal"), dict(rationale="")]:
+            with self.assertRaisesRegex(ValueError, "confirmation"):
+                app.proposed(value, result, None, confirmation={**confirmation, **changes})
+        for reading in [result["decision"], *result["primary"]]:
+            reading.update(status="unknown", reason=None)
+        with self.assertRaisesRegex(ValueError, "confirmation"):
+            app.proposed(value, result, None, confirmation=confirmation)
+
+    def test_default_export_matches_receipt_not_last_modified_database(self):
+        self.activate()
+        self.activate(True)
+        with self.assertRaisesRegex(ValueError, "No local"):
+            prep.exporter.reviewed_database(self.root)
+        published = self.root / "audit/catalogue-1.9.0"
+        published.mkdir(parents=True)
+        published.joinpath("application.json").write_bytes(self.output.joinpath("application.json").read_bytes())
+        candidate = self.root / ".rollback-work/refresh-1.9.0-local/fresh.sqlite"
+        candidate.parent.mkdir(parents=True)
+        with closing(prep.readonly(self.fresh)) as db, closing(sqlite3.connect(candidate)) as target:
+            db.backup(target)
+        self.assertEqual(prep.exporter.reviewed_database(self.root), candidate)
+        published.joinpath("application.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "No local"):
+            prep.exporter.reviewed_database(self.root)
+
+    def test_missing_call_admission_and_changed_model_are_rejected(self):
+        path = self.passes / "primary-1.attempts.jsonl"
+        entry = json.loads(path.read_text())
+        path.write_text(json.dumps({**entry, "model": "wrong"}))
+        with self.assertRaisesRegex(ValueError, "classifier"):
+            self.activate()
+        path.write_text(json.dumps(entry))
+        (self.passes / "primary-1.attempts.admissions.jsonl").write_text("")
+        with self.assertRaisesRegex(ValueError, "admission"):
+            self.activate()
+
+    def test_block_must_identify_conflicting_fields_and_remains_unknown(self):
+        pid = self.value["product"]["id"]
+        hold = dict(
+            context_hash=policy.digest(self.value),
+            status="unknown",
+            block=1,
+            rationale="Contradictory details.",
+            support=[dict(field="name", quote="Plain apples")],
+        )
+        runner.write_json(self.review / "holds.json", {pid: hold})
+        with self.assertRaisesRegex(ValueError, "both source fields"):
+            self.activate()
+        with closing(prep.readonly(self.fresh)) as current:
+            self.assertIsNone(current.execute("SELECT vegan_status FROM products WHERE id=?", (pid,)).fetchone()[0])
+
+    def test_new_unknown_with_live_tag_must_be_inspected(self):
+        value = json.loads(json.dumps(self.value))
+        value["product"]["official_vegan"] = 1
+        result = self.result
+        for reading in [result["decision"], *result["primary"]]:
+            reading.update(status="unknown", reason=None)
+        with self.assertRaisesRegex(ValueError, "live vegan"):
+            app.proposed(value, result, None)
+
+    def test_raw_negative_needs_reviewed_source_evidence(self):
+        self.activate()
+        self.activate(True)
+        with closing(prep.readonly(self.fresh)) as db:
+            row = db.execute(
+                """SELECT a.evidence_json FROM products p JOIN product_vegan_classification_audit a ON a.id=p.vegan_audit_id WHERE p.id='4'"""
+            ).fetchone()
+            finding = json.loads(row[0])["safety"]
+            app.reviewed_safety.validate_review(db, finding)
+            self.assertEqual(finding["support"], [{"field": "name", "quote": "Chicken"}])
+            self.assertEqual(finding["status"], "nonvegan")
