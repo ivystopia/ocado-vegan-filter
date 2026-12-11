@@ -1,5 +1,6 @@
 """Transactional activation and provenance checks on a tiny isolated catalogue."""
 
+import hashlib
 import io
 import json
 import sqlite3
@@ -15,6 +16,7 @@ import apply_catalogue_review as app  # noqa: E402
 import prepare_catalogue_review as prep  # noqa: E402
 import published_baseline as policy  # noqa: E402
 import review_current_unknowns as runner  # noqa: E402
+import verify_catalogue_candidate as verify  # noqa: E402
 
 
 class CandidateTests(unittest.TestCase):
@@ -405,3 +407,31 @@ class CandidateTests(unittest.TestCase):
         self.activate()
         self.activate(True)
         self.assertNotIn("2", set().union(*self.export().values()))
+
+    def test_portable_check_reconstructs_without_local_databases_and_rejects_runtime_edits(self):
+        self.add_website_review()
+        self.activate()
+        self.activate(True)
+        generator = prep.exporter
+        new = self.export()
+        old = {key: [pid for pid, group in self.labels.items() if group == key] for key in new}
+        original = generator.regenerate(generator.DEFAULT_USERSCRIPT.read_text(), old, prep.RELEASE)
+        script = self.root / "test.user.js"
+        updated = generator.regenerate(original, new, "1.9.0")
+        script.write_text(updated)
+        with (
+            patch.object(prep, "SCRIPT_SHA", hashlib.sha256(original.encode()).hexdigest()),
+            patch.object(prep.subprocess, "check_output", return_value=original.encode()),
+        ):
+            stats = verify.verify(self.output, script)
+            self.assertEqual(stats["reviewed"], 2)
+            self.assertEqual(stats["current"], {"vegan": 2, "nonvegan": 1})
+            self.assertEqual(stats["all_known"], {"vegan": 2, "nonvegan": 2})
+            script.write_text(updated + "void 0;\n")
+            with self.assertRaisesRegex(ValueError, "exact reviewed upgrade"):
+                verify.verify(self.output, script)
+            script.write_text(updated)
+            summaries = self.output / "decisions.csv"
+            summaries.write_text(summaries.read_text().replace("Plain apples.", "Changed."))
+            with self.assertRaisesRegex(ValueError, "Unmatched decision"):
+                verify.verify(self.output, script)

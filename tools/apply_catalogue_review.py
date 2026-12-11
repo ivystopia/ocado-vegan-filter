@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import json
 import re
+import shutil
 import sqlite3
 from collections import Counter
 from contextlib import ExitStack, closing
@@ -459,6 +460,23 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
     return receipt
 
 
+def portable_records(root, output, fresh):
+    """Retain the selection and public evidence without local capture databases or provider logs."""
+    with gzip.GzipFile(filename=str(output / "scope.jsonl.gz"), mode="wb", mtime=0) as stream:
+        for row in fresh.execute("SELECT * FROM refresh_scope ORDER BY id"):
+            stream.write(policy.encoded(row).encode() + b"\n")
+    for name in ("stage.json", "sitemap-captures.json"):
+        if (root / name).exists():
+            shutil.copyfile(root / name, output / name)
+    for path, dest in ((root / "review", output), (root / "supplement", output / "supplement")):
+        if path.exists():
+            for name in ("manifest.json", "sources.json"):
+                shutil.copyfile(path / name, dest / name)
+    for name in ("holds.json", "confirmations.json"):
+        path = root / "review" / name
+        reviewer.write_json(output / name, json.loads(path.read_text()) if path.exists() else {})
+
+
 def activate(db, root, output, apply=False):
     directory = root / "review"
     output.mkdir(parents=True, exist_ok=True)
@@ -504,6 +522,7 @@ def activate(db, root, output, apply=False):
                     raise ValueError("Already activated or catalogue changed")
                 check_scope(fresh, manifest, applied=False)
                 receipt = write_candidates(directory, output, fresh, review, manifest, apply, completed)
+                portable_records(root, output, fresh)
         reviewer.write_json(output / ("application.json" if apply else "preview.json"), receipt)
         print(json.dumps(receipt, indent=2))
 
