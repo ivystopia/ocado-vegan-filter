@@ -15,7 +15,6 @@ from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -47,8 +46,15 @@ KNOWN_NON_VEGAN_IDS = {
 MUTED_PROMOTION_RGB = "rgb(101, 67, 72)"
 
 
-def headless_firefox() -> webdriver.Firefox:
-    options = Options()
+def headless_browser() -> webdriver.Remote:
+    browser = os.environ.get("OCADO_TEST_BROWSER", "firefox")
+    if browser == "chromium":
+        from tools.ocado_chromium import chromium
+
+        return chromium()
+    if browser != "firefox":
+        raise ValueError(f"Unsupported OCADO_TEST_BROWSER: {browser}")
+    options = webdriver.FirefoxOptions()
     options.add_argument("-headless")
     if os.environ.get("FIREFOX_BINARY"):
         options.binary_location = os.environ["FIREFOX_BINARY"]
@@ -245,7 +251,7 @@ def fixture_smoke_test() -> None:
       </article>
     </body></html>"""
 
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(
@@ -450,7 +456,7 @@ def malformed_hydration_smoke_test() -> None:
         <button data-test="counter-button" aria-label="Add tagged">Add</button></article>
       <article class="product-card-container" id="milk"><a href="https://www.ocado.com/products/17959011">Milk</a>
         <button data-test="counter-button" aria-label="Add milk">Add</button></article>"""
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -468,7 +474,7 @@ def reused_counter_smoke_test() -> None:
       <a href="https://www.ocado.com/products/999880011">Sample</a>
       <button class="native-button" data-test="counter-button" aria-label="Add sample">Add</button>
     </article>"""
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script("window.originalButton=document.querySelector('button');window.clicks=0;originalButton.addEventListener('click',()=>window.clicks++);")
@@ -507,7 +513,7 @@ def incremental_updates_smoke_test() -> None:
       processCard = card => { window.auditProcessed++; originalProcessCard(card); };
       let scheduled = false;
     """)
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(source)
@@ -548,7 +554,7 @@ def image_ownership_smoke_test() -> None:
       <a href="https://www.ocado.com/products/999880011"><img style="width: 40px; opacity: 0.75"></a>
       <button data-test="counter-button" aria-label="Add sample">Add</button>
     </article>"""
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -592,7 +598,7 @@ def image_rendering_smoke_test() -> None:
         for index in range(image_count)
     )
     html = f"<!doctype html><html><body>{cards}</body></html>"
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(
@@ -655,7 +661,7 @@ def image_rendering_smoke_test() -> None:
     print("image rendering smoke test passed")
 
 
-def collect_rows(driver: webdriver.Firefox) -> list[dict[str, object]]:
+def collect_rows(driver: webdriver.Remote) -> list[dict[str, object]]:
     return driver.execute_script(
         r"""
         const productIdFromUrl = url => String(url || '').match(/\/products\/(?:[^/?#]*[-/])?(\d+)(?:\/details)?(?:[/?#]|$)/)?.[1] || null;
@@ -714,7 +720,7 @@ def collect_rows(driver: webdriver.Firefox) -> list[dict[str, object]]:
 
 
 def promotions_page_smoke_test() -> None:
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.set_page_load_timeout(90)
         wait = WebDriverWait(driver, 90)
@@ -788,7 +794,7 @@ def promotions_page_smoke_test() -> None:
 
 
 def additional_vegan_search_smoke_test() -> None:
-    driver = headless_firefox()
+    driver = headless_browser()
     try:
         driver.set_page_load_timeout(90)
         wait = WebDriverWait(driver, 90)
@@ -854,7 +860,7 @@ class UserscriptTests(unittest.TestCase):
         marker = "const OFFICIAL_VEGAN_PRODUCT_IDS = new Set(\n    `"
         self.assertIn(marker, source)
         source = source.replace(marker, marker + "\n  563256011 17959011", 1)
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(source)
@@ -890,7 +896,7 @@ class UserscriptTests(unittest.TestCase):
               <button data-test="counter-button" aria-label="Add vegan sample" onclick="window.addClicks++">Add</button>
             </article>''' for pid, _ in cases
         ) + '</main><script>window.addClicks=0;window.linkClicks=0;</script>'
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -910,7 +916,7 @@ class UserscriptTests(unittest.TestCase):
           <a href="https://www.ocado.com/products/999880011">Sample</a>
           <button class="native-button" data-test="counter-button" aria-label="Add sample">Add</button>
         </article></main>"""
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -935,7 +941,7 @@ class UserscriptTests(unittest.TestCase):
           <button class="native-button" data-test="counter-button" aria-label="Add sample">Add</button>
           <a href="#after">After</a>
         </article>"""
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script("window.clicks=0;document.querySelector('button').addEventListener('click',()=>window.clicks++);")
@@ -965,7 +971,7 @@ class UserscriptTests(unittest.TestCase):
           <a href="https://www.ocado.com/products/999880011"><img style="opacity: 0.75; width: 40px;"></a>
           <button data-test="counter-button" aria-label="Add sample">Add</button>
         </article>"""
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         original_style = driver.find_element(By.TAG_NAME, "img").get_dom_attribute("style")
@@ -993,7 +999,7 @@ class UserscriptTests(unittest.TestCase):
           <a href="https://www.ocado.com/products/999880011"><img style="opacity: 0.75"></a>
           <button class="native-button" data-test="counter-button" aria-label="Add sample">Add</button>
         </article>"""
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -1020,7 +1026,7 @@ class UserscriptTests(unittest.TestCase):
             <a href="https://www.ocado.com/products/999880011">Sample</a>
             <button class="native-button host-layout" data-test="counter-button" aria-label="Add sample">Add</button>
           </article>"""
-        driver = headless_firefox()
+        driver = headless_browser()
         self.addCleanup(driver.quit)
         driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
         driver.execute_script(userscript())
@@ -1042,7 +1048,7 @@ class UserscriptTests(unittest.TestCase):
           <button data-test="counter-button" aria-label="Add Kissabel British Apples"
             onclick="window.appleClicks=(window.appleClicks||0)+1">Add</button>
           </article></body></html>'''
-        with headless_firefox() as driver:
+        with headless_browser() as driver:
             driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
             driver.execute_script(userscript())
             driver.execute_async_script("const done=arguments[0];requestAnimationFrame(()=>requestAnimationFrame(done));")
