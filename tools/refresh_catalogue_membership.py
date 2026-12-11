@@ -28,14 +28,14 @@ def locations(text):
     return [node.text.strip() for node in ET.fromstring(text).findall(".//s:loc", NS) if node.text]
 
 
-def discovery_urls(root):
+def discovery_urls(root, *, fetch_text=None):
     """Capture index and every advertised product/category part; never assume part1."""
     captures = []
 
     def fetch(url):
         if urlparse(url).netloc != "www.ocado.com" or not urlparse(url).path.startswith("/sitemaps/"):
             raise ValueError("Unexpected sitemap source")
-        text = sync.http_get_text(url, 60)
+        text = (fetch_text or sync.http_get_text)(url, 60)
         file = root / ("sitemap-" + str(len(captures)) + ".xml")
         file.write_text(text)
         captures.append({"url": url, "file": file.name, "sha256": hashlib.sha256(text.encode()).hexdigest()})
