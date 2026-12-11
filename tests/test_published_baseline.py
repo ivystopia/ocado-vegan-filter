@@ -130,6 +130,22 @@ class PublishedBaselineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale safety evidence"):
             export.load_allowlists(self.conn)
 
+    def test_source_reviewed_animal_material_can_be_recorded_without_food_ingredients(self):
+        review = self.safety_reviews()[1]
+        self.conn.execute("UPDATE products SET name='Wool socks',ingredients=NULL,specification='100% wool' WHERE id='4'")
+        context = policy.source_context(self.conn, '4')
+        review.update(finding='confirmed_animal_content', context=context, context_hash=policy.digest(context),
+                      support=[{'field': 'specification', 'quote': '100% wool'}], rationale='The supplied socks are wool.')
+        with self.conn:
+            safety.apply_reviews(self.conn, [review])
+        self.assertIn('4', export.load_allowlists(self.conn)['KNOWN_NON_VEGAN_PRODUCT_IDS'])
+
+    def test_animal_ingredient_finding_still_requires_ingredient_evidence(self):
+        review = self.safety_reviews()[1]
+        review['support'] = [{'field': 'name', 'quote': 'Butter carrots'}]
+        with self.assertRaisesRegex(ValueError, 'requires ingredient evidence'):
+            safety.validate_review(self.conn, review)
+
     def test_safety_rejects_cleared_block_and_missing_audit(self):
         reviews = self.safety_reviews()
         with self.conn:

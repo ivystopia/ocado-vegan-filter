@@ -27,7 +27,8 @@ def validate_review(conn, review):
     if set(review) != required:
         raise ValueError("Invalid safety review schema")
     if (review["status"], review["finding"]) not in {
-        ("nonvegan", "confirmed_animal_ingredient"), ("unknown", "unresolved_evidence_conflict")
+        ("nonvegan", "confirmed_animal_ingredient"), ("nonvegan", "confirmed_animal_content"),
+        ("unknown", "unresolved_evidence_conflict")
     }:
         raise ValueError("Invalid safety finding/status")
     if review["scope"] != "complete product; evidenced material concerns only":
@@ -48,8 +49,13 @@ def validate_review(conn, review):
         if not isinstance(item["quote"], str) or not item["quote"].strip() or not isinstance(text, str) or item["quote"] not in text:
             raise ValueError("Safety quotation not in stored evidence")
         fields.add(item["field"])
-    if review["status"] == "nonvegan" and "ingredients" not in fields:
+    if review["finding"] == "confirmed_animal_ingredient" and "ingredients" not in fields:
         raise ValueError("Confirmed animal ingredient requires ingredient evidence")
+    if review["finding"] == "confirmed_animal_content" and not fields & {
+        "name", "ingredients", "allergens", "specification", "detailed_description",
+        "preparation_and_usage", "other_information", "features",
+    }:
+        raise ValueError("Confirmed animal content requires identity/composition evidence")
     if review["status"] == "unknown" and len(fields) < 2:
         raise ValueError("Unresolved conflict requires both source fields")
 
