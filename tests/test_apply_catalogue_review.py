@@ -276,7 +276,20 @@ class CandidateTests(unittest.TestCase):
         self.assertTrue(app.confirmed_exclusion(value, check, readings))
         self.assertFalse(app.confirmed_exclusion(value, check, readings[:1]))
         self.assertFalse(app.confirmed_exclusion(value, check, [readings[0], dict(support=[])]))
-        for text in ("It is not animal free.", "Animal free except for the topping.", "Not tested on animals."):
+        for text in (
+            "Formulated without animal derived ingredients.",
+            "Free from artificial perfume, colour, soap, animal derived ingredients or harsh chemicals.",
+            "Uses only non-animal-derived ingredients.",
+        ):
+            value["product"][field] = text
+            cited = dict(support=[dict(field=field, quote=text)])
+            self.assertTrue(app.confirmed_exclusion(value, dict(field=field, quote=text), [cited, cited]))
+        for text in (
+            "It is not animal free.",
+            "Animal free except for the topping.",
+            "Not tested on animals.",
+            "Free from sugar, contains animal derived ingredients.",
+        ):
             value["product"][field] = text
             cited = dict(support=[dict(field=field, quote=text)])
             for fragment in (text, "animal free"):
@@ -284,7 +297,12 @@ class CandidateTests(unittest.TestCase):
 
         field = "website_s1234567890"
         value["manufacturer_websites"] = {field: {"scope": "This item"}}
-        for text in ("Not tested on animals.", "It is not animal free.", "Could contain animal products."):
+        for text in (
+            "Not tested on animals.",
+            "It is not animal free.",
+            "Could contain animal products.",
+            "Contains animal-derived ingredients.",
+        ):
             value["product"][field] = text
             check = dict(field=field, quote=text)
             self.assertFalse(app.confirmed_exclusion(value, check, [dict(support=[check])] * 2))

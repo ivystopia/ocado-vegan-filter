@@ -150,6 +150,13 @@ def confirmed_exclusion(value, confirmation, readings):
         if (
             text != quote
             or not re.search(
+                r"\b(?:(?:no|without|non)[ -]animal|animal[ -]free|"
+                r"(?:free (?:of|from)|none of our products|do(?:es)? not (?:use|contain)|don['’]t use)"
+                r"[^.!?]{0,65}\banimals?)\b",
+                quote,
+                re.I,
+            )
+            or not re.search(
                 r"\b(?:animal[ -](?:(?:by[ -]?)?products?|derived|free)|derived from animals?|"
                 r"ingredients derived from animal|non[ -]animal)\b",
                 quote,
@@ -164,7 +171,8 @@ def confirmed_exclusion(value, confirmation, readings):
         if (
             quote not in re.split(r"(?<=[.!?])\s+", text)
             or not re.search(
-                r"\b(?:no animal[ -]derived ingredients|only non-animal[ -]derived ingredients|animal[ -]free)\b",
+                r"\b(?:(?:no |without |only non-|free from (?:[\w -]+, )*)"
+                r"animal[ -]derived ingredients|animal[ -]free)\b",
                 quote,
                 re.I,
             )
