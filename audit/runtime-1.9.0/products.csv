@@ -1,0 +1,21 @@
+browser,id,url,icon,native,filtered,hover,after_hover,button_preserved,image_preserved,link_preserved,enabled,button_hit,link_hit
+firefox,313619011,https://www.ocado.com/products/313619011,0,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1
+firefox,709615011,https://www.ocado.com/products/709615011,0,Add,Add,Add,Add,1,1,1,1,1,1
+firefox,11260011,https://www.ocado.com/products/11260011,1,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+firefox,247519011,https://www.ocado.com/products/247519011,0,Add,Add,Add,Add,1,1,1,1,1,1
+firefox,702174011,https://www.ocado.com/products/702174011,0,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+firefox,704487011,https://www.ocado.com/products/704487011,0,Add,Add,Add,Add,1,1,1,1,1,1
+firefox,698935011,https://www.ocado.com/products/698935011,0,Add,Add,Add,Add,1,1,1,1,1,1
+firefox,563256011,https://www.ocado.com/products/563256011,1,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1
+firefox,673098011,https://www.ocado.com/products/673098011,0,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+firefox,486078011,https://www.ocado.com/products/486078011,0,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1
+chromium,313619011,https://www.ocado.com/products/313619011,0,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1
+chromium,709615011,https://www.ocado.com/products/709615011,0,Add,Add,Add,Add,1,1,1,1,1,1
+chromium,11260011,https://www.ocado.com/products/11260011,1,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+chromium,247519011,https://www.ocado.com/products/247519011,0,Add,Add,Add,Add,1,1,1,1,1,1
+chromium,702174011,https://www.ocado.com/products/702174011,0,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+chromium,704487011,https://www.ocado.com/products/704487011,0,Add,Add,Add,Add,1,1,1,1,1,1
+chromium,698935011,https://www.ocado.com/products/698935011,0,Add,Add,Add,Add,1,1,1,1,1,1
+chromium,563256011,https://www.ocado.com/products/563256011,1,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1
+chromium,673098011,https://www.ocado.com/products/673098011,0,Add,Not vegan,Add anyway,Not vegan,1,1,1,1,1,1
+chromium,486078011,https://www.ocado.com/products/486078011,0,Add,Unknown vegan,Add anyway,Unknown vegan,1,1,1,1,1,1

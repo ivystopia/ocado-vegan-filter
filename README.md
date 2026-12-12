@@ -54,7 +54,8 @@ The large local SQLite database and raw scrape streams are intentionally not tra
 
 ### Userscript
 
-- `ocado-vegan-filter.user.js` - the complete distributable userscript published on Greasy Fork.
+- `ocado-vegan-filter.user.js` - the complete userscript. Development versions can be ahead of Greasy Fork.
+- [1.9.0 catalogue review](audit/catalogue-1.9.0/README.md) and [Firefox and Chromium runtime checks](audit/runtime-1.9.0/README.md) cover the local testing candidate.
 - [Firefox refactor and installed-script audit](docs/code-audit-2026-09-12.md) - 1.7.1 measurements, responsive scenarios, and verification in the user's running FireMonkey.
 - [Earlier Firefox performance and code audit](docs/code-audit-2026-09-04.md) - the 1.7.0 changes and original retained browser benchmarks.
 
@@ -151,7 +152,7 @@ python3 tools/check_ocado_userscript_scenarios.py --output /tmp/ocado-responsive
 
 The normal suite includes real headless Firefox fixture tests and needs neither the local catalogue database nor a Codex login. Live Ocado checks are opt-in; CI and GitHub releases run the fixture suite without needing an Ocado account. Set `FIREFOX_BINARY` when Firefox is not on the default browser path. The real classifier safety benchmark is a separate command that calls authenticated Codex; the unit tests mock those model calls.
 
-The scenario checker opens live milk, vegan-cheese, and offers pages in temporary Firefox at 390, 768, and 1440 CSS pixels, then checks initial and scrolled cards. It records the injected source hash, classification and appearance checks, visible link/button hit targets, and milk screenshots beside its JSON output. It leaves the installed userscript and basket alone; verify FireMonkey installation separately when testing an installed build.
+The scenario checker opens live milk, vegan-cheese and offers pages at 390, 768 and 1440 CSS pixels. It checks initial and scrolled cards, including classification, text fit and visible link and Add button targets. It saves the source hash and results as JSON with milk screenshots alongside. It uses a temporary Firefox profile by default. Use `--browser chromium` for the scenario checker and benchmark, or `OCADO_TEST_BROWSER=chromium` for the test suite. These checks leave installed userscripts and the basket alone.
 
 For a catalogue refresh and userscript data update, follow [the monthly maintenance runbook](docs/monthly-maintenance.md).
 

@@ -4,9 +4,9 @@ Read [AGENTS.md](../AGENTS.md) first. The [1.9.0 testing candidate](../audit/cat
 
 ## Code map
 
-- `ocado-vegan-filter.user.js` is the self-contained local 1.9.0 candidate. It retains the 1.8.0 runtime and shopping behaviour.
+- `ocado-vegan-filter.user.js` is the self-contained local 1.9.0 candidate. The [runtime review](../audit/runtime-1.9.0/README.md) covers card updates, shopping controls and before-and-after measurements in Firefox and Chromium.
 - `tools/capture_ocado_catalogue.py` and `tools/prepare_catalogue_review.py` collect full details in temporary Chromium, compare the SQLite snapshots and freeze the review inputs.
-- `tools/apply_catalogue_review.py` checks the independent readings, exact evidence and preview before writing to the isolated database. `tools/verify_catalogue_candidate.py` reconstructs the script from the 1.8.0 Git tag and portable records.
+- `tools/apply_catalogue_review.py` checks the independent readings, exact evidence and preview before writing to the isolated database. `tools/verify_catalogue_candidate.py` reconstructs the five groups from the 1.8.0 Git tag and portable records. It accepts the original catalogue update and the exact browser-tested runtime candidate. Further runtime edits need fresh verification before updating the tested script hash.
 - `tools/review_current_unknowns.py`: frozen complete current-Unknown queue, fresh independent readings, per-product outcomes and guarded additive activation.
 - `tools/report_unknown_review.py`: read-only reconciliation of complete cohort coverage, independent reading provenance, attempts, token usage and tag/animal contradictions.
 - `tools/codex_evidence.py`: isolated included-plan model calls, admission guards and retained token usage.
@@ -55,13 +55,14 @@ The initial restoration is one-time and refuses to overwrite subsequent reviews.
 ## Verification
 
 ```sh
+.venv/bin/python -m unittest discover -s tests
 OCADO_TEST_BROWSER=chromium .venv/bin/python -m unittest discover -s tests
 node --check ocado-vegan-filter.user.js
 .venv/bin/python tools/verify_catalogue_candidate.py
 .venv/bin/python tools/update_userscript_allowlists.py --dry-run
 ```
 
-The suite defaults to temporary headless Firefox if the browser variable is omitted. `OCADO_LIVE_TESTS=1` enables live Ocado checks. Report skipped live checks. Script injection in a temporary profile leaves the installed userscript manager untested. The export dry run needs the local reviewed database. The portable verifier runs without any local databases.
+The suite defaults to temporary headless Firefox if the browser variable is omitted. `OCADO_LIVE_TESTS=1` enables live Ocado checks. Report skipped live checks. Script injection in a temporary profile leaves the installed userscript manager untested. The layout and performance tools take `--browser firefox` or `--browser chromium`. Pass an earlier script to the benchmark with `--baseline` for alternating comparisons. The export dry run needs the local reviewed database. The portable verifier runs without any local databases.
 
 Browser behaviour tests must preserve clickable native Add buttons and links, responsive images and host DOM changes. Reproduce a runtime bug before editing; measure performance changes with `tools/benchmark_ocado_userscript.py`. The 1.8.0 safety precedence change is deliberately narrow; no catalogue review or model benchmark is repeated for it.
 

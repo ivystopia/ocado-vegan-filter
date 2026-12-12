@@ -1,6 +1,6 @@
 # Ocado Vegan Filter 1.9.0 testing candidate
 
-The [userscript](../../ocado-vegan-filter.user.js) contains **25,239 vegan IDs**, up 1,095 from public 1.8.0. Of these, 22,075 appeared in the fresh catalogue. The runtime, permissions, update URLs, native controls and licence are unchanged. The changes are confined to the version, description, counts and five ID sets.
+The [userscript](../../ocado-vegan-filter.user.js) contains **25,239 vegan IDs**, up 1,095 from public 1.8.0. Of these, 22,075 appeared in the fresh catalogue. The catalogue update at `fcf801c` changed the version, description, counts and five ID sets. The [subsequent runtime review](../runtime-1.9.0/README.md) kept those five sets byte-for-byte intact.
 
 Use [script-delta.csv](script-delta.csv) to see the 4,015 IDs whose embedded group changed, including changes between vegan evidence groups. [decisions.csv](decisions.csv) gives the final result, rationale, source hash and Ocado link for every reviewed product. `public_group` describes 1.8.0 and `previous_status` describes the prior SQLite snapshot. An empty public group means the ID had no embedded classification. A blocked Unknown stays muted even if Ocado displays a vegan claim.
 
@@ -44,7 +44,7 @@ Relative to 1.8.0, 1,302 IDs gained a vegan label, supported by composition for 
 - [Initial accounting](accounting.json), [first supplement](supplement/accounting.json) and [second supplement](supplement-2/accounting.json) record coverage, disagreements and attempts. The adjacent `sources.json` files preserve dates, exact quotations, scope and product bindings. Each `vegan-candidates.csv` contains preliminary model outcomes. Use [decisions.csv](decisions.csv) for final labels.
 - [Contradictory statements](contradictory-statements.csv) pairs 18 product claims with contrary Ocado evidence. [Live claims and blocks](live-claim-conflicts.csv) lists all ten blocks and seven nonvegan IDs with a positive live signal. No reports were sent.
 
-From the repository root, the portable check starts from the existing 1.8.0 Git tag, verifies the frozen selection and review receipts, and requires an exact reconstruction of the candidate. It also checks for duplicates and overlapping sets. [Verification results](verification.json) include the script SHA-256.
+From the repository root, the portable check starts from the existing 1.8.0 Git tag, verifies the frozen selection and review receipts, and requires an exact reconstruction of the candidate. It also checks for duplicates and overlapping sets. The [catalogue-only receipt](verification.json) and [tested runtime receipt](../runtime-1.9.0/verification.json) identify the two builds by SHA-256.
 
 ```sh
 .venv/bin/python tools/verify_catalogue_candidate.py

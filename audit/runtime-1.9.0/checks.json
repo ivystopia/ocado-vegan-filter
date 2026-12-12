@@ -1,0 +1,227 @@
+{
+  "baseline_commit": "fcf801c8857b081d0d2add6806bdf09a125bbefb",
+  "baseline_sha256": "020c05ebdd4abe85a601bc44bbb27e3cf004cc3234560b1fb187eadba85a1470",
+  "browsers": {
+    "chromium": {
+      "layouts": {
+        "add_button_hits": 60,
+        "checks": 18,
+        "dismissed_offer_banners": 0,
+        "image_link_hits": 63,
+        "rendered_cards": 185
+      },
+      "live_examples": 10,
+      "local_reused_cards": {
+        "batches": 115,
+        "checked": 41072,
+        "counts": {
+          "Add": 25239,
+          "Not vegan": 15823,
+          "Unknown vegan": 10
+        },
+        "failures": 0
+      },
+      "navigation": [
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "313619011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": false,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "11260011",
+          "label": "Not vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "709615011",
+          "label": "Add",
+          "muted": false,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "563256011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "back",
+          "enabled": true,
+          "id": "563256011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        }
+      ],
+      "replay": {
+        "replay-milk": {
+          "loaded_images": 24,
+          "matched_all_repeats": true,
+          "rendered": 24,
+          "rendered_states_sha256": "a0017809468d540790df882239dd2a28ef396caa58b0d6ed142d6977fc7f76cb"
+        },
+        "replay-promotions": {
+          "loaded_images": 36,
+          "matched_all_repeats": true,
+          "rendered": 37,
+          "rendered_states_sha256": "e61c6cd7c06609420a2f251c8923517f3d0039af7d057d7c59f18be6d2e1b1ec"
+        },
+        "stress-milk": {
+          "loaded_images": 192,
+          "matched_all_repeats": true,
+          "rendered": 192,
+          "rendered_states_sha256": "1f995ff266c9983f353443c7bfed84a7c07a56b7d710f57dd187ddf2a6362b98"
+        },
+        "stress-promotions": {
+          "loaded_images": 288,
+          "matched_all_repeats": true,
+          "rendered": 296,
+          "rendered_states_sha256": "dd248a7082830d406c54245a1739c026cf8d487c22377a4645d97c6ce23e0134"
+        }
+      },
+      "startup": {
+        "checks": 18,
+        "dismissed_offer_banners": 1,
+        "rendered_cards": 228
+      },
+      "suite": {
+        "live": true,
+        "passed": 206,
+        "skipped": 0
+      },
+      "version": "156.0.8078.149"
+    },
+    "firefox": {
+      "layouts": {
+        "add_button_hits": 63,
+        "checks": 18,
+        "dismissed_offer_banners": 1,
+        "image_link_hits": 64,
+        "rendered_cards": 191
+      },
+      "live_examples": 10,
+      "local_reused_cards": {
+        "batches": 115,
+        "checked": 41072,
+        "counts": {
+          "Add": 25239,
+          "Not vegan": 15823,
+          "Unknown vegan": 10
+        },
+        "failures": 0
+      },
+      "navigation": [
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "313619011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": false,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "11260011",
+          "label": "Not vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "709615011",
+          "label": "Add",
+          "muted": false,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "search",
+          "enabled": true,
+          "id": "563256011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        },
+        {
+          "action": "back",
+          "enabled": true,
+          "id": "563256011",
+          "label": "Unknown vegan",
+          "muted": true,
+          "retained": true,
+          "styleCount": 1
+        }
+      ],
+      "replay": {
+        "replay-milk": {
+          "loaded_images": 24,
+          "matched_all_repeats": true,
+          "rendered": 24,
+          "rendered_states_sha256": "a0017809468d540790df882239dd2a28ef396caa58b0d6ed142d6977fc7f76cb"
+        },
+        "replay-promotions": {
+          "loaded_images": 36,
+          "matched_all_repeats": true,
+          "rendered": 37,
+          "rendered_states_sha256": "e61c6cd7c06609420a2f251c8923517f3d0039af7d057d7c59f18be6d2e1b1ec"
+        },
+        "stress-milk": {
+          "loaded_images": 192,
+          "matched_all_repeats": true,
+          "rendered": 192,
+          "rendered_states_sha256": "1f995ff266c9983f353443c7bfed84a7c07a56b7d710f57dd187ddf2a6362b98"
+        },
+        "stress-promotions": {
+          "loaded_images": 288,
+          "matched_all_repeats": true,
+          "rendered": 296,
+          "rendered_states_sha256": "dd248a7082830d406c54245a1739c026cf8d487c22377a4645d97c6ce23e0134"
+        }
+      },
+      "startup": {
+        "checks": 18,
+        "dismissed_offer_banners": 1,
+        "rendered_cards": 260
+      },
+      "suite": {
+        "live": true,
+        "passed": 206,
+        "skipped": 0
+      },
+      "version": "162.0"
+    }
+  },
+  "date": "2026-12-12",
+  "export_added": 0,
+  "export_removed": 0,
+  "id_declarations_sha256": "ebccbddefa214710069098066364657471ede7f8c54100d65782f0aa4d1d6c5a",
+  "replay_fixture_sha256": "8774c01eb51db64c168c236fe81652140293362c714329559acde22c0067e94b",
+  "script_lines": {
+    "after": 6367,
+    "before": 6496
+  },
+  "unchanged_id_declarations": true,
+  "unchanged_metadata": true,
+  "userscript_sha256": "5d02700dfa14586c3d38849d8da9207c59a381a37f8e5ae97d1c87a791305cba",
+  "version": "1.9.0"
+}
