@@ -168,9 +168,16 @@ def confirmed_exclusion(value, confirmation, readings):
     elif field in ("features", "detailed_description", "brand_marketing", "further_description"):
         # Product information can carry the supplier's own explicit exclusion.
         # Keep the full sentence or feature, including any qualifications.
-        if (
-            quote not in re.split(r"(?<=[.!?])\s+", text)
-            or not re.search(
+        if quote not in re.split(r"(?<=[.!?])\s+", text):
+            return False
+        # A standalone footnote can spell out what the formula claim covers.
+        explicit_denial = re.fullmatch(
+            r"[*†‡ ]*(?:does|do) not contain (?:any )?(?:animal or )?animal[ -]derived (?:products|ingredients)\.?",
+            quote,
+            re.I,
+        )
+        if not explicit_denial and (
+            not re.search(
                 r"\b(?:(?:no |without |only non-|free from (?:[\w -]+, )*)"
                 r"animal[ -]derived ingredients|animal[ -]free)\b",
                 quote,

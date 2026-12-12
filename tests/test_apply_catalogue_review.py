@@ -280,6 +280,7 @@ class CandidateTests(unittest.TestCase):
             "Formulated without animal derived ingredients.",
             "Free from artificial perfume, colour, soap, animal derived ingredients or harsh chemicals.",
             "Uses only non-animal-derived ingredients.",
+            "††Does not contain any animal or animal derived products.",
         ):
             value["product"][field] = text
             cited = dict(support=[dict(field=field, quote=text)])
@@ -289,6 +290,7 @@ class CandidateTests(unittest.TestCase):
             "Animal free except for the topping.",
             "Not tested on animals.",
             "Free from sugar, contains animal derived ingredients.",
+            "Does not contain any animal derived products except for the shell.",
         ):
             value["product"][field] = text
             cited = dict(support=[dict(field=field, quote=text)])
