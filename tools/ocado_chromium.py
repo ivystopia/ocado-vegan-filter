@@ -3,11 +3,12 @@
 import os
 
 
-def chromium():
+def chromium(*, bidi=False):
     from selenium import webdriver
     from selenium.webdriver.chrome.service import Service
 
     options = webdriver.ChromeOptions()
+    options.enable_bidi = bidi
     options.binary_location = os.environ.get("CHROMIUM_BINARY", "/usr/lib/chromium/chromium")
     for flag in ("--headless=new", "--disable-dev-shm-usage", "--disable-background-networking", "--no-first-run"):
         options.add_argument(flag)

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Benchmark the userscript in clean Firefox using retained Ocado DOMs and images.
+"""Benchmark the userscript in clean browsers using retained Ocado DOMs and images.
 
 Variants are diagnostic ablations, not proposed release implementations.
 Replay pages block external resources with CSP. --live measures public Ocado pages
-without clicking controls or changing the installed userscript.
+without using shopping controls or changing the installed userscript.
 """
 
 import argparse
 import hashlib
 import json
-import os
 import platform
 import tempfile
 import threading
@@ -19,16 +18,18 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from selenium import webdriver
-from selenium.webdriver.firefox.options import Options
-from selenium.webdriver.support.ui import WebDriverWait
+from userscript_browser import BROWSERS, decline_advertising_cookies, headless_browser, wait_for_products
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = None
 SOURCE = ""
 
 INSTRUMENT = """
-  const audit = window.__audit = {runs: [], processCards:0, hydration:[], canvas:[], classScans:0, pending:()=>scheduled};
+  const audit = window.__audit = {runs: [], queues: [], processCards:0, hydration:[], canvas:[], classScans:0, pending:()=>scheduled};
+  if (typeof queueMutations === 'function') {
+    const originalQueue = queueMutations;
+    queueMutations = function(records) {const start=performance.now(); try{return originalQueue(records);}finally{audit.queues.push(performance.now()-start);}};
+  }
   const originalRun = run;
   run = function() {const start=performance.now(); try{return originalRun();}finally{audit.runs.push(performance.now()-start);}};
   const originalProcessCard = processCard;
@@ -135,6 +136,7 @@ def read_metrics(driver):
         failed:document.querySelectorAll('[data-ocado-vegan-filter-grayscale-failed-source]').length,
         dataUrlCharacters:[...document.images].reduce((n,i)=>n+(i.src.startsWith('data:')?i.src.length:0),0),
         states:[...document.querySelectorAll('.product-card-container')].map(c=>({
+          rendered:!!c.querySelector('a[href*="/products/"]'),
           muted:c.classList.contains('ocado-vegan-filter-muted'),
           button:c.querySelector('[data-test="counter-button"]')?.textContent,
           disabled:c.querySelector('[data-test="counter-button"]')?.disabled
@@ -142,17 +144,22 @@ def read_metrics(driver):
     """)
 
 
+def reset_metrics(driver):
+    driver.execute_script("""
+      Object.assign(window.__audit, {runs: [], queues: [], processCards: 0, hydration: [], canvas: [], classScans: 0});
+    """)
+
+
 def mutation_phase(driver, target, iterations=20):
-    driver.execute_script(
-        "window.__audit.runs=[]; window.__audit.processCards=0; window.__audit.hydration=[]; window.__audit.canvas=[];window.__audit.classScans=0;"
-    )
+    reset_metrics(driver)
     return driver.execute_async_script(
         """
       const target=arguments[0], iterations=arguments[1], done=arguments[2]; let n=0;
+      const el=target==='unrelated' ? document.querySelector('#unrelated')
+        : document.querySelector('.product-card-container a[href*="/products/"]').closest('.product-card-container');
       const ticks=[];let previous=performance.now();
       function step() {
-        if(n===iterations) {done({...window.__audit,ticks});return;}
-        const el=target==='unrelated' ? document.querySelector('#unrelated') : document.querySelector('.product-card-container');
+        if(n===iterations) {const {pending, ...audit}=window.__audit;done({...audit,ticks});return;}
         el.classList.toggle('audit-mutation');n++;
         requestAnimationFrame(()=>requestAnimationFrame(()=>{
           const now=performance.now();ticks.push(now-previous);previous=now;step();
@@ -168,6 +175,7 @@ def mutation_phase(driver, target, iterations=20):
 def run():
     global OUT, SOURCE
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", choices=BROWSERS, default="firefox")
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--stress", action="store_true")
     parser.add_argument("--live", action="store_true")
@@ -184,37 +192,30 @@ def run():
     if args.repeats < 1:
         parser.error("--repeats must be positive")
     SOURCE = args.userscript.read_text()
-    with tempfile.TemporaryDirectory(prefix="ocado-firefox-benchmark-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="ocado-benchmark-") as temporary:
         OUT = Path(temporary)
-        with zipfile.ZipFile(args.fixture) as archive:
-            archive.extractall(OUT)
-        run_benchmark(args)
+        with headless_browser(args.browser) as driver:
+            driver.set_window_size(1440, 1000)
+            driver.set_script_timeout(90)
+            report = {
+                "browser_name": args.browser,
+                "browser": driver.capabilities["browserVersion"],
+                "platform": platform.platform(),
+                "userscript_sha256": hashlib.sha256(SOURCE.encode()).hexdigest(),
+                "results": [],
+            }
+            if args.live:
+                run_live(driver, args, report)
+            else:
+                with zipfile.ZipFile(args.fixture) as archive:
+                    archive.extractall(OUT)
+                run_benchmark(driver, args, report)
 
 
-def run_benchmark(args):
+def run_benchmark(driver, args, results):
     fixtures, mapping = prepare()
     server, base = start_server()
-    options = Options()
-    options.add_argument("-headless")
-    if binary := os.environ.get("FIREFOX_BINARY"):
-        options.binary_location = binary
-    driver = webdriver.Firefox(options=options)
-    driver.set_window_size(1440, 1000)
-    driver.set_script_timeout(90)
-    results = {
-        "browser": driver.capabilities["browserVersion"],
-        "platform": platform.platform(),
-        "userscript_sha256": hashlib.sha256(SOURCE.encode()).hexdigest(),
-        "results": [],
-    }
     variants = args.variants
-    if args.live:
-        try:
-            run_live(driver, args, results)
-        finally:
-            driver.quit()
-            server.shutdown()
-        return
     try:
         for repetition in range(args.repeats):
             for name, fixture in fixtures.items():
@@ -265,8 +266,8 @@ def run_benchmark(args):
                     args.output.parent.mkdir(parents=True, exist_ok=True)
                     args.output.write_text(json.dumps(results, indent=2) + "\n")
     finally:
-        driver.quit()
         server.shutdown()
+        server.server_close()
 
 
 def run_live(driver, args, report):
@@ -276,14 +277,13 @@ def run_live(driver, args, report):
         for page, url in [
             ("promotions", "https://www.ocado.com/promotions"),
             ("milk", "https://www.ocado.com/search?q=milk"),
+            ("toiletries", "https://www.ocado.com/search?q=toiletries"),
         ]:
             for variant in args.variants if rep % 2 == 0 else list(reversed(args.variants)):
                 driver.get(url)
-                WebDriverWait(driver, 40).until(
-                    lambda d: (
-                        d.execute_script('return document.querySelectorAll(".product-card-container").length') >= 40
-                    )
-                )
+                wait_for_products(driver)
+                if not results:
+                    decline_advertising_cookies(driver)
                 time.sleep(2)
                 assert not driver.execute_script('return Boolean(document.querySelector("#ocado-vegan-filter-style"))')
                 before = driver.execute_script("""return {cards:document.querySelectorAll('.product-card-container').length,
@@ -293,14 +293,15 @@ def run_live(driver, args, report):
                 )
                 time.sleep(1)
                 initial = read_metrics(driver)
-                driver.execute_script(
-                    "window.__audit.runs=[];window.__audit.processCards=0;window.__audit.canvas=[];window.__audit.hydration=[];"
-                )
+                reset_metrics(driver)
                 for _ in range(8):
                     driver.execute_script("window.scrollBy(0,650);")
                     time.sleep(0.4)
                 time.sleep(0.5)
                 scrolled = read_metrics(driver)
+                offset = driver.execute_script("return window.scrollY;")
+                if offset <= 0:
+                    raise RuntimeError(f"{page}: page did not scroll")
                 row = {
                     "rep": rep,
                     "page": page,
@@ -309,6 +310,7 @@ def run_live(driver, args, report):
                     "compile_and_init_ms": init,
                     "initial": initial,
                     "scrolled": scrolled,
+                    "scroll_y": offset,
                 }
                 results.append(row)
                 args.output.parent.mkdir(parents=True, exist_ok=True)

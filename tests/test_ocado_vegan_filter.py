@@ -7,6 +7,7 @@ import base64
 import json
 import os
 import re
+import sys
 import time
 import unittest
 from pathlib import Path
@@ -20,6 +21,9 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import userscript_browser  # noqa: E402
+
 USERSCRIPT = ROOT / "ocado-vegan-filter.user.js"
 PROMOTIONS_URL = "https://www.ocado.com/promotions?source=header%20button"
 ADDITIONAL_VEGAN_SEARCH_URL = "https://www.ocado.com/search?q=Kuhne%20Gherkins"
@@ -47,18 +51,7 @@ MUTED_PROMOTION_RGB = "rgb(101, 67, 72)"
 
 
 def headless_browser() -> webdriver.Remote:
-    browser = os.environ.get("OCADO_TEST_BROWSER", "firefox")
-    if browser == "chromium":
-        from tools.ocado_chromium import chromium
-
-        return chromium()
-    if browser != "firefox":
-        raise ValueError(f"Unsupported OCADO_TEST_BROWSER: {browser}")
-    options = webdriver.FirefoxOptions()
-    options.add_argument("-headless")
-    if os.environ.get("FIREFOX_BINARY"):
-        options.binary_location = os.environ["FIREFOX_BINARY"]
-    return webdriver.Firefox(options=options)
+    return userscript_browser.headless_browser(os.environ.get("OCADO_TEST_BROWSER", "firefox"))
 
 
 def userscript() -> str:
@@ -726,21 +719,15 @@ def promotions_page_smoke_test() -> None:
     try:
         driver.set_window_size(1440, 1050)
         driver.set_page_load_timeout(90)
-        wait = WebDriverWait(driver, 90)
         driver.get(PROMOTIONS_URL)
-        wait.until(lambda d: d.execute_script("return document.readyState") in ("interactive", "complete"))
-        wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".product-card-container, [data-test^='fop-wrapper:'], [data-testid^='fop-wrapper:']")))
+        userscript_browser.wait_for_products(driver)
         assert not driver.execute_script("return Boolean(document.querySelector('#ocado-vegan-filter-style'))")
         driver.execute_script(userscript())
+        userscript_browser.decline_advertising_cookies(driver)
 
         rows: list[dict[str, object]] = []
         for _ in range(12):
             time.sleep(0.8)
-            # In a fresh test profile this overlay prevents the rest of the grid loading.
-            for button in driver.find_elements(By.CSS_SELECTOR, '[role="dialog"] button.ot-decline-ads'):
-                if button.is_displayed() and button.text.strip().lower() == "decline advertising cookies":
-                    button.click()
-                    break
             rows = collect_rows(driver)
             if (sum(bool(row["mutedClass"] and row["offerColor"]) for row in rows) >= 5
                     and any(row["mutedClass"] and row["offerPriceColor"] for row in rows)):

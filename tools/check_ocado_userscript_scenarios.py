@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""Check live Ocado layouts in clean Firefox without changing a basket or profile."""
+"""Check live Ocado layouts in clean browsers without changing a basket or profile."""
 
 import argparse
 import hashlib
 import json
-import os
 import re
 import time
 from pathlib import Path
 
-from selenium import webdriver
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.common.by import By
-from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
+
+from userscript_browser import BROWSERS, decline_advertising_cookies, headless_browser, wait_for_products
 
 ROOT = Path(__file__).resolve().parents[1]
 CARD_AUDIT = (ROOT / "tests/fixtures/ocado_card_audit.js").read_text()
@@ -31,24 +28,20 @@ def embedded_ids(source, name):
     return set(re.findall(r"\b\d+\b", match[1]))
 
 
-def check_rows(state, vegan_ids, nonvegan_ids):
+def check_rows(state, vegan_ids, nonvegan_ids, blocked_ids):
     issues = []
     counts = {"vegan": 0, "nonvegan": 0, "unknown": 0}
     rows = [row for row in state["rows"] if row["id"]]
     for row in rows:
-        positive = (
-            row["id"] in vegan_ids
-            or row["official"]
-            or row["hydration"]
-            or row["explicitName"]
-        )
-        expected = (
-            "vegan"
-            if positive
-            else "nonvegan"
-            if row["id"] in nonvegan_ids
-            else "unknown"
-        )
+        if row["id"] in nonvegan_ids:
+            expected = "nonvegan"
+        elif row["id"] in blocked_ids:
+            expected = "unknown"
+        elif row["id"] in vegan_ids or row["official"] or row["hydration"] or row["explicitName"]:
+            expected = "vegan"
+        else:
+            expected = "unknown"
+        positive = expected == "vegan"
         counts[expected] += 1
         failures = []
         if row["muted"] != (expected != "vegan"):
@@ -64,6 +57,8 @@ def check_rows(state, vegan_ids, nonvegan_ids):
             )
             if row["label"] not in allowed or row["marked"] != (not positive):
                 failures.append("button appearance")
+            if row["disabled"]:
+                failures.append("disabled Add button")
             if row["buttonOverflow"]:
                 failures.append("button text overflow")
             if row["addHit"] is False:
@@ -74,6 +69,8 @@ def check_rows(state, vegan_ids, nonvegan_ids):
             and ("saturate(0)" not in row["filter"] or row["opacity"] != "0.42")
         ):
             failures.append("image appearance")
+        if positive and row["filter"] is not None and "saturate(0)" in row["filter"]:
+            failures.append("muted vegan image")
         if row["imageLinkHit"] is False:
             failures.append("image link hit target")
         if failures:
@@ -83,6 +80,7 @@ def check_rows(state, vegan_ids, nonvegan_ids):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", choices=BROWSERS, default="firefox")
     parser.add_argument(
         "--userscript", type=Path, default=ROOT / "ocado-vegan-filter.user.js"
     )
@@ -103,18 +101,14 @@ def main():
         )
     )
     nonvegan_ids = embedded_ids(source, "KNOWN_NON_VEGAN_PRODUCT_IDS")
-    options = Options()
-    options.add_argument("-headless")
-    options.enable_bidi = True
-    if binary := os.environ.get("FIREFOX_BINARY"):
-        options.binary_location = binary
-    driver = webdriver.Firefox(options=options)
+    blocked_ids = embedded_ids(source, "BLOCKED_UNKNOWN_PRODUCT_IDS")
+    driver = headless_browser(args.browser, bidi=True)
     driver.set_page_load_timeout(45)
     wait = WebDriverWait(driver, 30)
     report = {
         "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
         "browser": driver.capabilities["browserVersion"],
-        "mode": "clean Firefox with injected script",
+        "mode": f"clean {args.browser} with injected script",
         "basket_actions": 0,
         "scenarios": [],
     }
@@ -130,39 +124,9 @@ def main():
             assert driver.execute_script("return innerWidth") == width
             for page, path in PAGES:
                 driver.get("https://www.ocado.com" + path)
-                wait.until(
-                    lambda d: d.execute_script(
-                        "return document.querySelector('.product-card-container a[href*=\"/products/\"]') !== null"
-                    )
-                )
+                wait_for_products(driver)
                 if not consent_handled:
-                    try:
-                        button = WebDriverWait(driver, 8).until(
-                            lambda d: next(
-                                (
-                                    b
-                                    for b in d.find_elements(
-                                        By.XPATH,
-                                        "//button[normalize-space()='Decline advertising cookies' or @id='onetrust-reject-all-handler']",
-                                    )
-                                    if b.is_displayed()
-                                ),
-                                False,
-                            )
-                        )
-                        button.click()
-                        wait.until(
-                            lambda d: (
-                                not any(
-                                    e.is_displayed()
-                                    for e in d.find_elements(
-                                        By.CSS_SELECTOR, ".onetrust-pc-dark-filter"
-                                    )
-                                )
-                            )
-                        )
-                    except TimeoutException:
-                        pass
+                    decline_advertising_cookies(driver)
                     consent_handled = True
                 assert not driver.execute_script(
                     "return !!document.getElementById('ocado-vegan-filter-style')"
@@ -173,12 +137,14 @@ def main():
                         for _ in range(6):
                             driver.execute_script("window.scrollBy(0,500);")
                             time.sleep(0.3)
+                        if driver.execute_script("return window.scrollY") <= 0:
+                            raise RuntimeError(f"{page}: page did not scroll")
                     state = None
 
                     def settled(d):
                         nonlocal state
                         state = d.execute_script("return " + CARD_AUDIT)
-                        rows, _, issues = check_rows(state, vegan_ids, nonvegan_ids)
+                        rows, _, issues = check_rows(state, vegan_ids, nonvegan_ids, blocked_ids)
                         return rows and state["styles"] == 1 and not issues
 
                     try:
@@ -192,11 +158,11 @@ def main():
                                 "page": page,
                                 "phase": phase,
                                 "width": width,
-                                "issues": check_rows(state, vegan_ids, nonvegan_ids)[2],
+                                "issues": check_rows(state, vegan_ids, nonvegan_ids, blocked_ids)[2],
                             }
                             args.output.write_text(json.dumps(report, indent=2) + "\n")
                         raise
-                    rows, counts, issues = check_rows(state, vegan_ids, nonvegan_ids)
+                    rows, counts, issues = check_rows(state, vegan_ids, nonvegan_ids, blocked_ids)
                     row = {
                         "page": page,
                         "phase": phase,

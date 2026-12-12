@@ -67,6 +67,7 @@
       add = !!b && /^Add\b/i.test(b.getAttribute("aria-label") || "");
     const imageRect = image?.getBoundingClientRect(),
       buttonRect = b?.getBoundingClientRect();
+    const hit = (rect) => document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
     return {
       id,
       official,
@@ -82,12 +83,9 @@
       opacity: image && getComputedStyle(image).opacity,
       imageLinkHit:
         imageRect && inView(imageRect) && image.complete && image.naturalWidth
-          ? !!document.elementFromPoint(imageRect.x + imageRect.width / 2, imageRect.y + imageRect.height / 2)?.closest('a[href*="/products/"]')
+          ? !!a && hit(imageRect)?.closest('a[href*="/products/"]')?.pathname === a.pathname
           : null,
-      addHit:
-        add && inView(buttonRect)
-          ? document.elementFromPoint(buttonRect.x + buttonRect.width / 2, buttonRect.y + buttonRect.height / 2)?.closest("button") === b
-          : null,
+      addHit: add && inView(buttonRect) ? hit(buttonRect)?.closest("button") === b : null,
     };
   });
   return {
