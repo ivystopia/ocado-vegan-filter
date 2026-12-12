@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Benchmark the userscript in clean browsers using retained Ocado DOMs and images.
 
-Variants are diagnostic ablations, not proposed release implementations.
+Use --baseline for alternating comparisons against an earlier userscript.
+The other variants are diagnostic ablations for historical releases.
 Replay pages block external resources with CSP. --live measures public Ocado pages
 without using shopping controls or changing the installed userscript.
 """
@@ -22,7 +23,6 @@ from userscript_browser import BROWSERS, decline_advertising_cookies, headless_b
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = None
-SOURCE = ""
 
 INSTRUMENT = """
   const audit = window.__audit = {runs: [], queues: [], processCards:0, hydration:[], canvas:[], classScans:0, pending:()=>scheduled};
@@ -54,8 +54,7 @@ SCOPED_OBSERVER = """new MutationObserver((records) => {
   })"""
 
 
-def source_for(variant):
-    source = SOURCE
+def source_for(variant, source):
     if "no_canvas" in variant:
         assert source.count("      replaceWithGrayscaleImage(image);") == 1
         source = source.replace("      replaceWithGrayscaleImage(image);", "")
@@ -173,7 +172,7 @@ def mutation_phase(driver, target, iterations=20):
 
 
 def run():
-    global OUT, SOURCE
+    global OUT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=BROWSERS, default="firefox")
     parser.add_argument("--repeats", type=int, default=5)
@@ -187,11 +186,18 @@ def run():
     )
     parser.add_argument("--fixture", type=Path, default=ROOT / "benchmarks/firefox-2026-09-04.zip")
     parser.add_argument("--userscript", type=Path, default=ROOT / "ocado-vegan-filter.user.js")
+    parser.add_argument("--baseline", type=Path, help="Compare a second file in the same browser, alternating run order")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
-    SOURCE = args.userscript.read_text()
+    source = args.userscript.read_text()
+    scripts = {variant: source_for(variant, source) for variant in args.variants}
+    if args.baseline:
+        if args.variants != ["current"]:
+            parser.error("--baseline cannot be combined with historical ablations")
+        baseline = args.baseline.read_text()
+        scripts["baseline"] = source_for("baseline", baseline)
     with tempfile.TemporaryDirectory(prefix="ocado-benchmark-") as temporary:
         OUT = Path(temporary)
         with headless_browser(args.browser) as driver:
@@ -201,30 +207,33 @@ def run():
                 "browser_name": args.browser,
                 "browser": driver.capabilities["browserVersion"],
                 "platform": platform.platform(),
-                "userscript_sha256": hashlib.sha256(SOURCE.encode()).hexdigest(),
+                "userscript_sha256": hashlib.sha256(source.encode()).hexdigest(),
                 "results": [],
             }
+            if args.baseline:
+                report["baseline_sha256"] = hashlib.sha256(baseline.encode()).hexdigest()
             if args.live:
-                run_live(driver, args, report)
+                run_live(driver, args, report, scripts)
             else:
                 with zipfile.ZipFile(args.fixture) as archive:
                     archive.extractall(OUT)
-                run_benchmark(driver, args, report)
+                run_benchmark(driver, args, report, scripts)
 
 
-def run_benchmark(driver, args, results):
+def run_benchmark(driver, args, results, scripts):
     fixtures, mapping = prepare()
     server, base = start_server()
-    variants = args.variants
+    variants = list(scripts)
     try:
         for repetition in range(args.repeats):
             for name, fixture in fixtures.items():
-                for variant in variants[repetition % len(variants) :] + variants[: repetition % len(variants)]:
+                offset = repetition % len(variants)
+                for variant in variants[offset:] + variants[:offset]:
                     multiplier = 8 if args.stress else 1
                     load_case(driver, base, name, fixture, mapping, multiplier)
                     compile_ms = driver.execute_script(
                         "const t=performance.now();(0,eval)(arguments[0]);return performance.now()-t;",
-                        source_for(variant),
+                        scripts[variant],
                     )
                     driver.execute_async_script("""
                       const done=arguments[0];
@@ -270,7 +279,7 @@ def run_benchmark(driver, args, results):
         server.server_close()
 
 
-def run_live(driver, args, report):
+def run_live(driver, args, report, scripts):
     results = report["results"]
     driver.set_page_load_timeout(60)
     for rep in range(args.repeats):
@@ -279,7 +288,7 @@ def run_live(driver, args, report):
             ("milk", "https://www.ocado.com/search?q=milk"),
             ("toiletries", "https://www.ocado.com/search?q=toiletries"),
         ]:
-            for variant in args.variants if rep % 2 == 0 else list(reversed(args.variants)):
+            for variant in scripts if rep % 2 == 0 else reversed(scripts):
                 driver.get(url)
                 wait_for_products(driver)
                 if not results:
@@ -289,7 +298,7 @@ def run_live(driver, args, report):
                 before = driver.execute_script("""return {cards:document.querySelectorAll('.product-card-container').length,
                   elements:document.querySelectorAll('*').length, images:[...document.querySelectorAll('.product-card-container img')].map(i=>({loaded:i.complete && i.naturalWidth>0,w:i.naturalWidth,h:i.naturalHeight}))};""")
                 init = driver.execute_script(
-                    "const t=performance.now();(0,eval)(arguments[0]);return performance.now()-t;", source_for(variant)
+                    "const t=performance.now();(0,eval)(arguments[0]);return performance.now()-t;", scripts[variant]
                 )
                 time.sleep(1)
                 initial = read_metrics(driver)
