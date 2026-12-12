@@ -8,6 +8,7 @@ import re
 import time
 from pathlib import Path
 
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
 from userscript_browser import BROWSERS, decline_advertising_cookies, headless_browser, wait_for_products
@@ -110,6 +111,7 @@ def main():
         "browser": driver.capabilities["browserVersion"],
         "mode": f"clean {args.browser} with injected script",
         "basket_actions": 0,
+        "dismissed_offer_banners": 0,
         "scenarios": [],
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -145,6 +147,14 @@ def main():
                         nonlocal state
                         state = d.execute_script("return " + CARD_AUDIT)
                         rows, _, issues = check_rows(state, vegan_ids, nonvegan_ids, blocked_ids)
+                        # Ocado sometimes floats an offer over the first column.
+                        # Close only that banner and repeat the full hit test.
+                        if any(f.endswith("hit target") for issue in issues for f in issue["failures"]):
+                            for close in d.find_elements(By.CSS_SELECTOR, 'button[data-test="popup-banner-close-button"]'):
+                                if close.is_displayed() and close.get_property("textContent").strip() == "Close pop-up":
+                                    close.click()
+                                    report["dismissed_offer_banners"] += 1
+                                    break
                         return rows and state["styles"] == 1 and not issues
 
                     try:

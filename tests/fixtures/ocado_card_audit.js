@@ -25,6 +25,10 @@
     if (v.retailerProductId) products.set(String(v.retailerProductId), v);
     for (const x of Object.values(v)) if (x && typeof x === "object") stack.push(x);
   }
+  // Check against the full record even when a campaign also quotes its ID.
+  for (const product of Object.values(window.__INITIAL_STATE__?.data?.products?.productEntities || {})) {
+    if (product?.retailerProductId) products.set(String(product.retailerProductId), product);
+  }
   const cards = [
     ...new Set(
       [...document.querySelectorAll('.product-card-container,[data-test^="fop-wrapper:"],[data-testid^="fop-wrapper:"]')].map((c) =>
