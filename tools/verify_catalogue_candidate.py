@@ -111,9 +111,17 @@ def verify(audit, userscript):
                 final = item.pop("final")
                 source = item.pop("source", None)
                 binding = item["context_hash"]
+                prior_status, prior_reason = previous[:2] if previous else ("new", None)
                 if (
                     item.pop("id") != pid
                     or row["id"] != pid
+                    or row["url"] != f"https://www.ocado.com/products/{pid}"
+                    or row["public_group"] != (public or "")
+                    or row["previous_status"] != prior_status
+                    or row["previous_reason"] != (prior_reason or "")
+                    or row["arbitrated"] != str(int(bool(item["readings"]["arbitration"])))
+                    or row["supplement"] != str(int(item["initial"] is not None))
+                    or (source is not None and row["name"] != source["product"]["name"])
                     or row["source_sha256"] != binding
                     or item["previous"] != previous
                     or item["fresh_hash"] != fresh

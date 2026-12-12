@@ -1,5 +1,6 @@
 """Transactional activation and provenance checks on a tiny isolated catalogue."""
 
+import csv
 import hashlib
 import io
 import json
@@ -506,6 +507,22 @@ class CandidateTests(unittest.TestCase):
                 verify.verify(self.output, script)
             script.write_text(updated)
             summaries = self.output / "decisions.csv"
-            summaries.write_text(summaries.read_text().replace("Plain apples.", "Changed."))
-            with self.assertRaisesRegex(ValueError, "Unmatched decision"):
-                verify.verify(self.output, script)
+            rows = list(csv.DictReader(io.StringIO(summaries.read_text())))
+            for field in (
+                "name",
+                "url",
+                "public_group",
+                "previous_status",
+                "previous_reason",
+                "arbitrated",
+                "supplement",
+                "rationale",
+            ):
+                with self.subTest(field=field):
+                    with summaries.open("w", newline="") as f:
+                        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+                        writer.writeheader()
+                        writer.writerow({**rows[0], field: "Changed."})
+                        writer.writerows(rows[1:])
+                    with self.assertRaisesRegex(ValueError, "Unmatched decision"):
+                        verify.verify(self.output, script)
