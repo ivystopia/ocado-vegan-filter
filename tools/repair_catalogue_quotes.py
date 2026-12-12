@@ -3,7 +3,9 @@
 A failed pass is still unfinished. The extra request uses the original prompt,
 evidence, model, response fields and validator. A description on the quote field
 reminds the model how to copy an exact substring. No earlier answer is supplied.
-The normal coordinator then reads the original and additional attempts together.
+For persistent transcription failures, --literal-quotes presents every field
+and its sentences as exact choices. The normal coordinator then reads the
+original and additional attempts together.
 """
 
 from __future__ import annotations
@@ -34,11 +36,24 @@ HELP = (
 )
 
 
-def quote_schema():
+def source_literals(value):
+    """Offer the original text without filtering for any outcome or topic."""
+    product = value["product"]
+    literals = [str(product["official_vegan"]), *value["flags"]]
+    for field in product.values():
+        if isinstance(field, str) and field.strip():
+            literals.append(field)
+            literals.extend(part for part in re.split(r"(?<=[.!?])\s+|\n+", field) if part.strip())
+    return sorted(set(literals))
+
+
+def quote_schema(value=None):
     schema = deepcopy(runner.SCHEMA)
     props = schema["properties"]["decisions"]["items"]["properties"]["support"]["items"]["properties"]
     # The original schema shares STRING across fields. Replace just this one.
     props["quote"] = dict(props["quote"], description=HELP)
+    if value is not None:
+        props["quote"]["enum"] = source_literals(value)
     return schema
 
 
@@ -129,13 +144,13 @@ def pending(root):
                 yield journal, role, value
 
 
-def repair(task):
+def repair(task, *, literal_quotes=False):
     journal, role, value = task
     pid = value["product"]["id"]
     prompt = runner.PROMPT + policy.encoded([value])
     model, effort = app.ROLES[role]
     binding = policy.digest(dict(version=runner.VERSION, prompt=prompt, model=model, effort=effort))
-    schema = quote_schema()
+    schema = quote_schema(value if literal_quotes else None)
     calls = []
     usage = codex_evidence.USAGE_JOURNAL.set(journal)
     logged = codex_evidence.CALL_RECORDS.set(calls)
@@ -175,12 +190,13 @@ def repair(task):
                     context_hash=binding,
                     schema_hash=policy.digest(schema),
                     description=HELP,
+                    literal_quotes=literal_quotes,
                     accepted=record.get("error") is None,
                 ),
             )
 
 
-def recover(root, apply, workers, limit):
+def recover(root, apply, workers, limit, literal_quotes=False):
     if not apply:
         tasks = list(pending(root))
         print("Exhausted quotations:", len(tasks))
@@ -197,7 +213,9 @@ def recover(root, apply, workers, limit):
         if limit:
             tasks = tasks[:limit]
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            for n, success in enumerate(pool.map(repair, tasks), 1):
+            for n, success in enumerate(
+                pool.map(lambda task: repair(task, literal_quotes=literal_quotes), tasks), 1
+            ):
                 print(n, len(tasks), "accepted" if success else "still invalid", flush=True)
 
 
@@ -207,5 +225,6 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, default=1, choices=range(1, 9))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--apply", action="store_true")
+    parser.add_argument("--literal-quotes", action="store_true")
     args = parser.parse_args()
-    recover(args.root, args.apply, args.workers, args.limit)
+    recover(args.root, args.apply, args.workers, args.limit, args.literal_quotes)

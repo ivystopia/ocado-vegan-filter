@@ -64,6 +64,30 @@ class QuoteRecoveryTests(unittest.TestCase):
             self.assertEqual(before, json.dumps(schema))
             self.assertEqual(before, json.dumps(quotes.runner.SCHEMA))
 
+    def test_literal_choices_keep_case_negation_and_full_fields_for_every_outcome(self):
+        value = self.value
+        value["product"]["details"] = "Not vegan. Contains egg.\nCheck label!"
+        value["flags"] = ["frozen"]
+        before = json.dumps(quotes.runner.SCHEMA)
+        schema = quotes.quote_schema(value)
+        props = schema["properties"]["decisions"]["items"]["properties"]["support"]["items"]["properties"]
+        options = props["quote"].pop("enum")
+        self.assertCountEqual(
+            options,
+            [
+                "1",
+                "0",
+                "Apples",
+                "frozen",
+                value["product"]["details"],
+                "Not vegan.",
+                "Contains egg.",
+                "Check label!",
+            ],
+        )
+        self.assertEqual(schema, quotes.quote_schema())
+        self.assertEqual(before, json.dumps(quotes.runner.SCHEMA))
+
     def test_incomplete_repair_is_not_silently_accepted(self):
         with (
             tempfile.TemporaryDirectory() as temp,
