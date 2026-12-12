@@ -1,0 +1,11 @@
+{
+  "attempt_journals": 2390,
+  "bytes": 208819163,
+  "capture_hash": "204d23bf889d2d4f8bf952ba6e16378ffbfa81fa315b2cb87bdc3e84288d9c22",
+  "cohort_hash": "fd573664f693a9d236ddfce4c9c9ad500eb0fb02093e2fb4397721a31ee28e00",
+  "format_repairs": 6,
+  "members": 7531,
+  "path": ".rollback-work/refresh-1.9.0-2026-12-11/catalogue-1.9.0-evidence.tar.gz",
+  "sha256": "c30007e74419a86882b34c1e027ee5245297ff9c6bad1b3c569d5d304741026a",
+  "verified": "SHA-256 of every decompressed member checked against its source. SQLite backups passed quick_check."
+}

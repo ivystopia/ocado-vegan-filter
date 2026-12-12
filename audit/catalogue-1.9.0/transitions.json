@@ -1,0 +1,52 @@
+{
+  "current_changed_fields": 7498,
+  "current_live_claims": {
+    "name": 371,
+    "slug": 371,
+    "tag": 5914
+  },
+  "final_by_scope": {
+    "changed to nonvegan": 2431,
+    "changed to unknown": 230,
+    "changed to vegan": 2891,
+    "new to nonvegan": 337,
+    "new to unknown": 857,
+    "new to vegan": 663,
+    "unknown to nonvegan": 1576,
+    "unknown to unknown": 14556,
+    "unknown to vegan": 621
+  },
+  "historical_extras": 17,
+  "initial_change_coverage": {
+    "historical": 52,
+    "unknown": 1044
+  },
+  "labels_changed": 4015,
+  "live_conflicts": 17,
+  "public_transitions": {
+    "INGREDIENTS_VEGAN_PRODUCT_IDS to KNOWN_NON_VEGAN_PRODUCT_IDS": 1,
+    "INGREDIENTS_VEGAN_PRODUCT_IDS to MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS": 50,
+    "INGREDIENTS_VEGAN_PRODUCT_IDS to OFFICIAL_VEGAN_PRODUCT_IDS": 9,
+    "INGREDIENTS_VEGAN_PRODUCT_IDS to unknown": 173,
+    "KNOWN_NON_VEGAN_PRODUCT_IDS to BLOCKED_UNKNOWN_PRODUCT_IDS": 2,
+    "KNOWN_NON_VEGAN_PRODUCT_IDS to INGREDIENTS_VEGAN_PRODUCT_IDS": 3,
+    "KNOWN_NON_VEGAN_PRODUCT_IDS to MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS": 13,
+    "KNOWN_NON_VEGAN_PRODUCT_IDS to OFFICIAL_VEGAN_PRODUCT_IDS": 2,
+    "KNOWN_NON_VEGAN_PRODUCT_IDS to unknown": 28,
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS to BLOCKED_UNKNOWN_PRODUCT_IDS": 2,
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS to INGREDIENTS_VEGAN_PRODUCT_IDS": 31,
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS to KNOWN_NON_VEGAN_PRODUCT_IDS": 5,
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS to OFFICIAL_VEGAN_PRODUCT_IDS": 422,
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS to unknown": 17,
+    "OFFICIAL_VEGAN_PRODUCT_IDS to BLOCKED_UNKNOWN_PRODUCT_IDS": 2,
+    "OFFICIAL_VEGAN_PRODUCT_IDS to INGREDIENTS_VEGAN_PRODUCT_IDS": 13,
+    "OFFICIAL_VEGAN_PRODUCT_IDS to KNOWN_NON_VEGAN_PRODUCT_IDS": 1,
+    "OFFICIAL_VEGAN_PRODUCT_IDS to MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS": 18,
+    "OFFICIAL_VEGAN_PRODUCT_IDS to unknown": 6,
+    "unknown to BLOCKED_UNKNOWN_PRODUCT_IDS": 3,
+    "unknown to INGREDIENTS_VEGAN_PRODUCT_IDS": 666,
+    "unknown to KNOWN_NON_VEGAN_PRODUCT_IDS": 1930,
+    "unknown to MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS": 580,
+    "unknown to OFFICIAL_VEGAN_PRODUCT_IDS": 38
+  }
+}

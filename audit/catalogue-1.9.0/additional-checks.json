@@ -1,0 +1,2025 @@
+[
+  {
+    "context_hash": "ae8eabb889c608e24246e97d5cb93c426ef4505489cd5c005c7a5b236b2d32bc",
+    "date": "2026-12-11",
+    "finding": "The listed antioxidants match. The vegetarian statement does not address their sourcing.",
+    "id": "10355011",
+    "name": "Walkers Salt & Shake Multipack Crisps 6x24g",
+    "quotes": [
+      "Salt (in sachet), Antioxidants (Rosemary Extract, Ascorbic Acid, Tocopherol Rich Extract, Citric acid)"
+    ],
+    "scope": "Walkers Salt & Shake UK",
+    "url": "https://www.walkers.co.uk/our-range/walkers-crisps/salt-and-shake"
+  },
+  {
+    "context_hash": "a5246c3f36e011c2a38495645a3bfd4b5f9e2fa720700c4db8f10b3a7bb356f4",
+    "date": "2026-12-11",
+    "finding": "The description and ingredients refer to gherkins. The assurance cannot be reliably applied to the onions.",
+    "id": "13914011",
+    "name": "Garner's Pickled Onions",
+    "quotes": [
+      "Suitable for vegetarians and vegans",
+      "Sliced gherkin ribbons pickled in a delicious gin infused white wine vinegar.",
+      "Gherkins (50%)"
+    ],
+    "scope": "Baxters listing headed Garner's Original Pickled Onions",
+    "url": "https://shop.baxters.com/collections/vegetarian/products/garners-original-pickled-onions-454g"
+  },
+  {
+    "context_hash": "354d143174f4585d12db6bb68bf3a74360a8fb1abf283b2f30d3bab369cd90ce",
+    "date": "2026-12-12",
+    "finding": "No applicable vegan confirmation was identified for the wheatgerm loaf.",
+    "id": "15911011",
+    "name": "Hovis Brown Wheatgerm Medium Sliced Bread",
+    "quotes": [
+      "Suitable for Vegetarians"
+    ],
+    "scope": "Hovis Wheatgerm, 400g",
+    "url": "https://www.hovis.co.uk/products/wheatgerm-400g"
+  },
+  {
+    "context_hash": "a1df746ef7f0156ef4110f152c8e87deff74cdade9b4dda3730291ad21f5ebc9",
+    "date": "2026-12-11",
+    "finding": "The producer confirms the explicit vegan reformulation and the same jojoba formula shown at Ocado.",
+    "id": "16820011",
+    "name": "NIVEA Soft Moisturiser Cream for Face Hands & Body",
+    "quotes": [
+      "is a vegan formula (no animal-derived ingredients)"
+    ],
+    "scope": "NIVEA UK Soft 75ml moisturiser",
+    "url": "https://www.nivea.co.uk/products/nivea-soft-tube-75ml-40058088905760045.html"
+  },
+  {
+    "context_hash": "ba2269c67e4c9a2aa1ef64c95969dc2f4a5f71bce571406c6985062349109803",
+    "date": "2026-12-12",
+    "finding": "The official sauce recipe lists sugar without stating how it was processed. Serving instructions do not change the composition.",
+    "id": "16844011",
+    "name": "Sharwood's Jalfrezi Indian Curry Sauce",
+    "quotes": [
+      "Ground Coriander Seeds, Sugar, Ginger Purée",
+      "Suitable for Vegetarians."
+    ],
+    "scope": "UK Jalfrezi curry sauce, 420g",
+    "url": "https://sharwoods.com/products/sharwoods-jalfrezi-curry-sauce-420g/"
+  },
+  {
+    "context_hash": "95ae13ce7e0a84bd0a80d8d8894963e84d6d79d09a25990979ada2d48addb461",
+    "date": "2026-12-12",
+    "finding": "The matching spray does not give a specific D3 source. The D1000 Vegan version is separately identified and cannot be substituted.",
+    "id": "200019011",
+    "name": "BetterYou D1000 Vitamin D Daily Oral Spray",
+    "quotes": [
+      "Vegetarians",
+      "the majority of our Vitamin D oral sprays is sourced from lanolin"
+    ],
+    "scope": "BetterYou D1000 IU Oral Spray, peppermint, standard version",
+    "url": "https://betteryou.com/collections/single-strength-sprays/products/vitamin-d1000-oral-spray"
+  },
+  {
+    "context_hash": "c0e6b9d4381f7aeac6449f82b0650cecd63911a674fb904e172e0c4fcdcac74d",
+    "date": "2026-12-12",
+    "finding": "The answer states a majority and identifies exceptions without a direct source assignment for this variant.",
+    "id": "200022011",
+    "name": "BetterYou D3000 Vitamin D Daily Oral Spray",
+    "quotes": [
+      "the majority of our Vitamin D oral sprays is sourced from lanolin"
+    ],
+    "scope": "BetterYou D3000 product FAQ",
+    "url": "https://betteryou.com/collections/vitamin-d-supplements/products/vitamin-d3000-oral-spray"
+  },
+  {
+    "context_hash": "8587a0cd8715c92c9481e4c51b7cb074aae71c377514029df61aba277db74eb9",
+    "date": "2026-12-11",
+    "finding": "The FAQ also names Akoma 55% chips. Neither statement covers the 48% Super Cookie chips.",
+    "id": "230822011",
+    "name": "Guittard Super Cookie Semisweet Chocolate Baking Chips 48%",
+    "page_text_sha256": "dfb31a88e70f91d67986538b87302f56324c80cb02d52793ef0e2ea8e896d03e",
+    "quotes": [
+      "Guittard Organic 66% and 74% Baking Wafers are made with organic cane sugar that is not processed using bone char."
+    ],
+    "scope": "Guittard FAQ on suitability and refining, multiple ranges",
+    "url": "https://guittard.com/learn/faqs"
+  },
+  {
+    "context_hash": "8587a0cd8715c92c9481e4c51b7cb074aae71c377514029df61aba277db74eb9",
+    "date": "2026-12-11",
+    "finding": "The ingredients align, but the page offers no assurance about processing the cane sugar in the UK pack.",
+    "id": "230822011",
+    "name": "Guittard Super Cookie Semisweet Chocolate Baking Chips 48%",
+    "quotes": [
+      "Cane sugar, cacao beans‡, cocoa butter‡, sunflower lecithin and vanilla."
+    ],
+    "scope": "Guittard Super Cookie Chips 48%, US 9 oz size",
+    "url": "https://guittard.com/product/baking-chips"
+  },
+  {
+    "context_hash": "7d46f036521aaaa5199797ea5ba3cbcd35ff71977205f48445676a0e2a9cae24",
+    "date": "2026-12-12",
+    "finding": "The explicit lanolin statement for Wellbaby Multi-vitamin Liquid does not establish the source in the drops.",
+    "id": "236448011",
+    "name": "Vitabiotics Wellbaby Multivitamin Vitamins & Minerals Drops 4-24mnths",
+    "quotes": [
+      "Wellbaby Multi-vitamin Drops"
+    ],
+    "scope": "Vitabiotics Wellbaby Multi-vitamin Drops 30ml",
+    "url": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-drops"
+  },
+  {
+    "context_hash": "d350efa634d41be4a0608e4b774ea9e6533c311fe39dce7b4c4e454ee6271815",
+    "date": "2026-12-11",
+    "finding": "The rubber is plant-derived. The manufacturer does not give the origin of the natural pigments in its applied paint.",
+    "id": "243493011",
+    "name": "Sophie La Girafe So'Pure Trio",
+    "quotes": [
+      "we use a paint composed of natural rubber that is mixed with natural pigments",
+      "pink pigment"
+    ],
+    "scope": "Sophie la girafe UK FAQ on colouring of the giraffe in the So'Pure Trio",
+    "url": "https://www.sophielagirafe.co.uk/pages/faqs"
+  },
+  {
+    "context_hash": "9333d3e53c50173a23c9fd16577c9caa9ae5034945d0275fa423fe2a973cecfd",
+    "date": "2026-12-11",
+    "finding": "This is the previously stocked formulation. The percentage, milk and soya lecithin match the older Ocado ingredients.",
+    "id": "247519011",
+    "name": "Nairns Gluten Free Chocolate Biscuit Break",
+    "page_text_sha256": "bb4731ffd0e87d25a8db48781c32e94473bcb6d2cb9ce1c1b4d9ee079f90e981",
+    "quotes": [
+      "Gluten Free Wholegrain Oats (56%)",
+      "Natural Vanilla Flavouring, Milk"
+    ],
+    "scope": "Nairn's Chocolate Chip Oat Biscuit Breaks, 56% oats recipe",
+    "url": "https://nairns.com/our-range/oat-biscuit-breaks/chocolate-chip-oat-biscuit-breaks"
+  },
+  {
+    "context_hash": "9333d3e53c50173a23c9fd16577c9caa9ae5034945d0275fa423fe2a973cecfd",
+    "date": "2026-12-11",
+    "finding": "The 54% recipe and sunflower lecithin match Ocado's new list. Only a precautionary milk warning remains. The manufacturer's shop confirms this recipe.",
+    "id": "247519011",
+    "name": "Nairns Gluten Free Chocolate Biscuit Break",
+    "page_text_sha256": "a802d175ee9ea4dc2f4d399687dbfa6c8aac5e39b465fb24668b98b35695cf44",
+    "quotes": [
+      "Gluten Free Wholegrain Oats (54%)",
+      "Sunflower Lecithin",
+      "Suitable for vegans / Plant based"
+    ],
+    "scope": "Nairn's UK shop, Gluten Free Chocolate Chip Biscuit Breaks 160g, 54% oats recipe",
+    "url": "https://shop.nairns-oatcakes.com/products/nairns-gluten-free-chocolate-chip-12-box"
+  },
+  {
+    "context_hash": "ae8b588a28f5d53588e90be6eb7274bcf1678a3540da50ddf99c7221785f4086",
+    "date": "2026-12-11",
+    "finding": "The product page matches this recipe but does not say how the added sugar is refined or confirm suitability for vegans.",
+    "id": "26251011",
+    "name": "Dolmio Stir In Sweet Pepper Pasta Sauce",
+    "quotes": [
+      "Modified Maize Starch, Basil, Sugar, Salt"
+    ],
+    "scope": "Dolmio UK Stir In Sweet Pepper Pasta Sauce",
+    "url": "https://www.dolmio.co.uk/products/stir-sauce/dolmio-stir-sweet-pepper-pasta-sauce-pot"
+  },
+  {
+    "context_hash": "3c4729befd606c4fed567b78ecfaada9ea0ce0065e2117fa546ffec835842a54",
+    "date": "2026-12-11",
+    "finding": "The product is vegetarian and milk is a precaution. Neither the name nor the flavourings establish chicken content or full vegan suitability.",
+    "id": "26556011",
+    "name": "Walkers Roast Chicken Multipack Crisps 6x25g",
+    "quotes": [
+      "Roast Chicken Seasoning [Sugar, Potassium Chloride, Salt, Flavourings",
+      "May Contain: Milk",
+      "Suitable for vegetarians"
+    ],
+    "scope": "Walkers UK Roast Chicken crisps",
+    "url": "https://www.walkers.co.uk/our-range/walkers-crisps/roast-chicken"
+  },
+  {
+    "context_hash": "921e6e1affbc160e05824f80bc22acc5dbefb378f6bcf68f6e44ea499dd47328",
+    "date": "2026-12-11",
+    "finding": "The manufacturer confirms sunflower lecithin. The same listing leaves sugar refining unaddressed.",
+    "id": "276653011",
+    "name": "Esgir Gluten Free Crunchy Crumbs",
+    "quotes": [
+      "Maíz, arroz, azúcar, sal, emulgente: lecitina de girasol."
+    ],
+    "scope": "Esgir Crunchy Crumbs 200g, Spain",
+    "url": "https://esgir.net/crunchy-crumbs-200g/"
+  },
+  {
+    "context_hash": "d43f573236e7ded3d21820fde094fd915617f5c8fd448e5004f634e5bd24d424",
+    "date": "2026-12-11",
+    "finding": "Vegetarian assurance only. No refining information.",
+    "id": "28912011",
+    "name": "Ben's Original Sweet & Sour Extra Pineapple Sauce",
+    "quotes": [
+      "Water, Tomatoes, Sugar, Pineapple (9.3%)",
+      "Sweet and Sour sauce is suitable for vegetarians"
+    ],
+    "scope": "Ben's Original UK 450g Sweet and Sour Extra Pineapple",
+    "url": "https://uk.bensoriginal.com/products/sweet-and-sour-extra-pineapple-sauce-450g-cooking-sauce"
+  },
+  {
+    "context_hash": "e281aac587102bc6fc8c5b6c2c8bf7f4f2f861b980ee735f9173eb7a80e06849",
+    "date": "2026-12-11",
+    "finding": "The standard sauce page leaves the source and processing of its added sugar unresolved.",
+    "id": "28913011",
+    "name": "Ben's Original Sweet & Sour Sauce",
+    "quotes": [
+      "Water, Tomatoes (13%), Sugar, Carrot (7.9%)"
+    ],
+    "scope": "Ben's Original UK 450g Sweet and Sour Sauce",
+    "url": "https://uk.bensoriginal.com/products/sweet-and-sour-sauce-450g-cooking-sauce"
+  },
+  {
+    "context_hash": "1f595baa0d24a09c77f3901f96df6cc5e74443cbb9c8195f9ecbf7599ec08791",
+    "date": "2026-12-11",
+    "finding": "Hydrea explicitly identifies this brush as unsuitable. Its separate plant bristle products have different materials.",
+    "id": "294283011",
+    "name": "Hydrea London Classic Short Handle Body Brush with Natural Bristle",
+    "quotes": [
+      "FSC™ Certified Beechwood | 100% Natural Bristle | Not Suitable for Vegans"
+    ],
+    "scope": "Hydrea London Classic short-handled dry and wet body brush in FSC beechwood with natural bristle",
+    "url": "https://hydrealondon.com/product/classic-dry-wet-body-brush-fsc-natural-bristle/"
+  },
+  {
+    "context_hash": "d1aadc9c9876e5002506e07d277aa18adacfdefa3a5af13d7fdee8cf630d5fa2",
+    "date": "2026-12-11",
+    "finding": "The matching medium mixed bristle brush uses boar hair. This evidence does not extend to its synthetic brushes.",
+    "id": "294369011",
+    "name": "Denman Cushion Brush Bristle & Nylon, Medium",
+    "quotes": [
+      "Equipped with a mix of nylon and natural boar bristles"
+    ],
+    "scope": "Denman UK D81M original, medium cushion brush with mixed natural bristle and nylon",
+    "url": "https://denmanbrush.com/products/d81m-medium-style-and-shine-brush"
+  },
+  {
+    "context_hash": "66e7544d598ac015d297d0869787cbe1fec07cffe80d4a49b2441f17558173f8",
+    "date": "2026-12-11",
+    "finding": "The manufacturer’s jar page does not confirm vegan suitability or how the sugar is refined.",
+    "id": "316638011",
+    "name": "Schwartz Jamaican Jerk Seasoning Jar",
+    "quotes": [
+      "Jamaican Jerk Seasoning"
+    ],
+    "scope": "Schwartz UK Jamaican Jerk Seasoning, 51g jar",
+    "url": "https://www.schwartz.co.uk/collections/all-schwartz/products/schwartz-jerk-seasoning"
+  },
+  {
+    "context_hash": "31d400a3be4f5e6406156544daa35e4790ab74644f17ee3b57e1b7c340539ced",
+    "date": "2026-12-11",
+    "finding": "JRS identifies the material of this specific litter as entirely recycled paper fibres. The statement is about the pellets themselves.",
+    "id": "325410011",
+    "name": "Pet's Dream Paper Pure Universal Cat & Small Animal Non-Clumping Litter",
+    "quotes": [
+      "Made of 100% recycled paper fibers",
+      "without chemical additives"
+    ],
+    "scope": "JRS Pet’s Dream Paper Pure litter",
+    "url": "https://www.jrs.eu/jrs_en/petcare/pets-dream.php"
+  },
+  {
+    "context_hash": "d966341ff776dc81e755cde975498365c12c7236c62ec3c1d53f06f0ca23bec7",
+    "date": "2026-12-11",
+    "finding": "The smoky bacon seasoning does not declare meat. The flavourings remain unspecified. A milk cross-contact warning is separate from the recipe.",
+    "id": "32866011",
+    "name": "Walkers Smoky Bacon Multipack Crisps 6x25g",
+    "quotes": [
+      "Smoky Bacon Seasoning [Flavourings, Yeast Extract",
+      "May Contain: Milk",
+      "Suitable for vegetarians"
+    ],
+    "scope": "Walkers UK Smoky Bacon crisps",
+    "url": "https://www.walkers.co.uk/our-range/walkers-crisps/smoky-bacon"
+  },
+  {
+    "context_hash": "7cf662d52641c523c4843bbe02f5c8b1f81aa2896c6a0b5267b14cfbcee23732",
+    "date": "2026-12-11",
+    "finding": "The current Ocado recipe lists no dairy. Sharwood’s identifies possible milk cross-contact and vegetarian suitability, without an applicable vegan assurance or a source for the sugar.",
+    "id": "385062011",
+    "name": "Sharwood's Peshwari Naan Breads",
+    "quotes": [
+      "Rapeseed Oil, Sugar",
+      "May contain: Milk, Wheat.",
+      "Suitable for Vegetarians."
+    ],
+    "scope": "Sharwood's 2 Peshwari Flame-Baked Naans",
+    "url": "https://sharwoods.com/products/sharwoods-2-peshwari-flame-baked-naans/"
+  },
+  {
+    "context_hash": "d31478342e4606e1900a29398f7e37336b26b6ccf1a7aa757e0ce1ddeda8e04e",
+    "date": "2026-12-11",
+    "finding": "The official frozen filo product matches the Ocado weight and listed recipe. The Ocado description for all-butter puff pastry remains a material identity conflict.",
+    "id": "38607011",
+    "name": "Jus-Rol Frozen Filo Pastry Sheets",
+    "quotes": [
+      "270g",
+      "corn starch",
+      "humectant: glycerol"
+    ],
+    "scope": "Jus-Rol UK Frozen Filo Pastry Sheets, 270g",
+    "url": "https://www.jusrol.co.uk/products/filo-pastry-sheets-frozen/"
+  },
+  {
+    "context_hash": "151d9c356397519b3cc8bf87037a2af2023b69de8b85891fffcd9e21ed645cbc",
+    "date": "2026-12-12",
+    "finding": "The exact recipe matches Ocado's Camomile & Honey despite the abbreviated name. The page gives a vegetarian claim and no vegan assurance that supersedes the May FAQ.",
+    "id": "39879011",
+    "name": "Twinings Camomile & Honey Tea Bags",
+    "quotes": [
+      "Camomile, Natural Vanilla and Honey Flavourings with other Natural Flavourings (7%).",
+      "This product is vegetarian."
+    ],
+    "scope": "Camomile, Honey & Vanilla, 20 tea bags",
+    "url": "https://twinings.co.uk/products/camomile-honey-vanilla-20-tea-bags"
+  },
+  {
+    "context_hash": "92f528f48d6787e22165a1ecffdcf6b1948f08b308b79d1a7f8bbbbcecde2950",
+    "date": "2026-12-11",
+    "finding": "Fazer identifies milk as a cross-contact risk in the 120g sweets. The Ocado recipe says traces but its allergen declaration separately says milk is present. The fat blends also differ, so the conflicting versions remain unresolved.",
+    "id": "407823011",
+    "name": "Fazer Marianne Chocolate Filled Mint Candies",
+    "quotes": [
+      "Suitable for vegans.",
+      "MAY CONTAIN MILK."
+    ],
+    "scope": "Fazer Marianne chocolate-filled peppermint sweets, 120g",
+    "url": "https://fazerpro.fazer.com/en-fi/catalog/products/candy/candy-bags/chocolate-bags/marianne-120-g/"
+  },
+  {
+    "context_hash": "4ff14ad62408da0e2c60e0275d8cdb801071cf092793876b9d492d36b12e45f9",
+    "date": "2026-12-11",
+    "finding": "The current Ocado recipe lists no dairy. Sharwood’s identifies possible milk cross-contact and vegetarian suitability, without an applicable vegan assurance or a source for the sugar.",
+    "id": "41284011",
+    "name": "Sharwood's Plain Naan Breads",
+    "quotes": [
+      "Rapeseed Oil, Sugar",
+      "May contain: Milk, Wheat.",
+      "Suitable for Vegetarians."
+    ],
+    "scope": "Sharwood's 2 Plain Flame-Baked Naans",
+    "url": "https://sharwoods.com/products/sharwoods-2-plain-flame-baked-naans/"
+  },
+  {
+    "context_hash": "a610b83658851a95c2824c81f0fc91f736f6990c2a80eeb4513227475611aee3",
+    "date": "2026-12-11",
+    "finding": "The current Ocado recipe lists no dairy. Sharwood’s identifies possible milk cross-contact and vegetarian suitability, without an applicable vegan assurance or a source for the sugar.",
+    "id": "41287011",
+    "name": "Sharwood's Plain Mini Naan Breads",
+    "quotes": [
+      "Rapeseed Oil, Sugar",
+      "May contain: Milk, Wheat.",
+      "Suitable for Vegetarians."
+    ],
+    "scope": "Sharwood's 4 Plain Mini Naans",
+    "url": "https://sharwoods.com/products/sharwoods-4-plain-mini-naans/"
+  },
+  {
+    "context_hash": "efa37774a9316f171c1e8e3a1ff2ff93e6bc801bded7474a97c4e01214eaef60",
+    "date": "2026-12-12",
+    "finding": "The Seed Sensations assurance does not apply to the distinct Seeded Batch recipe.",
+    "id": "426144011",
+    "name": "Hovis Seeded Batch",
+    "quotes": [
+      "Suitable for Vegetarians"
+    ],
+    "scope": "Hovis Seeded Batch",
+    "url": "https://www.hovis.co.uk/products/hovis-seeded-batch"
+  },
+  {
+    "context_hash": "928f4196d11c783ea8655fc7a568bd156620408f2498a54c9b9b4374f8832d3e",
+    "date": "2026-12-12",
+    "finding": "Current product wording and formula differ from Ocado’s Rose Hydrating Facial Oil. The different formula is not evidence that this listing’s ingredients have the same sourcing.",
+    "id": "430051011",
+    "name": "Super Facialist Rose Hydrating Facial Oil",
+    "quotes": [
+      "Vegan | Cruelty-Free | Travel-sized",
+      "Rosa Canina Fruit Oil"
+    ],
+    "scope": "Super Facialist, current Miracle Makeover Facial Oil 30ml listing",
+    "url": "https://www.superfacialist.co.uk/products/super-facialist-rosehip-hydrate-miracle-makeover-facial-oil-30ml"
+  },
+  {
+    "context_hash": "4790b4df6d736511fd06ffa5151f252bae1ef8a7b429d29ab6a53468ae3b2d5c",
+    "date": "2026-12-11",
+    "finding": "The material description does not identify all constituents of the white 38cm Dunisoft cutlery pockets on Ocado. Specifications for other Duni products do not establish this recipe.",
+    "id": "440669011",
+    "name": "White Dunisoft Large Luxury Paper Napkins",
+    "quotes": [
+      "premium airlaid 'linen-feel' Bio Dunisoft® and Dunilin® materials"
+    ],
+    "scope": "Duni UK napkin product guide, airlaid premium tissues and three-ply tissue brands",
+    "url": "https://uk.duni.com/napkins"
+  },
+  {
+    "context_hash": "710a36793b1499993e6787aaeb74c20d15094c5ef4361ece20abf2849ed44784",
+    "date": "2026-12-11",
+    "finding": "Walkers confirms these additions. No applicable vegan or source assertion was found.",
+    "id": "44482011",
+    "name": "Walkers Ready Salted Multipack Crisps",
+    "quotes": [
+      "Antioxidants (Rosemary Extract, Ascorbic Acid, Tocopherol Rich Extract, Citric acid)"
+    ],
+    "scope": "Walkers Ready Salted UK",
+    "url": "https://www.walkers.co.uk/our-range/walkers-crisps/ready-salted"
+  },
+  {
+    "context_hash": "4fb3f6a27f439869cd240dfa8bb8a0a780216abc2044d210906c886905c30019",
+    "date": "2026-12-11",
+    "finding": "The brand confirms the whole product is non-animal derived. The versions have different ingredient lists. Ocado independently gives the same assurance for its own listed version.",
+    "id": "44775011",
+    "name": "Simple Kind to Skin Gentle Care Handwash",
+    "quotes": [
+      "Simple Gentle Care Handwash is non-animal derived"
+    ],
+    "scope": "Simple UK Kind to Skin Gentle Care Handwash",
+    "url": "https://www.simple.co.uk/p/kind-to-skin-gentle-care-handwash.html/08712561847179"
+  },
+  {
+    "context_hash": "198c21ed2e66203dbd64fb0d366c217223eb6379eb22e8841c259d438635289e",
+    "date": "2026-12-11",
+    "finding": "Different composition from the Ocado listing with 47% olives, 20% almonds and added ascorbic acid. This gives no assurance for that recipe.",
+    "id": "455616011",
+    "name": "Epicure Manzanilla Olives Stuffed with Almonds",
+    "quotes": [
+      "Olives (44%), Water, Almonds (15%)"
+    ],
+    "scope": "Epicure Manzanilla with whole almonds",
+    "url": "https://www.epicure.co.uk/discover/manzanilla-olives-stuffed-with-whole-almonds"
+  },
+  {
+    "context_hash": "4f9524065d3e7f615db011a3ff2a810a5e8ec041098cf84f072ea409af8d846d",
+    "date": "2026-12-11",
+    "finding": "Different from the Ocado listing with 47% olives, citric acid and added ascorbic acid.",
+    "id": "455783011",
+    "name": "Epicure Manzanilla Stoneless Green Olives",
+    "quotes": [
+      "Olives (48%), Water, Salt",
+      "Acidity Regulator: Lactic Acid."
+    ],
+    "scope": "Epicure stoneless green Manzanilla",
+    "url": "https://www.epicure.co.uk/discover/manzanilla-olives-stoneless-green-olives"
+  },
+  {
+    "context_hash": "562550cc6842eec43b4d96dcfe8242111faa72f9140c7f0bd85d48fddc7b81b9",
+    "date": "2026-12-11",
+    "finding": "The single 200g can on the Heinz site also has added sugar. Its tomato percentage differs from the triple pack, and it does not resolve the source of the latter's sugar.",
+    "id": "464642011",
+    "name": "Heinz Triple Pack Spaghetti",
+    "quotes": [
+      "Tomatoes (45%), Water, Sugar"
+    ],
+    "scope": "Heinz UK Spaghetti 200g",
+    "url": "https://www.heinz.com/en-GB/products/05000157075383-spaghetti"
+  },
+  {
+    "context_hash": "a64b8c6f5fcba5c5e11be41061677a53a7627a161efba3df23e7374be2f95453",
+    "date": "2026-12-11",
+    "finding": "This is the 200ml bottle with a different product name and formulation. It is not used as confirmation for the 400ml Gentle Cleansing shampoo.",
+    "id": "487684011",
+    "name": "Simple Kind to Hair Gentle Cleansing Shampoo",
+    "quotes": [
+      "This sensitive scalp shampoo is vegan"
+    ],
+    "scope": "Simple UK Gentle Care Shampoo, 200ml",
+    "url": "https://www.simple.co.uk/p/kind-to-hair-gentle-care-shampoo.html/05011451102996"
+  },
+  {
+    "context_hash": "2457a0cc9c23f8e0e6c862727f0557448af30c72b4f0fec5663915b2d42340e3",
+    "date": "2026-12-11",
+    "finding": "The producer confirms added vitamin C and vegetarian suitability, without a source for the vitamin.",
+    "id": "505440011",
+    "name": "M&S Chargrilled Italian Artichokes",
+    "quotes": [
+      "Antioxidant: Ascorbic Acid (Vitamin C).",
+      "Vegetarian"
+    ],
+    "scope": "M&S UK Chargrilled Artichokes 162g",
+    "url": "https://www.marksandspencer.com/food/chargrilled-artichokes/p/fdp21056657"
+  },
+  {
+    "context_hash": "c207179f7e3a84f43da7a41592cfe504da4c952305013bcdee4b8c8d4fe99e7e",
+    "date": "2026-12-11",
+    "finding": "Matching juice and size but this page does not identify a source for the added antioxidant shown at Ocado.",
+    "id": "505618011",
+    "name": "M&S Collection Pressed Pink Lady Apple Juice 1L",
+    "quotes": [
+      "Pressed Pink Lady Apple Juice",
+      "Product Code: 00677806"
+    ],
+    "scope": "M&S UK Pressed Pink Lady Apple Juice 1L",
+    "url": "https://www.marksandspencer.com/food/products/p/fdp21006564"
+  },
+  {
+    "context_hash": "80a016602f312aa84140dfda494b0243e190711d6d2cddfe32ebc3ef264185f4",
+    "date": "2026-12-11",
+    "finding": "Ocado describes 47% olives and 10% pepper paste. This other recipe does not resolve the vitamin C source.",
+    "id": "507588011",
+    "name": "Epicure Manzanilla Olives Stuffed with Pimiento",
+    "quotes": [
+      "Olives (48%), Water, Minced Pimiento (11%)"
+    ],
+    "scope": "Epicure Manzanilla with pimiento",
+    "url": "https://www.epicure.co.uk/discover/manzanilla-olives-stuffed-with-pimiento"
+  },
+  {
+    "context_hash": "a5f53833d28b3405fdf9c8b82e09e0a946aedc52f09a844a7cc061cf1bd970eb",
+    "date": "2026-12-11",
+    "finding": "The manufacturer gives the same treatment agent but no source. The yeast source for the vitamin D is explicit.",
+    "id": "511049011",
+    "name": "M&S White Bloomer",
+    "quotes": [
+      "Flour Treatment Agent: Ascorbic Acid (Vitamin C)."
+    ],
+    "scope": "M&S UK 400g White Bloomer, code 00133418",
+    "url": "https://www.marksandspencer.com/food/white-bloomer/p/fdp60160487"
+  },
+  {
+    "context_hash": "86191a599a7f6316807c11d3c0a1a40f33630f58f62a9174fe0b6b85aa6f23e9",
+    "date": "2026-12-11",
+    "finding": "The product code and recipe match. The current recipe has a milk allergy warning without a declared milk ingredient. The source of the sugar is unresolved.",
+    "id": "512379011",
+    "name": "M&S Belgian Cocoa Dusted Chocolate Truffles",
+    "quotes": [
+      "Coconut Oil · Sugar · Fat Reduced Cocoa Powder",
+      "Not suitable for those with a Milk allergy."
+    ],
+    "scope": "M&S Belgian Cocoa Dusted Chocolate Truffles 260g, product 00739269",
+    "url": "https://www.marksandspencer.com/food/belgian-cocoa-dusted-chocolate-truffles/p/fdp21065252"
+  },
+  {
+    "context_hash": "bdc9d9cf986a996c2345cfc2a72c3a8cabafb3ca250d490a145e69768a409234",
+    "date": "2026-12-11",
+    "finding": "The four-pack and product code match. M&S still publishes the 25% potato recipe with sugar. Ocado has a 32% potato version without it. The refining issue is unresolved across the two versions.",
+    "id": "514848011",
+    "name": "M&S 4 Hand Wrapped Vegetable Samosas",
+    "quotes": [
+      "Cooked Potatoes (25%)",
+      "Sugar · Wheat Starch.",
+      "Product Code: 00672610"
+    ],
+    "scope": "M&S 4 Vegetable Samosas 208g, product 00672610",
+    "url": "https://www.marksandspencer.com/food/4-vegetable-samosas/p/fdp21006534"
+  },
+  {
+    "context_hash": "7749c01ae55c80fa0ff6c30e587ef13050f76d5312633fb709c7862fd831114d",
+    "date": "2026-12-11",
+    "finding": "The official page matches the product and pack size but gives no source for the added vitamin C in the Ocado listing.",
+    "id": "515989011",
+    "name": "M&S Coconut Water 750ml",
+    "quotes": [
+      "No Added Sugar",
+      "Product Code: 00763615"
+    ],
+    "scope": "M&S UK Coconut Water 750ml",
+    "url": "https://www.marksandspencer.com/food/coconut-water/p/fdp60148180"
+  },
+  {
+    "context_hash": "0a7641cbeba10754cd267afe92075f978d5a991f9ff6ffd2b297666b8496c5ba",
+    "date": "2026-12-11",
+    "finding": "The matched recipe and M&S vegan label agree. The explicit Ocado text identifies milk and egg as environmental allergen risks. There is no dairy or egg ingredient in the listed salad or dressing.",
+    "id": "517830011",
+    "name": "M&S Mexican Style Rice & Avocado",
+    "quotes": [
+      "Vegan",
+      "Sweetcorn (32%)",
+      "Not suitable for those with a Milk allergy.",
+      "Not suitable for those with an Egg allergy."
+    ],
+    "scope": "M&S UK Mexican-Style Rice and Avocado 200g",
+    "url": "https://www.marksandspencer.com/food/mexican-style-rice-and-avocado/p/fdp60068250"
+  },
+  {
+    "context_hash": "947f2b497964c9e02012f276ae173bb3453711c71879b07b990206511bfda0b4",
+    "date": "2026-12-11",
+    "finding": "The single samosa has a matching ingredient list without added sugar, supported by the same product code, pack weight and vegetable percentages.",
+    "id": "520221011",
+    "name": "M&S Large Vegetable Samosa",
+    "quotes": [
+      "Cooked Potatoes (9%) · Cauliflower (9%) · Spinach (7%) · Peas (4%)",
+      "Product Code: 00545037"
+    ],
+    "scope": "M&S Food On The Move Vegetable Samosa 100g, product 00545037",
+    "url": "https://www.marksandspencer.com/food/food-on-the-move-vegetable-samosa/p/fdp20133200"
+  },
+  {
+    "context_hash": "18f1c53418cf125a7c42f8ee7ae74c3770de278ca5a009a8f724e6242d5c99d9",
+    "date": "2026-12-12",
+    "finding": "The Granary Medium example linked as vegan has a separate listing. The half loaf is labelled vegetarian.",
+    "id": "54488011",
+    "name": "Hovis Granary Malted Half Loaf",
+    "quotes": [
+      "Hovis® Granary® 400g",
+      "Suitable for Vegetarians"
+    ],
+    "scope": "Granary 400g",
+    "url": "https://www.hovis.co.uk/products/hovis-granary-400g"
+  },
+  {
+    "context_hash": "ea681461bc7eb97ffcf9ed850d8c25012f5c00baaa19819786702b76fda044ec",
+    "date": "2026-12-11",
+    "finding": "Sugar is also present on the Grace page. Its refining is unspecified and there is no whole-product vegan claim.",
+    "id": "547982011",
+    "name": "Grace Pumpkin Flavour Soup Mix",
+    "quotes": [
+      "Corn Flour, Sugar, Hydrolysed Vegetable Protein"
+    ],
+    "scope": "Grace UK pumpkin soup mix",
+    "url": "https://www.gracefoods.co.uk/products/pumpkin-soup-mix"
+  },
+  {
+    "context_hash": "43a5b40ea192b823bdaa327944ef2224cdcd650cd100be637a3941ce0848a7df",
+    "date": "2026-12-11",
+    "finding": "The seasoning contains sugar. Neither a refining source nor a vegan assurance was found.",
+    "id": "548032011",
+    "name": "Dunns River Jerk Seasoning",
+    "quotes": [
+      "Salt, Coriander, Sugar, Rice Flour"
+    ],
+    "scope": "Dunn’s River jerk seasoning on Grace UK",
+    "url": "https://www.gracefoods.co.uk/products/jerk-seasoning"
+  },
+  {
+    "context_hash": "9310a1c2e7d9e2015b72587a5a75ac3ac9c957048cfd8c7876213d5e193eb292",
+    "date": "2026-12-11",
+    "finding": "The international page lacks the jojoba listed for this UK product. The UK formulation has its own explicit ingredient exclusion on Ocado.",
+    "id": "553924011",
+    "name": "Wella Silvikrin Firm Hold Hairspray",
+    "quotes": [
+      "Benzyl Salicylate, Limonene, Hexyl Cinnamal"
+    ],
+    "scope": "Wella Silvikrin Classic Firm Hold 4/5, 75 ml",
+    "url": "https://www.wella.com/international/hair-style/hairspray/silvikrin-classic-firm-hold-hairspray-hold-45-75-ml"
+  },
+  {
+    "context_hash": "15b0113c153c2d925e3f672b4d0cec6263f553822d8ff78a7f26bed84fb10013",
+    "date": "2026-12-11",
+    "finding": "The mix includes sugar. Vegetarian suitability does not establish the sugar source or vegan suitability.",
+    "id": "558446011",
+    "name": "M&S Sponge Cake Mix",
+    "quotes": [
+      "Wheatflour* · Sugar",
+      "Vegetarian"
+    ],
+    "scope": "M&S UK Sponge Cake Mix",
+    "url": "https://www.marksandspencer.com/food/sponge-cake-mix/p/fdp60701561"
+  },
+  {
+    "context_hash": "249a473a467b66a43e99e6913de4338f85dcde6b0c02587b5f5b2179ff3d058b",
+    "date": "2026-12-11",
+    "finding": "The cocoa mix also has an unqualified sugar entry. The suggested eggs and dairy are additions for preparation only.",
+    "id": "558447011",
+    "name": "M&S Chocolate Cake Mix",
+    "quotes": [
+      "Sugar · Wheatflour* · Fat Reduced Cocoa Powder"
+    ],
+    "scope": "M&S UK Chocolate Cake Mix",
+    "url": "https://www.marksandspencer.com/food/chocolate-cake-mix/p/fdp60701559"
+  },
+  {
+    "context_hash": "d25f1241bcbd642f7cfe3f4083f25f68c3ec38d958d24ddd729e762bdb60bbc8",
+    "date": "2026-12-11",
+    "finding": "The listed forms agree with Ocado. The source of the added vitamin is unspecified.",
+    "id": "558624011",
+    "name": "Daylesford Defend & Protect Vitamin C, Zinc & Manganese Immunity Formula",
+    "quotes": [
+      "Vitamin C (potassium ascorbate, magnesium ascorbate, calcium ascorbate, ascorbic acid, zinc ascorbate, manganese ascorbate)"
+    ],
+    "scope": "Daylesford Vitamin C, Zinc & Manganese Immunity Formula",
+    "url": "https://www.daylesford.com/vitamin-c-zinc-manganese-immunity-formula"
+  },
+  {
+    "context_hash": "b87499270f32d359aa16c5ef4fdfbf30c80ad0f9670e3a57e72b4c7630b45b6b",
+    "date": "2026-12-12",
+    "finding": "The current formula lists fruit flavourings and vitamin D. No current vegan claim was found that would supersede the named May FAQ exception.",
+    "id": "565581011",
+    "name": "Twinings Superblends Immune Support Blackcurrant & Raspberry Tea Bags",
+    "quotes": [
+      "This product is vegetarian.",
+      "Echinacea Root (10%)"
+    ],
+    "scope": "Superblends Immune Support, 20 envelopes",
+    "url": "https://twinings.co.uk/products/superblends-immune-support-20-envelopes"
+  },
+  {
+    "context_hash": "8929c9ae64ac7277ffa36c426aa4e596c3dd12edfe365ce3242c7967d91a7911",
+    "date": "2026-12-11",
+    "finding": "The manufacturer lists the shade. There is no explanation of sugar processing or vegan suitability.",
+    "id": "566506011",
+    "name": "Colour Splash Green Food Colour Gel",
+    "quotes": [
+      "Green"
+    ],
+    "scope": "Colour Splash colour gels, Green",
+    "url": "https://www.culpitt.com/product/food-colours/gels/colour-splash-colour-gel/"
+  },
+  {
+    "context_hash": "9b962b2347618d71ab9d2b97be83eccecef2ef9b026afdaa2d58faa40063236f",
+    "date": "2026-12-11",
+    "finding": "This specific shade is listed. No whole-product vegan or sugar sourcing statement was located.",
+    "id": "566507011",
+    "name": "Colour Splash Violet Food Colour Gel",
+    "quotes": [
+      "Violet"
+    ],
+    "scope": "Colour Splash colour gels, Violet",
+    "url": "https://www.culpitt.com/product/food-colours/gels/colour-splash-colour-gel/"
+  },
+  {
+    "context_hash": "851bf9916af27d9e6e949335b07a75f663850f7488ba198f3e82777cf0a3b1a2",
+    "date": "2026-12-11",
+    "finding": "The product page distinguishes the yeast from the vitamin C treatment but lacks source information for the latter.",
+    "id": "569179011",
+    "name": "M&S Super Seeded Cob",
+    "quotes": [
+      "Vitamin D Yeast (Yeast · Vitamin D)",
+      "Flour Treatment Agent: Ascorbic Acid."
+    ],
+    "scope": "M&S 450g Super Seeded Cob",
+    "url": "https://www.marksandspencer.com/food/super-seeded-cob-bread/p/fdp60532440"
+  },
+  {
+    "context_hash": "d3829ad4cfcf48d4920b3f651e4dc4e6900b2c5ebf228c1cc4d04241323af86a",
+    "date": "2026-12-11",
+    "finding": "Tyrrells gives a vegetarian mark and confirms sugar in the seasoning. Its processing remains unclear.",
+    "id": "570430011",
+    "name": "Tyrrells Lentil Sharing Crisps Sweet Chilli & Red Pepper",
+    "quotes": [
+      "sweet chilli & red pepper seasoning [sugar, rice flour"
+    ],
+    "scope": "Tyrrells Sweet Chilli & Red Pepper lentil crisps",
+    "url": "https://www.tyrrellscrisps.co.uk/range/lentil-crisps/lentil-crisps-sweet-chilli-red-pepper/"
+  },
+  {
+    "context_hash": "c9506261474007b6e3ec608ebd4b9c74601a26245c235606a26fead4053f2707",
+    "date": "2026-12-11",
+    "finding": "The previous separate sugar ingredient has gone. M&S confirms the replacement recipe with black treacle, a sugar refinery product, and no vegan declaration.",
+    "id": "573830011",
+    "name": "M&S Three Bean Chilli",
+    "quotes": [
+      "Green Chilli Purée · Black Treacle · Salt",
+      "Vegetarian"
+    ],
+    "scope": "M&S Three Bean Chilli with rice, 400g",
+    "url": "https://www.marksandspencer.com/food/three-bean-chilli/p/fdp60483595"
+  },
+  {
+    "context_hash": "efc644819504f99aebab88504bbbee2b33dc022e48828533adf41c304e159540",
+    "date": "2026-12-12",
+    "finding": "The current recipe contains the identified fig flavouring without an assurance that supersedes the named exception in the May FAQ.",
+    "id": "574703011",
+    "name": "Twinings Superblends Digest with Ginger & Turmeric Tea Bags",
+    "quotes": [
+      "This blend is suitable for vegetarians.",
+      "Natural Fig Flavouring"
+    ],
+    "scope": "Superblends Digest Ginger & Turmeric, 20 envelopes",
+    "url": "https://twinings.co.uk/products/superblends-digest-ginger-turmeric-20-envelopes"
+  },
+  {
+    "context_hash": "f722806f58e2beb77fafe946d5e081fd15e016415bc1c1650e704f58f6823c7f",
+    "date": "2026-12-11",
+    "finding": "No chicken is listed. The page does not resolve the added sugar source.",
+    "id": "577014011",
+    "name": "Dunns River Chicken Seasoning",
+    "quotes": [
+      "Salt, Mustard, Coriander, Flavour Enhancer (E621), Onion Powder, Rice Flour, Sugar"
+    ],
+    "scope": "Grace Foods UK Chicken Seasoning",
+    "url": "https://www.gracefoods.co.uk/products/chicken-seasoning"
+  },
+  {
+    "context_hash": "5dff9cb26156b3c3bd70085c98cfea068ed2dc8e8063257890c116b6a701b75b",
+    "date": "2026-12-11",
+    "finding": "The manufacturer confirms each of the three sugars. The page does not specify refining.",
+    "id": "588414011",
+    "name": "M&S Cinnamon Bun Mix",
+    "quotes": [
+      "Wheatflour* · Demerara Sugar · Sugar · Icing Sugar"
+    ],
+    "scope": "M&S Cinnamon Bun Mix",
+    "url": "https://www.marksandspencer.com/food/cinnamon-bun-mix/p/fdp60701557"
+  },
+  {
+    "context_hash": "41f655b7fc5d2b945543585efa644720d83ded4fa0ded764f0196a61e866ca6a",
+    "date": "2026-12-12",
+    "finding": "No suitability confirmation here for this alcohol-free recipe. Do not extend the standard beer’s UK claim.",
+    "id": "603093011",
+    "name": "Asahi Super Dry 0% Alcohol-Free Beer Lager Cans",
+    "page_text_sha256": "f6deef5269b2b1a5343ffb2be959cb05f3ff51c809ffd13081a114356e9faa65",
+    "quotes": [
+      "Water, Barley malt, Corn grits, Hops, Corn Starch, Natural Flavours"
+    ],
+    "scope": "Asahi UK, Asahi Super Dry 0.0%",
+    "url": "https://www.asahibeer.co.uk/products/asd-00"
+  },
+  {
+    "context_hash": "a88841cb18ee31c01ef515703a7ea31aa5ed58ffa89e632fc2bad9721091e874",
+    "date": "2026-12-11",
+    "finding": "No assurance was found covering the added sugar or vitamin C in the Ocado listing.",
+    "id": "610856011",
+    "name": "Epicure Mango Slices in Light Syrup",
+    "quotes": [
+      "PERUVIAN MANGO SLICES",
+      "in light syrup"
+    ],
+    "scope": "Epicure mango slices in light syrup",
+    "url": "https://www.epicure.co.uk/discover/peruvian-mango-slices-in-light-syrup"
+  },
+  {
+    "context_hash": "7ff81b096b25dc70e7e608aebd22054b2544ad2712e6bd4742bee58570e79ac6",
+    "date": "2026-12-11",
+    "finding": "M&S lists cocoa butter where Ocado lists reduced-fat cocoa powder. Both recipes have added sugar without sourcing information.",
+    "id": "613890011",
+    "name": "M&S Collection Belgian Dark Hot Chocolate Flakes",
+    "quotes": [
+      "Cocoa Mass · Sugar · Cocoa Butter",
+      "Vegetarian"
+    ],
+    "scope": "M&S Collection Belgian Dark Hot Chocolate Flakes 250g",
+    "url": "https://www.marksandspencer.com/food/collection-belgian-dark-hot-chocolate-flakes/p/fdp60623365"
+  },
+  {
+    "context_hash": "b97735ff5365feb18e5e32a21175da24bb276eba660604361fd9d131d8ad4950",
+    "date": "2026-12-11",
+    "finding": "The free-from statement lists specific allergens and does not resolve sugar refining in either the squares or chips.",
+    "id": "618881011",
+    "name": "Angelic Free From Chocolate Chip Oat Squares",
+    "quotes": [
+      "Free from nuts, dairy, soya, eggs and gluten",
+      "Sugar, Chocolate Chips (6%)"
+    ],
+    "scope": "Angelic Free From Chocolate Chip Oat Squares",
+    "url": "https://angelicfreefrom.co.uk/shop/chocolate-chip-oat-squares/"
+  },
+  {
+    "context_hash": "31895856722e5341e3a841159f52030e12e5b690bce0e1864c880946ad7dbc6d",
+    "date": "2026-12-11",
+    "finding": "The producer corroborates the fruit mixture and sugar without a further processing declaration.",
+    "id": "619873011",
+    "name": "Daylesford Organic Plum & Cranberry Chutney",
+    "quotes": [
+      "Plums (61%), diced onion, raw can sugar"
+    ],
+    "scope": "Daylesford Plum & Cranberry Chutney",
+    "url": "https://www.daylesford.com/shop/grocery/pantry/chutney-ferments/plum-cranberry-chutney"
+  },
+  {
+    "context_hash": "09efb789ca43c5acfd730289aa4a9e569586f01e21290fc21c9b4086a61ea135",
+    "date": "2026-12-11",
+    "finding": "A different recipe containing vegetable ghee and no separate sugar. It cannot establish how the sugar in the four-pack listed by Ocado was refined.",
+    "id": "619915011",
+    "name": "M&S Mini Plain Naans",
+    "quotes": [
+      "Wheat Fibre · Vegetable Ghee (Palm Oil · Rapeseed Oil)"
+    ],
+    "scope": "M&S Mini Plain Naans, 282g",
+    "url": "https://www.marksandspencer.com/food/mini-plain-naans/p/fdp61217985"
+  },
+  {
+    "context_hash": "c6234edb9a998c8603f3e767b05bd3301bf4c2225074be2c635f06ae44758217",
+    "date": "2026-12-11",
+    "finding": "The proportions differ, but both versions have added vitamin C with no source declaration.",
+    "id": "620081011",
+    "name": "M&S Clean Greens",
+    "quotes": [
+      "Cucumber Juice (38%) · Apple Juice (38%)",
+      "Kale Juice (1.5%) · Vitamin C."
+    ],
+    "scope": "M&S Clean Greens 750ml",
+    "url": "https://www.marksandspencer.com/food/clean-greens/p/fdp60627296"
+  },
+  {
+    "context_hash": "fd1a07f51aa6470b0de101ee187a8f83cb869ca468ec8a914b4bba9189402bda",
+    "date": "2026-12-12",
+    "finding": "Murine describes the 0.20% formulation with aloe. Ocado supplies an exclusion of animal components alongside a different 0.15% formula with witch hazel. Coverage is unclear.",
+    "id": "626366011",
+    "name": "Murine Dry & Tired Eyes",
+    "quotes": [
+      "0.20% Hyaluronic acid",
+      "Aloe vera gel"
+    ],
+    "scope": "Murine Dry & Tired Eye Drops",
+    "url": "https://murine.co.uk/murine-dry-tired-eye-drops/"
+  },
+  {
+    "context_hash": "825be625fcda794493dcda23eec91ff133b4ea1ee60d8dd71be5dac713aaf3de",
+    "date": "2026-12-12",
+    "finding": "The same sugar is present on the supplier page. Vegetarian suitability does not resolve its processing.",
+    "id": "627095011",
+    "name": "M&S Sriracha Flavour Lentil Chips",
+    "quotes": [
+      "Pea Starch · Sugar · Potassium Chloride",
+      "Vegetarian"
+    ],
+    "scope": "M&S Sriracha Flavour Lentil Chips 110g",
+    "url": "https://www.marksandspencer.com/food/sriracha-flavour-lentil-chips/p/fdp60634055"
+  },
+  {
+    "context_hash": "5b47bb83d5bdcba99684f070c424bd0bea9ea651a94d5bb564e4e82f9b867d33",
+    "date": "2026-12-12",
+    "finding": "The current product page lists elastin. The manufacturer’s indexed answer to the Swimcap vegan question excludes this ingredient. Ocado’s allergen text says vegan.",
+    "id": "629145011",
+    "name": "Philip Kingsley Swimcap Water Resistant Mask 100ml",
+    "quotes": [
+      "Hydrolyzed Elastin, Castor Oil & Olive Oil",
+      "products that contain Keratin, Elastin or Lanolin will not be vegan."
+    ],
+    "scope": "Philip Kingsley Swimcap 100ml and the UK manufacturer’s product Q&A",
+    "url": "https://www.philipkingsley.co.uk/swimcap-100ml.html"
+  },
+  {
+    "context_hash": "f4f6ec7b3d5ac51ef09c5fe27e2d7ee773162cf2a6d120d6c03daa013428dd68",
+    "date": "2026-12-12",
+    "finding": "The satay sauce includes added sugar. The suggestion of a vegan topping does not confirm that the product is vegan.",
+    "id": "632764011",
+    "name": "M&S Satay Noodle Box",
+    "quotes": [
+      "Water · Sugar · Salt) · Sugar · Garlic",
+      "Vegetarian"
+    ],
+    "scope": "M&S Satay Noodle Box 300g",
+    "url": "https://www.marksandspencer.com/food/SATAY%20NOODLE%20BOX/p/fdp60633193"
+  },
+  {
+    "context_hash": "32e5c7e19b6aa8639e631f1d231428e73b6e78d781ff9d685ae31c9ef203528a",
+    "date": "2026-12-12",
+    "finding": "M&S confirms the sugar in the sauce without providing refining details.",
+    "id": "632767011",
+    "name": "M&S Chilli & Sesame Noodle Box",
+    "quotes": [
+      "Sugar · Salt) · Sugar · Rice Bran Oil",
+      "Vegetarian"
+    ],
+    "scope": "M&S Chilli and Sesame Noodle Box 300g",
+    "url": "https://www.marksandspencer.com/food/microwave-chilli-and-sesame-noodle-box/p/fdp60633208"
+  },
+  {
+    "context_hash": "7b417c38f97fe2a9b66c3460d6755a07c0715e7bab5144b33255927a19f7215a",
+    "date": "2026-12-12",
+    "finding": "The included sweet and sour sauce uses sugar without a source declaration.",
+    "id": "632770011",
+    "name": "M&S Sweet & Sour Noodle Box",
+    "quotes": [
+      "Capsicum · Sugar · Carrots",
+      "Vegetarian"
+    ],
+    "scope": "M&S Sweet and Sour Noodle Box 300g",
+    "url": "https://www.marksandspencer.com/food/microwave-sweet-and-sour-noodle-box/p/fdp60633192"
+  },
+  {
+    "context_hash": "9c68649527aed0cff29c34ce48edc628e90470cc84c98cdd204adaf6cc19c7fe",
+    "date": "2026-12-12",
+    "finding": "The official recipe confirms sugar and treacle without sourcing or vegan suitability information.",
+    "id": "635494011",
+    "name": "Sharwood's Japanese Teriyaki Cooking Sauce",
+    "quotes": [
+      "Water, Black Treacle (11%), Sugar",
+      "Suitable for Vegetarians."
+    ],
+    "scope": "Sharwood’s Japanese Teriyaki Cooking Sauce 420g",
+    "url": "https://sharwoods.com/products/sharwoods-east-asian-japanese-teriyaki-420g/"
+  },
+  {
+    "context_hash": "2e25eed51e7d5ee97a5ffdf62ad642114f31ba3cd3bf971a50d890bf72086f07",
+    "date": "2026-12-12",
+    "finding": "This matches the regular wheat-based product. A vegan claim for a separate wheat-free cone does not apply.",
+    "id": "636379011",
+    "name": "M&S 6 Dipped Waffle Cones",
+    "quotes": [
+      "Wheatflour (contains Gluten) · Sugar · Palm Oil"
+    ],
+    "scope": "M&S Dipped Waffle Cones 204g",
+    "url": "https://www.marksandspencer.com/food/dipped-waffle-cones/p/fdp60678465"
+  },
+  {
+    "context_hash": "ffcbde80094919217e88d160fc66b014b4da01a0830d8263f263882d0efe88fb",
+    "date": "2026-12-12",
+    "finding": "Sugar is in the official blend. A generic vegan menu link gives no assurance for this item.",
+    "id": "638572011",
+    "name": "Bart Piri Piri Spice Blend",
+    "quotes": [
+      "Red Bell Pepper (13%), Sugar, Chilli Flakes (12%)"
+    ],
+    "scope": "Bart Piri Piri spice blend",
+    "url": "https://bart.co.uk/products/piri-piri-spice-blend"
+  },
+  {
+    "context_hash": "f857a7ce75ef61cf3324a130346eadb91eec551377a751aa0292adaff235c9df",
+    "date": "2026-12-12",
+    "finding": "M&S identifies the vitamin D source as yeast but leaves the separate vitamin C treatment unspecified.",
+    "id": "640184011",
+    "name": "M&S The 70/30 Loaf",
+    "quotes": [
+      "Flour Treatment Agent: Ascorbic Acid.",
+      "Vegetarian"
+    ],
+    "scope": "M&S The 70/30 Loaf 800g",
+    "url": "https://www.marksandspencer.com/food/the-7030-loaf/p/fdp60708329"
+  },
+  {
+    "context_hash": "9a9d8ee1bcf60efa361d3bfef9ad654f6355dbaedd51cef3cac49a4c7588bb12",
+    "date": "2026-12-12",
+    "finding": "M&S lists sugar with no specific refining or vegan assurance.",
+    "id": "641916011",
+    "name": "M&S Scottish Oatcakes",
+    "quotes": [
+      "Oatmeal (76%) · Wheatflour* · Palm Oil · Sugar · Sea Salt"
+    ],
+    "scope": "M&S Scottish Oatcakes 300g",
+    "url": "https://www.marksandspencer.com/food/scottish-oatcakes/p/fdp60694659"
+  },
+  {
+    "context_hash": "47bea972948b54428e4e3469b4577e75437c6ff37c9c0600fa68fe86b5618183",
+    "date": "2026-12-12",
+    "finding": "Daylesford confirms the sugar and vitamin C additions without source information.",
+    "id": "64247011",
+    "name": "Daylesford Organic Apricot Nectar",
+    "quotes": [
+      "sugar, antioxidant: ascorbic acid"
+    ],
+    "scope": "Daylesford Organic Apricot Nectar 750ml",
+    "url": "https://www.daylesford.com/organic-apricot-nectar-750ml"
+  },
+  {
+    "context_hash": "15c28102dc5877f8b8a7877a730288c436ed202b22b951c33a7b2f35ac2d871f",
+    "date": "2026-12-12",
+    "finding": "The vegan wording on the range page concerns salted edamame. It does not establish suitability for the Thai crispies.",
+    "id": "646832011",
+    "name": "Mitsuba Thai Chili Crispies",
+    "quotes": [
+      "A crispy bite with the taste explosion of Thai red chilli peppers."
+    ],
+    "scope": "Mitsuba Thai Chilli Crispies",
+    "url": "https://mitsubasnacks.com/de/pages/flavours"
+  },
+  {
+    "context_hash": "871d3e81bb4158d21a468fb0616d3a172ac44faf621e01aca2e327195a49f270",
+    "date": "2026-12-12",
+    "finding": "The exact product page identifies vegetarian suitability and includes two sugars. This does not establish their processing.",
+    "id": "647919011",
+    "name": "Bonne Maman Sweet & Crunchy Peanut Spread",
+    "quotes": [
+      "Roasted peanuts 79%, sugar",
+      "V (Suitible for vegetarians)"
+    ],
+    "scope": "Bonne Maman UK Sweet & Crunchy Peanut Spread",
+    "url": "https://www.bonnemaman.co.uk/products/sweet-crunchy-peanut-spread"
+  },
+  {
+    "context_hash": "08667d4664ec27626e34293431f6d986158a01460d14105d23ecd7dcc52a8d02",
+    "date": "2026-12-12",
+    "finding": "No explicit vegan statement or sugar source was given for the curry, which includes sugar in several components.",
+    "id": "648294011",
+    "name": "STOCKED Curried Chickpeas Ready Meal",
+    "quotes": [
+      "Plant Based",
+      "Mango Chutney (mango (55%), sugar"
+    ],
+    "scope": "STOCKED Curried Chickpeas",
+    "url": "https://stockedfood.com/products/curried-chickpeas"
+  },
+  {
+    "context_hash": "6b8d828d78e69366c6e0497461273f4d29538340ce713da777ef910133937a2a",
+    "date": "2026-12-12",
+    "finding": "The Batch loaf has a starter dough recipe and a vegetarian claim. The Farmhouse Soft White example is a different loaf.",
+    "id": "649464011",
+    "name": "Hovis Premium Farmhouse White Batch",
+    "quotes": [
+      "Hovis® Farmhouse Batch",
+      "Suitable for Vegetarians"
+    ],
+    "scope": "Hovis Farmhouse Batch",
+    "url": "https://www.hovis.co.uk/products/farmhouse-batch"
+  },
+  {
+    "context_hash": "3fea6bc6f70cbf2e36065b50d9dbaa451e8880fd772f14d21f7086c81796e78a",
+    "date": "2026-12-12",
+    "finding": "The producer explicitly describes the matching recipe as vegan. Ocado explains the milk warning as environmental contact. No milk ingredient is listed.",
+    "id": "649519011",
+    "name": "M&S 4 Banana and Chocolate Pressed Fruit Bars",
+    "quotes": [
+      "Vegan",
+      "Not suitable for those with a Milk allergy.",
+      "Almond Butter (14%) · Almonds (13%)"
+    ],
+    "scope": "M&S Banana and Chocolate Pressed Fruit Bars, 140g",
+    "url": "https://www.marksandspencer.com/food/banana-and-chocolate-pressed-fruit-bars/p/fdp60713639"
+  },
+  {
+    "context_hash": "4baadbd1a94dc2b87bcda4b3b0b0773ecab1fa8346b262986edde95ff57d0a3d",
+    "date": "2026-12-12",
+    "finding": "The plain naan recipe includes sugar with no vegan or refining statement.",
+    "id": "650676011",
+    "name": "M&S 2 Plain Naans",
+    "quotes": [
+      "Wheat Gluten · Yeast · Sugar",
+      "Vegetarian"
+    ],
+    "scope": "M&S Plain Naans 200g",
+    "url": "https://www.marksandspencer.com/food/plain-naans/p/fdp60734008"
+  },
+  {
+    "context_hash": "9d1fad29573983e8020da59a9fe4a0325e6573ce2757c0491e03b30a0554b1ce",
+    "date": "2026-12-12",
+    "finding": "The producer confirms the added sugar at the end of the ingredients and makes no applicable vegan declaration.",
+    "id": "651804011",
+    "name": "M&S Sea Salt & Malt Vinegar Crisps",
+    "quotes": [
+      "Malic Acid, Tartaric Acid · Sugar.",
+      "Vegetarian"
+    ],
+    "scope": "M&S Salt & Malt Vinegar Crisps 150g",
+    "url": "https://www.marksandspencer.com/food/salt-and-malt-vinegar-crisps/p/fdp60725909"
+  },
+  {
+    "context_hash": "cee60921e64b11fca3eb724cacaefca35f9afe83947758fe58553b7218f6d88d",
+    "date": "2026-12-12",
+    "finding": "The blend itself contains honey, which Ocado quantifies as 5% honey powder. Separate recipe suggestions also mention honey. The vegan tag conflicts with the actual contents.",
+    "id": "658509011",
+    "name": "Schwartz Air Fryer Sweet & Sticky Chinese BBQ Seasoning Drum",
+    "quotes": [
+      "MADE WITH HONEY, SOY SAUCE AND STAR ANISE"
+    ],
+    "scope": "Schwartz Air Fryer Sweet & Sticky Chinese BBQ Seasoning",
+    "url": "https://www.schwartz.co.uk/products/air-fry-sweet-sticky-chinese-bbq-seasoning"
+  },
+  {
+    "context_hash": "7e1b4eab058914a5c5f0d6bb493033b020b5822ea77a448a86de53f9551373c1",
+    "date": "2026-12-12",
+    "finding": "The manufacturer’s recipe differs from the palmolein version at Ocado. Both list sugar without a refining declaration.",
+    "id": "659848011",
+    "name": "Jaimin Mini Bhakarwadi",
+    "quotes": [
+      "Rice Bran Oil",
+      "Vitamins A & D), Sugar, Chickpea Flour"
+    ],
+    "scope": "Jaimin Mini Bhakarwadi",
+    "url": "https://www.jaiminsnacks.com/collections/snacks/products/mini-bhakarwadi"
+  },
+  {
+    "context_hash": "74923f24f60148bc3f822dfe497c906d8f9e2ab7509bd8af1869d573a8bd66a6",
+    "date": "2026-12-12",
+    "finding": "The pepper purée contains added sugar that has no refining assurance on the UK page.",
+    "id": "660108011",
+    "name": "M&S Collection Roasted Red Pepper and Aubergine Dip",
+    "quotes": [
+      "Red Pepper Purée (3%) (Red Peppers · Water · Vinegar · Sugar · Salt)"
+    ],
+    "scope": "M&S roasted red pepper and aubergine dip, 170g",
+    "url": "https://www.marksandspencer.com/food/roasted-red-pepper-and-aubergine-dip/p/fdp60741899"
+  },
+  {
+    "context_hash": "5769a2ab03b2ddc8c0e8406fbc2021344aa13deb7baac7aab8986dc3c1259569",
+    "date": "2026-12-12",
+    "finding": "The Dole four-pack names acerola in place of the antioxidant on the Ocado single. Vegan wording for the 198g cup does not establish a source for the 113g single.",
+    "id": "662439011",
+    "name": "Dole Pineapple In Juice Pot",
+    "quotes": [
+      "Pineapple (63%), Pineapple Juice (37%), Acerola Juice from Concentrate"
+    ],
+    "scope": "Dole UK 113g pineapple cups sold in a four-pack",
+    "url": "https://www.dolesunshine.com/uk/en/products/pineapple-in-juice/"
+  },
+  {
+    "context_hash": "5fd18f50b566f9699ea9f94daaa7b5ec5f295f9e9bdfbd363d89fc092bad7a2c",
+    "date": "2026-12-11",
+    "finding": "The FAQ on the tint page discusses mousse and a mitt. Its assurance is inapplicable to this tint.",
+    "id": "663685011",
+    "name": "St Tropez Sunlit Skin Bronzing Tint + Tan",
+    "quotes": [
+      "Is the mousse vegan and cruelty free?"
+    ],
+    "scope": "St.Tropez UK Sunlit Skin Bronzing Tint + Tan 30ml",
+    "url": "https://www.sttropeztan.com/uk/product/st-tropez-sunlit-skin-bronzing-tint-tan-30ml/"
+  },
+  {
+    "context_hash": "5fdb6ec86547ddff8602849fd88476186852ab74f5f1c2340927f7dfb543b4f1",
+    "date": "2026-12-12",
+    "finding": "The producer explicitly excludes this dressing from its vegan products.",
+    "id": "666016011",
+    "name": "Dr Will's All Natural Chipotle Ranch Dressing",
+    "quotes": [
+      "Chipotle Ranch Dressing aren’t vegan."
+    ],
+    "scope": "Dr Will’s UK table sauces and dressings FAQ",
+    "url": "https://www.dr-wills.com/pages/faqs"
+  },
+  {
+    "context_hash": "5fdb6ec86547ddff8602849fd88476186852ab74f5f1c2340927f7dfb543b4f1",
+    "date": "2026-12-12",
+    "finding": "The UK brand and Ocado both list egg yolk in the sold dressing. This is an ingredient.",
+    "id": "666016011",
+    "name": "Dr Will's All Natural Chipotle Ranch Dressing",
+    "quotes": [
+      "Pasteurised Free Range Egg Yolk"
+    ],
+    "scope": "Dr Will’s Chipotle Ranch Dressing",
+    "url": "https://www.dr-wills.com/products/dr-wills-chipotle-ranch-dressing"
+  },
+  {
+    "context_hash": "f9e437a83e4144e584f9fae8309ef69edb16122a8f27a8f9c40ac9d3d1ce67aa",
+    "date": "2026-12-12",
+    "finding": "The current page refers to other products. No verified whole-product suitability statement for this discontinued formula.",
+    "id": "669917011",
+    "name": "Essie Care Stay Longer Premium Longwear Top Coat",
+    "page_text_sha256": "e1c9849ed855ef560a6c88d3267befad6d6e0dcf2e8a98b0aabd932dc553794e",
+    "quotes": [
+      "this product is no longer available"
+    ],
+    "scope": "Essie UK, Stay Longer Premium Longwear Top Coat",
+    "url": "https://www.essie.co.uk/base-and-top-coats/top-coats/stay-longer-premium-longwear-top-coat"
+  },
+  {
+    "context_hash": "1db985ce29c7fe0362a7d76f65d54b06bd0ef493edc99f5577032ea494d463f2",
+    "date": "2026-12-12",
+    "finding": "Older indexed wording included a vegan claim that is no longer present in the rendered UK product information. The source of the glycerin component remains unresolved.",
+    "id": "669928011",
+    "name": "Essie Nail Colour 857 Pencil Me In",
+    "page_text_sha256": "0d01aa989417e24d9ebdbf81283baefc44e230ad09239da7e784740b6e1d3d83",
+    "quotes": [
+      "essie original nail polish provides a salon quality, formula for flawless coverage."
+    ],
+    "scope": "Essie UK, Pencil Me In, rendered formulation description",
+    "url": "https://www.essie.co.uk/nail-polish/enamel/pinks/pencil-me-in"
+  },
+  {
+    "context_hash": "59edc3d8bcd6922ea5a1c650d116f66bc6ee1576d01e4f9863431feb3313fcde",
+    "date": "2026-12-12",
+    "finding": "The recipe on Epicure’s site describes 6% paste against 2% at Ocado. Both include vitamin C with no stated source.",
+    "id": "670033011",
+    "name": "Epicure Manzanilla Stuffed Olives with Lemon MSG FREE",
+    "quotes": [
+      "lemon paste 6%",
+      "antioxidant: ascorbic acid"
+    ],
+    "scope": "Epicure Manzanilla with lemon",
+    "url": "https://www.epicure.co.uk/discover/manzanilla-olives-stuffed-with-lemons-authentic-product-of-spain"
+  },
+  {
+    "context_hash": "e823631b059392c30a7998a74a1724b32a4f4a68ca0ebfc6e8e07692465a140c",
+    "date": "2026-12-12",
+    "finding": "Epicure shows 6% jalapeño paste rather than the listed 2% and also includes vitamin C with no source.",
+    "id": "670034011",
+    "name": "Epicure Manzanilla Stuffed Olives with Jalapeno MSG FREE",
+    "quotes": [
+      "jalapeno paste 6%",
+      "antioxidant: ascorbic acid"
+    ],
+    "scope": "Epicure Manzanilla with jalapeños",
+    "url": "https://www.epicure.co.uk/discover/manzanilla-olives-stuffed-with-jalapenos-authentic-product-of-spain"
+  },
+  {
+    "context_hash": "bdf0f2471f81cfc03079fc2b1e16413398d294511412787a64f4c81c29b833db",
+    "date": "2026-12-12",
+    "finding": "The green colour comes from spirulina. There is no refining assurance for the icing sugar.",
+    "id": "671605011",
+    "name": "M&S Green Food Colouring Gel",
+    "quotes": [
+      "Glucose Syrup · Icing Sugar · Water · Concentrated Spirulina"
+    ],
+    "scope": "M&S Green food colour gel",
+    "url": "https://www.marksandspencer.com/food/green-food-colour-gel/p/fdp60761627"
+  },
+  {
+    "context_hash": "02a4210cbcbbe247c90ce0e890a992e3829944116713c525dd5223af542ac25e",
+    "date": "2026-12-12",
+    "finding": "The yellow version uses curcumin and has no source for the icing sugar.",
+    "id": "671616011",
+    "name": "M&S Yellow Food Colouring Gel",
+    "quotes": [
+      "Icing Sugar · Water · Natural Colour: Curcumin"
+    ],
+    "scope": "M&S Yellow food colour gel",
+    "url": "https://www.marksandspencer.com/food/yellow-food-colour-gel/p/fdp60761456"
+  },
+  {
+    "context_hash": "0a82b46ce270add64bd0921259df56072875def8ddc47526fe78d3e579d990bb",
+    "date": "2026-12-12",
+    "finding": "The general FAQ conflicts with both the specific manufacturer page and the latest Ocado ingredients. The joined product-level evidence establishes egg.",
+    "id": "673098011",
+    "name": "Genius Gluten Free Tiger Bloomer Loaf",
+    "quotes": [
+      "Our Tiger Bloomer & Ancient Grains and Seeds Bloomer are also Vegan!"
+    ],
+    "scope": "Genius UK FAQ on Naturally Genius loaves",
+    "url": "https://geniusfood.com/en-gb/faqs/"
+  },
+  {
+    "context_hash": "0a82b46ce270add64bd0921259df56072875def8ddc47526fe78d3e579d990bb",
+    "date": "2026-12-12",
+    "finding": "Both ingredient lists include egg white. The product page specifies hens. The supplier’s general FAQ and the older claim in Features conflict with this recipe.",
+    "id": "673098011",
+    "name": "Genius Gluten Free Tiger Bloomer Loaf",
+    "quotes": [
+      "Apple Cider Vinegar, Dried Egg White.",
+      "Egg whites from hens"
+    ],
+    "scope": "Genius UK Naturally Genius Tiger Bloomer",
+    "url": "https://geniusfood.com/en-gb/product/ng-tiger-bloomer/"
+  },
+  {
+    "context_hash": "375e29cef6d4ad9d4ae9ca4888102962f6fb60741b8e1c4f5309e4ded0650c0a",
+    "date": "2026-12-12",
+    "finding": "The general FAQ conflicts with both the specific manufacturer page and the latest Ocado ingredients. The joined product-level evidence establishes egg.",
+    "id": "673103011",
+    "name": "Genius Gluten Free Ancient Grains & Seeds Bloomer Loaf",
+    "quotes": [
+      "Our Tiger Bloomer & Ancient Grains and Seeds Bloomer are also Vegan!"
+    ],
+    "scope": "Genius UK FAQ on Naturally Genius loaves",
+    "url": "https://geniusfood.com/en-gb/faqs/"
+  },
+  {
+    "context_hash": "375e29cef6d4ad9d4ae9ca4888102962f6fb60741b8e1c4f5309e4ded0650c0a",
+    "date": "2026-12-12",
+    "finding": "The current label lists egg as an ingredient, corroborating Ocado and contradicting the range FAQ.",
+    "id": "673103011",
+    "name": "Genius Gluten Free Ancient Grains & Seeds Bloomer Loaf",
+    "quotes": [
+      "Apple Cider Vinegar, Quinoa, Dried Egg White."
+    ],
+    "scope": "Genius UK Naturally Genius Ancient Grains & Seeds Bloomer",
+    "url": "https://geniusfood.com/en-gb/product/ancient-grains-seeds/"
+  },
+  {
+    "context_hash": "a933eecc7cc614772c337420801b642c718c6cdf4bab34a354173b41059a36a7",
+    "date": "2026-12-12",
+    "finding": "These are ingredients on Sempio’s page. The UK importer shows a different formulation, so a UK animal ingredient cannot be established from the global formula.",
+    "id": "675708011",
+    "name": "Sempio Korean Topokki Sauce Spicy",
+    "quotes": [
+      "seasoning powder(fish)",
+      "anchovy stock",
+      "squid extract"
+    ],
+    "scope": "Sempio international Topokki Sauce, Spicy 150g",
+    "url": "https://en.sempio.com/product/sauce/view/654"
+  },
+  {
+    "context_hash": "a933eecc7cc614772c337420801b642c718c6cdf4bab34a354173b41059a36a7",
+    "date": "2026-12-12",
+    "finding": "The UK importer’s ingredient text matches Ocado, with sugar of unconfirmed processing and none of the named seafood ingredients on the global product page.",
+    "id": "675708011",
+    "name": "Sempio Korean Topokki Sauce Spicy",
+    "quotes": [
+      "Gochujang (35%)",
+      "Tomato Ketchup, Garlic, Apple, Wheat Extract",
+      "Contains: Wheat and Soybeans."
+    ],
+    "scope": "Korea Foods, UK importer named by Ocado, Sempio Topokki Sauce Spicy 150g",
+    "url": "https://www.koreafoods.co.uk/product/sempio-topokki-sauce-spicy-150g/"
+  },
+  {
+    "context_hash": "1a9d1fbec837a425c6d5cabbd0542239683be167d61b73779536ad3ec83821c3",
+    "date": "2026-12-11",
+    "finding": "The matching 700ml page discusses animal testing. A vegan statement for a 400ml variant does not clearly cover this formula.",
+    "id": "676208011",
+    "name": "Dove Men+Care Hydrating Clean Comfort 3-in-1 Hair, Face and Body Wash",
+    "quotes": [
+      "certified cruelty-free by PETA"
+    ],
+    "scope": "Dove Men+Care Hydrating Clean Comfort 700ml",
+    "url": "https://www.dove.com/uk/p/dove-men%2Bcare-hydrating-clean-comfort-3-in-1-body%2C-face-%2B-hair-wash-700ml.sm.html/08720181375231"
+  },
+  {
+    "context_hash": "9e41efcd9fab926a8389f383cc1096cb8773f7a1d407a7bd8da22acd8ebd5b6d",
+    "date": "2026-12-12",
+    "finding": "M&S confirms the sugar addition without a source or vegan assurance.",
+    "id": "678057011",
+    "name": "M&S Spicy Sweet Chilli Popped Red Lentil Tortillas",
+    "quotes": [
+      "Lentil Flour (79%) · Sunflower Oil · Sugar · Corn Oil"
+    ],
+    "scope": "M&S Sweet Chilli Popped Red Lentil Tortillas 90g",
+    "url": "https://www.marksandspencer.com/food/Spicy-Sweet-Chilli-Popped-Red-Lentil-Tortillas/p/fdp60777290"
+  },
+  {
+    "context_hash": "1995ec08b5a8c4a9a25d1260e0bbc19cf05653cd87727d5ca125e34fc99cc9a6",
+    "date": "2026-12-11",
+    "finding": "Dove calls the shower gel a body wash in its own product description. This is within the named body wash range.",
+    "id": "679122011",
+    "name": "Dove Bridgerton Love & Meadows Advanced Shower Gel",
+    "quotes": [
+      "Dove Limited Edition Bridgerton Love & Meadows Body Wash"
+    ],
+    "scope": "Dove Bridgerton Love & Meadows limited edition 400ml",
+    "url": "https://www.dove.com/uk/p/dove-limited-edition-bridgerton-love-%26-meadows-shower-gel-400ml.sm.html/08720181871801"
+  },
+  {
+    "context_hash": "4a19bad5ef0a125ec8a0f7612c6b83ab5e03f46387abb26014c75a60a885f96d",
+    "date": "2026-12-12",
+    "finding": "No applicable vegan statement for the noodles or source for sugar in the sauce was found on this page.",
+    "id": "679581011",
+    "name": "FUEL10K High Protein Sweet Chilli Instant Noodles Snack Pot",
+    "quotes": [
+      "Dried noodles in a sweet chilli sauce mix with textured wheat protein and red pepper."
+    ],
+    "scope": "FUEL10K Sweet Chilli Flavour Noodles",
+    "url": "https://fuel10k.com/products/fuel10k-sweet-chilli-flavour-noodles/"
+  },
+  {
+    "context_hash": "fa69ffd348a2e104d3e6ec7bf5d451f6cf6bbb8c81ca41970ec8a96477b09907",
+    "date": "2026-12-12",
+    "finding": "The producer corroborates the formula and identifies rose flavouring. The traybake chicken is a serving suggestion.",
+    "id": "682075011",
+    "name": "Ottolenghi Pomegranate, Rose and Preserved Lemon Harissa",
+    "quotes": [
+      "Pomegranate Molasses (22%)",
+      "Natural Rose Flavouring."
+    ],
+    "scope": "Ottolenghi Pomegranate, Rose and Preserved Lemon Harissa",
+    "url": "https://ottolenghi.co.uk/products/pomegranate-rose-preserved-lemon-harissa"
+  },
+  {
+    "context_hash": "51401ea3d563effafa8ef4189fe98d9b8ab6e587657b505a5a9f7122adf05062",
+    "date": "2026-12-11",
+    "finding": "The manufacturer confirms the neon pens, but Ocado describes a cherry duo of polishes under that name. This cannot resolve the identity of the product being supplied.",
+    "id": "683343011",
+    "name": "Nails.INC Neon Mani Marker Trio",
+    "quotes": [
+      "100% vegan",
+      "ELECTRIC YELLOW INGREDIENTS/INGRÉDIENTS"
+    ],
+    "scope": "Nails Inc London Neon Mani Marker Nail Art Pen Trio",
+    "url": "https://nailsinc.com/products/neon-mani-marker-nail-art-pen-trio"
+  },
+  {
+    "context_hash": "b3f150725098a5a8ed4d7b0b557a187505e889c9b8a9c83cc64faddf0903dbf7",
+    "date": "2026-12-12",
+    "finding": "The supplier confirms the plant wax. It does not identify the separate natural flavouring or make a visible vegan claim for this product.",
+    "id": "683927011",
+    "name": "Goodies Strawberry Fruit Gummies Kids Snack",
+    "quotes": [
+      "Natural flavouring",
+      "Glazing agent: carnauba wax*"
+    ],
+    "scope": "UK Strawberry Fruity Gummies 17 g, 64% fruit",
+    "url": "https://goodies-snacks.com/uk/products/fruit-snacks/strawberry-fruity-gummies"
+  },
+  {
+    "context_hash": "c81bc56cda020ab05e7626db8007cc8c644777e3e5a48f889cb7ef581e33dbd9",
+    "date": "2026-12-12",
+    "finding": "M&S confirms the same dimensions but gives the material as china without distinguishing bone china from other ceramics.",
+    "id": "687123011",
+    "name": "M&S Straight Sided China Dinner Plate, White",
+    "quotes": [
+      "Its durable china build handles daily use with ease",
+      "Width: 27.5 cm"
+    ],
+    "scope": "M&S straight-sided china dinner plate, 27.5cm",
+    "url": "https://www.marksandspencer.com/straight-sided-china-dinner-plate/p/hbp60780747"
+  },
+  {
+    "context_hash": "4789872022c1d4438143be8aef5b80fbfaaf8e957345859426cb88747211ac64",
+    "date": "2026-12-12",
+    "finding": "The vegetarian statement does not resolve the sugar source. The separate vegan sourdough variant cannot be used for this bread.",
+    "id": "687246011",
+    "name": "Dina Paninette Large White Flatbread",
+    "quotes": [
+      "vegetarian-friendly",
+      "two sizes 8” or 12”"
+    ],
+    "scope": "Dina Foods UK Paninette white flatbread",
+    "url": "https://www.dinafoods.com/paninette/"
+  },
+  {
+    "context_hash": "6c574c7c7d3c25cf3b81c19bd4da5d07138e76fe7dc9637d953cd78c4c3aa756",
+    "date": "2026-12-12",
+    "finding": "The vegetarian statement does not resolve the sugar source. The separate vegan sourdough variant cannot be used for this bread.",
+    "id": "687248011",
+    "name": "Dina Paninette 8\"",
+    "quotes": [
+      "vegetarian-friendly",
+      "two sizes 8” or 12”"
+    ],
+    "scope": "Dina Foods UK Paninette white flatbread",
+    "url": "https://www.dinafoods.com/paninette/"
+  },
+  {
+    "context_hash": "6573c0a2d36169df952fac5b776b0a9cf55c0aa080b6e22d6bc1ed69c3fffa74",
+    "date": "2026-12-12",
+    "finding": "The UK product page also lists vitamin C as an added ingredient without a source declaration.",
+    "id": "688898011",
+    "name": "Tropicana Pressed Apple Fruit Juice",
+    "quotes": [
+      "Apple Juice, Antioxidant: Ascorbic Acid (Vitamin C)."
+    ],
+    "scope": "Tropicana UK 1.8L pressed apple juice",
+    "url": "https://www.tropicana.co.uk/juice/orchard-apple-1-8-value-pack"
+  },
+  {
+    "context_hash": "2da3c6437b83f64b6ce1f01b2f01967024899c252b3fcff6aed69de7b956acb9",
+    "date": "2026-12-12",
+    "finding": "YuMOVE gives a different formula without the lactose now listed for the Ocado 30ml product. It also differs in yeast content. The Ocado formulation explicitly includes lactose.",
+    "id": "694223011",
+    "name": "YuMOVE Digestive Support Rapid Paste for Cats & Dogs",
+    "quotes": [
+      "Dextrose*, Sucrose*, Rapeseed Oil."
+    ],
+    "scope": "YuMOVE Digestive Support Rapid paste for cats and dogs",
+    "url": "https://yumove.co.uk/products/digestive-care-rapid"
+  },
+  {
+    "context_hash": "ab3c5dcf86a3e7a079771251aae2039501c53473b98b997e335ee38362323aba",
+    "date": "2026-12-12",
+    "finding": "Ocado’s 325g dessert sauce lists only the syrups and fat-reduced cocoa powder. The producer’s description is materially different. Do not treat the new pack as confirmed vegan or assume the milk recipe is the one supplied.",
+    "id": "695996011",
+    "name": "Lyle's Chocolate Syrup",
+    "quotes": [
+      "apart from Lyle’s Chocolate Flavoured Dessert Syrup, which contains skimmed milk powder."
+    ],
+    "scope": "Lyle’s chocolate-flavoured dessert syrup exception",
+    "url": "https://www.lylesgoldensyrup.com/blog/is-lyles-golden-syrup-vegan/"
+  },
+  {
+    "context_hash": "e0ea563423366f037095058bb91c87fa65b103dccbaf23361ebdd8a703068a0f",
+    "date": "2026-12-12",
+    "finding": "The product is a cinnamon-coated pretzel. A separate vegan claim on the Plant Kitchen churros does not cover it.",
+    "id": "697513011",
+    "name": "M&S Cinnamon Churros Twists",
+    "quotes": [
+      "Wheatflour · Rapeseed Oil · Sugar · Barley Malt Extract",
+      "Vegetarian"
+    ],
+    "scope": "M&S Cinnamon Churros Twists 100g",
+    "url": "https://www.marksandspencer.com/food/cinnamon-churros-twists/p/fdp61230662"
+  },
+  {
+    "context_hash": "aa6c547661338c3b52efa31b4d1eb91c9c7d1a47ad174c4d456f0cf26467ac3b",
+    "date": "2026-12-12",
+    "finding": "The 150g listing identifies sugar in the coating without a source or whole-product vegan statement.",
+    "id": "697831011",
+    "name": "M&S Rosemary & Black Pepper Smoked Nut Medley",
+    "quotes": [
+      "Dried Thyme · Sugar · Black Pepper",
+      "Vegetarian"
+    ],
+    "scope": "M&S Rosemary and Black Pepper Smoked Nut Medley 150g",
+    "url": "https://www.marksandspencer.com/food/rosemary-and-black-pepper-smoked-nut-medley/p/fdp61267123"
+  },
+  {
+    "context_hash": "09b686ff60c2760a00a55658554f31736742337d2c6c3d676b6c224afb4ef0a2",
+    "date": "2026-12-12",
+    "finding": "M&S lists ordinary sugar separately from the syrup without an applicable processing declaration.",
+    "id": "697833011",
+    "name": "M&S Salted & Spiced Caramelised Maple Pecans",
+    "quotes": [
+      "Pecan Nuts (64%) · Sugar · Maple Syrup",
+      "Vegetarian"
+    ],
+    "scope": "M&S Salted and Spiced Caramelised Maple Pecans 130g",
+    "url": "https://www.marksandspencer.com/food/salted-and-spiced-caramelised-maple-pecans/p/fdp61267209"
+  },
+  {
+    "context_hash": "9a8eb9d99d3cdd6236a6fcf5b821f8902e4be051f37fa4b5e8043e4cba69fd14",
+    "date": "2026-12-12",
+    "finding": "The listed compound has a tallow basis. The generic lotion exclusion conflicts with that specific declaration.",
+    "id": "698554011",
+    "name": "Andrex Skin Protect Toilet Roll",
+    "quotes": [
+      "Ingredient on the basis of beef tallow and / or fatty acids obtained from it."
+    ],
+    "scope": "COSMILE Europe ingredient dictionary for the exact INCI name in the Andrex lotion",
+    "url": "https://cosmileeurope.eu/inci/detail/4479/dihydrogenated-tallowoylethyl-hydroxyethylmonium-methosulfate/"
+  },
+  {
+    "context_hash": "9a8eb9d99d3cdd6236a6fcf5b821f8902e4be051f37fa4b5e8043e4cba69fd14",
+    "date": "2026-12-12",
+    "finding": "The product page confirms the supplied lotion. It does not resolve the conflict between the listed tallow compound and Ocado’s animal ingredient exclusion.",
+    "id": "698554011",
+    "name": "Andrex Skin Protect Toilet Roll",
+    "quotes": [
+      "Enriched with a soothing lotion"
+    ],
+    "scope": "Andrex UK Skin Protect toilet tissue",
+    "url": "https://www.andrex.co.uk/products/toilet-paper-rolls/skin-protect-toilet-tissue"
+  },
+  {
+    "context_hash": "f562f8cc5b4da0dc136904faabc37417d1c608af52d5f2c04c1f447cdeb28e88",
+    "date": "2026-12-12",
+    "finding": "The listed compound has a tallow basis. The generic lotion exclusion conflicts with that specific declaration.",
+    "id": "698558011",
+    "name": "Andrex Skin Protect Toilet Roll",
+    "quotes": [
+      "Ingredient on the basis of beef tallow and / or fatty acids obtained from it."
+    ],
+    "scope": "COSMILE Europe ingredient dictionary for the exact INCI name in the Andrex lotion",
+    "url": "https://cosmileeurope.eu/inci/detail/4479/dihydrogenated-tallowoylethyl-hydroxyethylmonium-methosulfate/"
+  },
+  {
+    "context_hash": "f562f8cc5b4da0dc136904faabc37417d1c608af52d5f2c04c1f447cdeb28e88",
+    "date": "2026-12-12",
+    "finding": "The product page confirms the supplied lotion. It does not resolve the conflict between the listed tallow compound and Ocado’s animal ingredient exclusion.",
+    "id": "698558011",
+    "name": "Andrex Skin Protect Toilet Roll",
+    "quotes": [
+      "Enriched with a soothing lotion"
+    ],
+    "scope": "Andrex UK Skin Protect toilet tissue",
+    "url": "https://www.andrex.co.uk/products/toilet-paper-rolls/skin-protect-toilet-tissue"
+  },
+  {
+    "context_hash": "6e7dde48132a1afeac58cbca3747db0155e408bc9998474d3919806b88204cd8",
+    "date": "2026-12-12",
+    "finding": "The UK product mark refers to vegetarian suitability only. It does not settle the sugar source.",
+    "id": "69910011",
+    "name": "Bonne Maman Damson Plum Conserve",
+    "quotes": [
+      "V (Suitible for vegetarians)"
+    ],
+    "scope": "Bonne Maman UK Damson Plum Conserve",
+    "url": "https://www.bonnemaman.co.uk/products/damson-plum-conserve"
+  },
+  {
+    "context_hash": "7943a9545a23db654f8bb9d3be6b1b6ae25bed856a7d6994caaa3e236b992cab",
+    "date": "2026-12-12",
+    "finding": "The fig product page does not establish how the sugars are refined. The V mark denotes vegetarian suitability.",
+    "id": "69912011",
+    "name": "Bonne Maman Fig Conserve",
+    "quotes": [
+      "V (Suitible for vegetarians)"
+    ],
+    "scope": "Bonne Maman UK Fig Conserve",
+    "url": "https://www.bonnemaman.co.uk/products/fig-conserve"
+  },
+  {
+    "context_hash": "ac09b056fe027c8a959226d0f50baccd9ae2ef0f6347f33a48217a7a676d34b4",
+    "date": "2026-12-12",
+    "finding": "The French product page confirms the coconut base and added sugar without specifying its refining.",
+    "id": "699649011",
+    "name": "Picard Ube Ice Cream With Passion Fruit Coulis",
+    "quotes": [
+      "Eau, sucre, sirop de glucose en poudre, crème de noix de coco"
+    ],
+    "scope": "Picard, glace à l’ubé avec sauce passion",
+    "url": "https://www.picard.fr/produits/glace-ube-sauce-passion-000000000000084576.html"
+  },
+  {
+    "context_hash": "bd48608225642bdef305a3fb358b5fdc811d07ab07b677240931fe827c5b05bb",
+    "date": "2026-12-12",
+    "finding": "The same addition is made in the 270g version. No vegan or source claim was located.",
+    "id": "699721011",
+    "name": "M&S Rosemary & Black Pepper Smoked Nut Medley",
+    "quotes": [
+      "Dried Thyme · Sugar · Black Pepper"
+    ],
+    "scope": "M&S Rosemary and Black Pepper Smoked Nut Medley 270g",
+    "url": "https://www.marksandspencer.com/food/rosemary-and-black-pepper-smoked-nut-medley/p/fdp61267122"
+  },
+  {
+    "context_hash": "cef297248721886f67aa9c8786877fb851e24f1cc41d9ccacd1d40e1dc662f54",
+    "date": "2026-12-12",
+    "finding": "The pickling liquid includes sugar and the source remains unspecified.",
+    "id": "699735011",
+    "name": "M&S Pickled Sweet Dill Cucumbers",
+    "quotes": [
+      "Gherkins · Water · Sugar · Apple Cider Vinegar",
+      "Vegetarian"
+    ],
+    "scope": "M&S Pickled Sweet Dill Cucumbers 680g",
+    "url": "https://www.marksandspencer.com/food/products/p/fdp61267972"
+  },
+  {
+    "context_hash": "df3d96ab15abca35cfda6372d7c382ffc117b1c73b7b35ecb3f0e8fb1a13d7dd",
+    "date": "2026-12-12",
+    "finding": "The producer confirms added sugar without sourcing or vegan suitability details.",
+    "id": "699738011",
+    "name": "M&S Pickled Hot Cauli N' Roots",
+    "quotes": [
+      "Cauliflower · Water · Sugar · Carrots",
+      "Vegetarian"
+    ],
+    "scope": "M&S Pickled Hot Cauli and Roots 680g",
+    "url": "https://www.marksandspencer.com/food/pickled-hot-cauli-n-roots/p/fdp61267971"
+  },
+  {
+    "context_hash": "076ebfca41950bad7a25151519ce690802d6e1b6820e4ecaf1ed15a4b5672b4d",
+    "date": "2026-12-11",
+    "finding": "This is a different set. Ocado describes two polishes plus a file and nail oil. No assurance can be transferred from the Classic Luxe set.",
+    "id": "699918011",
+    "name": "Nails.INC Keep It Classic 4-Piece Nail Polish Gift Set",
+    "quotes": [
+      "Windmill Walk is a gold glitter shade",
+      "Want Not Need is a forest green shade"
+    ],
+    "scope": "Nails Inc Classic Luxe four-polish gift set",
+    "url": "https://nailsinc.com/products/classic-luxe-4-piece-nail-polish-set"
+  },
+  {
+    "context_hash": "af2ad77ab0aa414e26161cf3e7c80cfc194025b3f13a9815a24c4ed0d134cdf7",
+    "date": "2026-12-12",
+    "finding": "The chocolate and cranberries contain sugar without a refining assurance.",
+    "id": "700247011",
+    "name": "M&S Belgian Dark Chocolate Mendiants",
+    "quotes": [
+      "Cocoa Mass · Sugar · Roasted Hazelnuts",
+      "Sweetened Dried Cranberries (Cranberries · Sugar)"
+    ],
+    "scope": "M&S Belgian Dark Chocolate Mendiants 85g",
+    "url": "https://www.marksandspencer.com/food/belgian-dark-chocolate-mendiants/p/fdp61231108"
+  },
+  {
+    "context_hash": "05c0a51244be7fd6cc79057520ce22379530a1dfce739f4da834fc201a76b341",
+    "date": "2026-12-12",
+    "finding": "Both current recipes include honey, contradicting the vegan dietary text at Ocado.",
+    "id": "700362011",
+    "name": "Daylesford Organic Mulled Rose Wine",
+    "quotes": [
+      "rose wine, apple juice, spring water*, honey, mulling spices (3%)"
+    ],
+    "scope": "Daylesford organic mulled rosé wine",
+    "url": "https://www.daylesford.com/organic-mulled-rose"
+  },
+  {
+    "context_hash": "fc2a168e0d015f2623ad8134b793777a53ffa0a2ae825e321ce4f9a564375a69",
+    "date": "2026-12-12",
+    "finding": "The fruit proportions match. No source for the additional vitamin or applicable vegan assurance was shown.",
+    "id": "700619011",
+    "name": "Kiddylicious Apple, Banana & Raspberry Baby Food Pouch 6+ Months",
+    "quotes": [
+      "added Vitamin C",
+      "ascorbic acid, lemon juice concentrate"
+    ],
+    "scope": "Apple, Banana & Raspberry pouch, UK page",
+    "url": "https://www.kiddylicious.com/gb/get-know-our-yummy-range/pouch-apple-banana-raspberry"
+  },
+  {
+    "context_hash": "8f8a43c1908b467929327752754151e241afcbe3f2e31108d8e27c98199f6325",
+    "date": "2026-12-12",
+    "finding": "The combined jar lists sugar without details of refining. The separate Silverskin Onions page covers a different product.",
+    "id": "700671011",
+    "name": "M&S Cornichons & Silverskin Onions",
+    "quotes": [
+      "Vegetarian",
+      "Cornichons · Water · Sugar · Silverskin Onions"
+    ],
+    "scope": "Cornichons and Silverskin Onions, 680 g",
+    "url": "https://www.marksandspencer.com/food/cornichons-and-silverskin-onions/p/fdp61267973"
+  },
+  {
+    "context_hash": "b7e43a807aa5165912a2671e2f02143c120510c0c536dc001053584537e55326",
+    "date": "2026-12-12",
+    "finding": "Skips Salt & Vinegar is not named. No conclusion about animal content follows from its absence.",
+    "id": "701218011",
+    "name": "Skips Salt & Vinegar Multipack Crisps",
+    "quotes": [
+      "PRODUCTS SUITABLE FOR VEGANS"
+    ],
+    "scope": "UK technical list 314, effective 1–31 December 2026",
+    "url": "https://www.kpsnacks.com/fileadmin/kpsnacks.com/FAQs/314SuitVEGAN.pdf"
+  },
+  {
+    "context_hash": "6c86bacd057684082ab87995ab3f5d0140663ef41dcfeff8fd5682f32ded25fe",
+    "date": "2026-12-12",
+    "finding": "The range includes multiple vitamin D sources. A statement about the majority is insufficient to challenge the explicit product-specific vegan certificate.",
+    "id": "701747011",
+    "name": "BetterYou Turmeric + Vitamin D Oral Spray",
+    "quotes": [
+      "Our range is suitable for adults and vegetarians."
+    ],
+    "scope": "BetterYou vitamin D range",
+    "url": "https://betteryou.com/collections/vitamin-d-supplements"
+  },
+  {
+    "context_hash": "0795950aa27edeb0f15a7113581a39e89fa8afa01039052c4f97dce51a026631",
+    "date": "2026-12-12",
+    "finding": "No evidence establishing vegan suitability of the sugar in this sauce was identified.",
+    "id": "701813011",
+    "name": "Napolina Sundried Tomato & Olive Stir In Pasta Sauce",
+    "quotes": [
+      "Sundried Tomato & Olive Puttanesca"
+    ],
+    "scope": "Napolina Sundried Tomato & Olive Puttanesca 250g",
+    "url": "https://napolina.com/products/stir-in-sauces/sundried-tomato-olive-puttanesca/"
+  },
+  {
+    "context_hash": "f8e69182f2a20ebccac835e817d54d2b00253286a0c7304955a7b088313fc469",
+    "date": "2026-12-12",
+    "finding": "The manufacturer confirms sugar in the coating without specifying its processing.",
+    "id": "703392011",
+    "name": "Froot Pops Zingy Blueberries in a Sour Lemon & Dragon Fruit Coating 200g",
+    "quotes": [
+      "Blueberries (74%)",
+      "Sugar, Coconut oil"
+    ],
+    "scope": "Froot Pops Blueberry Sours",
+    "url": "https://www.frootpops.com/the-fruits"
+  },
+  {
+    "context_hash": "bfd2aca1cc977c983b0324f29ca26339d221a6e9c3b9b1cb950ef1592da2070b",
+    "date": "2026-12-12",
+    "finding": "The brand specifies vegan suitability on several other drinks, but this product page lacks that statement. The unspecified flavourings remain unresolved.",
+    "id": "703525011",
+    "name": "DASH Pink Lady Apple Infused Sparkling Water",
+    "page_text_sha256": "3f56c08ab44737821d73c128d58c66708dc9a24644e3c74848b12d96fc9b449e",
+    "quotes": [
+      "PINK LADY® APPLE SPARKLING WATER"
+    ],
+    "scope": "DASH, Pink Lady Apple sparkling water",
+    "url": "https://dash-water.com/products/pink-lady-apple-sparkling-water"
+  },
+  {
+    "context_hash": "c7497f414479661c9f7515714ca9dd05f9a6111c83d35a319af71262c1d9528c",
+    "date": "2026-12-12",
+    "finding": "The milk in the 6% feta is a listed ingredient on both pages. Ocado’s approval text mentioning vegan suitability conflicts with the recipe.",
+    "id": "703580011",
+    "name": "Linda McCartney Feta, Pea & Mint Crispbake",
+    "quotes": [
+      "Feta Cheese (MILK) (6%)"
+    ],
+    "scope": "Linda McCartney Vegetarian Feta, Pea & Mint Crispbakes",
+    "url": "https://www.lindamccartneyfoods.co.uk/our-food/vegetarian-range/vegetarian-feta-pea-mint-crispbakes/"
+  },
+  {
+    "context_hash": "371aff559c698d55379c4ea2cba1641073555421a2539408166a796f601f607d",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707193011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, GEORGIA Pink",
+    "quotes": [
+      "Georgia is a rosy pink.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Georgia – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/georgia-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "b0282e40831ce26f737bf302465dc6b7c553f081a59fa7113970598d0c42d13c",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707194011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, ALEXIS Nude Tan",
+    "quotes": [
+      "Alexis is a tan nude.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Alexis – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/alexis-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "b05fdf64ebdaffbf3e10fd5514793cc66bb3496e9f00e122bd39114fa4e02d1f",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707195011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, MELISSA Stone Nude",
+    "quotes": [
+      "Melissa is a stone nude.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Melissa – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/melissa-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "38edce73dbf020e49dc6c6ee7647d1b653c0d309c7bb17592528d4311fbe41cf",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707196011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, ANYA Burgundy",
+    "quotes": [
+      "Anya is a plum burgundy.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Anya – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/anya-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "1ec09bfcb5adc7f86e46a9550a379ad10fa45ae47d7980df56c2b8126207b37f",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707197011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, ZOE Brown Shimmer",
+    "quotes": [
+      "Zöe is a deep brown shimmer.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Zöe – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/zoe-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "a31f6ab7b5389900c3f4f8f6eb5600df5e2776cc93843e43e955805ba3436d11",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707198011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, SABRINA, Sheer Pink",
+    "quotes": [
+      "Sabrina is a sheer pink.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Sabrina 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/sabrina-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "d6d39362f9431b528b994774b62fde88183f70584bf00ebf4b4f8479ed82b955",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707199011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, FELICITY Blush Nude",
+    "quotes": [
+      "Felicity is a blush nude.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Felicity – 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/felicity-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "c25971486d6e78ea4834f8db389cbf1a6bd01d8e33e835f8ba2b4914a7a37237",
+    "date": "2026-12-11",
+    "finding": "The shade-specific formula and brand assurance match the vegan declaration in the Ocado product details.",
+    "id": "707200011",
+    "name": "Nails.INC It's Topless 1-Step Gel Nail Polish, MADISON, Tan Nude",
+    "quotes": [
+      "Madison is a tan nude.",
+      "Vegan, cruelty free and 21 free"
+    ],
+    "scope": "Madison 1-Step Gel It's Topless Nail Polish – Nails Inc London",
+    "url": "https://nailsinc.com/products/madison-1-step-gel-its-topless-nail-polish"
+  },
+  {
+    "context_hash": "43c3acc818c65639c91dbee36ce9d2b99994500fac48a9bd4b752594b53133ff",
+    "date": "2026-12-12",
+    "finding": "D3 has a plant source. No corresponding source or whole-product claim was visible for the added ascorbic acid.",
+    "id": "707397011",
+    "name": "MOJU Elderberry Dosing Bottle 7x Shots",
+    "quotes": [
+      "Vitamin D3 from Seaweed, Antioxidant: Ascorbic Acid"
+    ],
+    "scope": "MOJU Elderberry Immunity Shots, same ingredient list",
+    "url": "https://mojudrinks.com/products/elderberry"
+  },
+  {
+    "context_hash": "1031748acd2070b7522203e0c4200f690aa996b7eba0fbe744e22e9ff2e1df07",
+    "date": "2026-12-12",
+    "finding": "The UK statement alone is insufficient. The manufacturer's South African listing is assessed separately.",
+    "id": "708109011",
+    "name": "Cape Herb & Spice Texan Steakhouse Rub",
+    "quotes": [
+      "Suitable for vegetarians."
+    ],
+    "scope": "UK page for Texan Steakhouse Rub 100 g",
+    "url": "https://www.capeherb.co.uk/products/cape-herb-spice-rub-texan-steakhouse-seasoning-100g/"
+  },
+  {
+    "context_hash": "255bde043d09b99d710b471557d60b686a23178d6c07fbadebce6b6594c77ed3",
+    "date": "2026-12-12",
+    "finding": "The current page lacks a formulation or vegan assurance for this dip. The indexed FAQ for Sweet Jalapenos is not specific to this variant.",
+    "id": "708236011",
+    "name": "Old El Paso Street Vibes Salsa Dips Tomato & Pepper",
+    "page_text_sha256": "e983d04328e5608f359e2b736ab56488c0641c3529f727f4a54c771ff552ae8e",
+    "quotes": [
+      "Tomato & Pepper Street Vibes dip",
+      "Ingredients Information not available."
+    ],
+    "scope": "UK Tomato & Pepper Street Vibes dip",
+    "url": "https://www.oldelpaso.co.uk/products/street-vibes-salsa-dip-tomato-pepper"
+  },
+  {
+    "context_hash": "779076fac6bae3626beaddc698f06c5292463c9f926f6e3467724b32470c1b8b",
+    "date": "2026-12-12",
+    "finding": "The producer identifies the included avocado mayonnaise as nonvegan. Ocado lists its free range egg yolk in this gift set.",
+    "id": "709090011",
+    "name": "Dr. Will's & Young Potters Christmas Gift Set",
+    "quotes": [
+      "Our Olive Oil, Avocado Oil, Sriracha & Classic Mayonnaises and Chipotle Ranch Dressing aren’t vegan."
+    ],
+    "scope": "Dr Will’s UK Avocado Oil Mayonnaise included in the gift set",
+    "url": "https://www.dr-wills.com/pages/faqs"
+  },
+  {
+    "context_hash": "46f7c0f3e56ede2863b4153c39f16c1777348022651484294a48ce30aaa67064",
+    "date": "2026-12-12",
+    "finding": "The vegan example on the brand's range page links to a different size. The 400g variant has a separate listing and vegetarian claim only.",
+    "id": "78347011",
+    "name": "Hovis Seed Sensations Seven Seeds Original",
+    "quotes": [
+      "Hovis® Seed Sensations® Original 400g",
+      "Suitable for Vegetarians"
+    ],
+    "scope": "Seed Sensations Original, 400g",
+    "url": "https://www.hovis.co.uk/products/hovis-seed-sensations-original-400g"
+  },
+  {
+    "context_hash": "a495ef9fe3abb18191cc67953c1a919de2dcfc0caee6c8877d15c20f81ecbf53",
+    "date": "2026-12-12",
+    "finding": "Skips Prawn Cocktail is absent. That does not establish prawn content. The flavourings remain unconfirmed.",
+    "id": "79276011",
+    "name": "Skips Prawn Cocktail Multipack Crisps",
+    "quotes": [
+      "PRODUCTS SUITABLE FOR VEGANS"
+    ],
+    "scope": "UK technical list 314, effective 1–31 December 2026",
+    "url": "https://www.kpsnacks.com/fileadmin/kpsnacks.com/FAQs/314SuitVEGAN.pdf"
+  },
+  {
+    "context_hash": "c909d2bba129855f8bc0aab99903a065553b71c6373e20a686c399e36cdcc8e6",
+    "date": "2026-12-12",
+    "finding": "The brand recipe differs in its juices and also lists sugar. The related vegan traybake is not a claim for the compote.",
+    "id": "94063011",
+    "name": "Bonne Maman Peach Compote",
+    "quotes": [
+      "Peach (85%), sugar, gelling agent: fruit pectin."
+    ],
+    "scope": "Bonne Maman UK Peach Compote, 85% peaches",
+    "url": "https://www.bonnemaman.co.uk/products/peach-compote"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "additional_manufacturer_readings_for": 176,
+  "all_known": {
+    "nonvegan": 15823,
+    "unknown": 20717,
+    "vegan": 25239
+  },
+  "current": {
+    "nonvegan": 14048,
+    "unknown": 15643,
+    "vegan": 22075
+  },
+  "exact_regeneration": true,
+  "holds": 209,
+  "reviewed": 24162,
+  "runtime_unchanged": true,
+  "script_sha256": "020c05ebdd4abe85a601bc44bbb27e3cf004cc3234560b1fb187eadba85a1470",
+  "sets": {
+    "BLOCKED_UNKNOWN_PRODUCT_IDS": {
+      "added": 9,
+      "after": 10,
+      "before": 1,
+      "removed": 0
+    },
+    "INGREDIENTS_VEGAN_PRODUCT_IDS": {
+      "added": 713,
+      "after": 9368,
+      "before": 8888,
+      "removed": 233
+    },
+    "KNOWN_NON_VEGAN_PRODUCT_IDS": {
+      "added": 1937,
+      "after": 15823,
+      "before": 13934,
+      "removed": 48
+    },
+    "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS": {
+      "added": 661,
+      "after": 10628,
+      "before": 10444,
+      "removed": 477
+    },
+    "OFFICIAL_VEGAN_PRODUCT_IDS": {
+      "added": 471,
+      "after": 5243,
+      "before": 4812,
+      "removed": 40
+    }
+  },
+  "version": "1.9.0"
+}

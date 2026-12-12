@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://www.ocado.com/sitemaps/sitemap_index.xml",
+    "file": "sitemap-0.xml",
+    "sha256": "99d60129aa480ec4e25755cd093b2e6dd5b43f73558049886bc350d0c63ffd89"
+  },
+  {
+    "url": "https://www.ocado.com/sitemaps/sitemap-categories-part1.xml",
+    "file": "sitemap-1.xml",
+    "sha256": "ca8cc1ceb1fd4fbfb2f1d235835ecc8adcfb95979119822d3bc4c94e2e6a22ad"
+  },
+  {
+    "url": "https://www.ocado.com/sitemaps/sitemap-products-part1.xml",
+    "file": "sitemap-2.xml",
+    "sha256": "aaceaa2a48c01a3bd4ba23b164abbbe7b30c1038f41268e0484233db10d28150"
+  },
+  {
+    "url": "https://www.ocado.com/sitemaps/sitemap-products-part2.xml",
+    "file": "sitemap-3.xml",
+    "sha256": "90404bf7ca1d6fa0d0384c0955d6854d7ae6b9847399a2ef71ddf070f1801526"
+  }
+]
