@@ -300,11 +300,20 @@ class CandidateTests(unittest.TestCase):
 
         field = "website_s1234567890"
         value["manufacturer_websites"] = {field: {"scope": "This item"}}
+        answer = "Yes. This spray does not contain any ingredients from animal origin."
+        faq = "Is the spray suitable for vegans? " + answer
+        value["product"][field] = faq
+        check = dict(field=field, quote=faq)
+        readings = [dict(support=[check]), dict(support=[dict(field=field, quote=answer)])]
+        self.assertTrue(app.confirmed_exclusion(value, check, readings))
+        self.assertFalse(app.confirmed_exclusion(value, dict(field=field, quote=answer), readings))
         for text in (
             "Not tested on animals.",
             "It is not animal free.",
             "Could contain animal products.",
             "Contains animal-derived ingredients.",
+            "This contains ingredients from animal origin.",
+            "This does not contain any ingredients from animal origin except beeswax.",
         ):
             value["product"][field] = text
             check = dict(field=field, quote=text)

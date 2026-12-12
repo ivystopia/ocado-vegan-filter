@@ -158,7 +158,8 @@ def confirmed_exclusion(value, confirmation, readings):
             )
             or not re.search(
                 r"\b(?:animal[ -](?:(?:by[ -]?)?products?|derived|free)|derived from animals?|"
-                r"ingredients derived from animal|non[ -]animal)\b",
+                r"ingredients derived from animal|non[ -]animal|"
+                r"does not contain any ingredients from animal origin(?=\.?$))\b",
                 quote,
                 re.I,
             )
