@@ -353,6 +353,15 @@ def combined_sources(original, additional):
     return combined
 
 
+def supplement_directories(root):
+    """Find sequential, independently frozen groups of new manufacturer evidence."""
+    paths = [p for p in root.glob("supplement*") if p.is_dir()]
+    ordered = [root / ("supplement" if i == 1 else f"supplement-{i}") for i in range(1, len(paths) + 1)]
+    if set(paths) != set(ordered):
+        raise ValueError("Missing or misnamed manufacturer review directory")
+    return ordered
+
+
 def freeze(db, root, evidence, *, supplement=False):
     """Use the independent reading protocol on this refresh's frozen SQLite cohort."""
     with closing(readonly(db)) as source, closing(readonly(root / "fresh.sqlite")) as fresh:
@@ -377,7 +386,15 @@ def freeze(db, root, evidence, *, supplement=False):
                 if first.execute("SELECT count(result_json) FROM products").fetchone()[0] != manifest["reviewed"]:
                     raise ValueError("Finish initial readings before adding manufacturer evidence")
             sources = combined_sources(bind_sources(fresh, initial), sources)
-            directory = root / "supplement"
+            groups = supplement_directories(root)
+            for group in groups:
+                with closing(readonly(group / "review.sqlite")) as prior:
+                    for pid, done in prior.execute("SELECT id,result_json IS NOT NULL FROM products"):
+                        if pid in sources:
+                            raise ValueError(f"Additional evidence already reviewed for {pid}")
+                        if not done:
+                            raise ValueError("Finish existing manufacturer readings first")
+            directory = root / (f"supplement-{len(groups) + 1}" if groups else "supplement")
         directory.mkdir(exist_ok=False)
         with closing(reviewer.connect(directory)) as queue, queue:
             queue.executescript(

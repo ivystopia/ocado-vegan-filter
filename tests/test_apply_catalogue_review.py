@@ -373,7 +373,7 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(finding["support"], [{"field": "name", "quote": "Chicken"}])
             self.assertEqual(finding["status"], "nonvegan")
 
-    def add_website_review(self, cite_website=True):
+    def add_website_review(self, cite_website=True, chicken=False):
         page = dict(
             key="apple",
             title="Apple growers",
@@ -383,24 +383,38 @@ class CandidateTests(unittest.TestCase):
             date="2026-12-11",
             products={"2": ["Plain apples", None, None]},
         )
+        if chicken:
+            page.update(
+                key="bird",
+                title="Farm",
+                quote="Chicken",
+                scope="Chicken",
+                url="https://example.org/farm",
+                products={"4": ["Chicken", None, None]},
+            )
+        pid = "4" if chicken else "2"
         prep.freeze(self.db, self.root, [page], supplement=True)
-        directory = self.root / "supplement"
+        directory = self.root / ("supplement-2" if chicken else "supplement")
         folder = directory / "passes" / "00000"
         folder.mkdir(parents=True)
         with closing(runner.connect(directory)) as queue, queue:
             rows = queue.execute("SELECT id,context_json FROM products").fetchall()
-            self.assertEqual([pid for pid, _ in rows], ["2"])
+            self.assertEqual([r[0] for r in rows], [pid])
             value = json.loads(rows[0][1])
-            self.assertEqual(value["product"]["website_apple"], page["quote"])
+            self.assertEqual(value["product"]["website_" + page["key"]], page["quote"])
             self.assertNotIn("result_json", value)
             self.assertNotIn("vegan_status", value["product"])
-            result = json.loads(json.dumps(self.result))
-            for decision in [result["decision"], *result["primary"]]:
-                decision["reason"] = "manufacturer"
-                if cite_website:
-                    decision["support"] = [dict(field="website_apple", quote=page["quote"])]
-            result["call_ids"] = ["c", "d"]
-            queue.execute("UPDATE products SET result_json=? WHERE id='2'", (policy.encoded(result),))
+            with closing(prep.readonly(self.review / "review.sqlite")) as initial:
+                result = json.loads(
+                    initial.execute("SELECT result_json FROM products WHERE id=?", (pid,)).fetchone()[0]
+                )
+            if not chicken:
+                for decision in [result["decision"], *result["primary"]]:
+                    decision["reason"] = "manufacturer"
+                    if cite_website:
+                        decision["support"] = [dict(field="website_apple", quote=page["quote"])]
+            result["call_ids"] = ["e", "f"] if chicken else ["c", "d"]
+            queue.execute("UPDATE products SET result_json=? WHERE id=?", (policy.encoded(result), pid))
             binding = policy.digest(
                 dict(
                     version=runner.VERSION,
@@ -412,13 +426,25 @@ class CandidateTests(unittest.TestCase):
             for stage, cid in enumerate(result["call_ids"], 1):
                 for path in self.passes.glob(f"primary-{stage}.attempts*.jsonl"):
                     record = json.loads(path.read_text())
-                    record.update(call_id=cid, product_ids=["2"], context_hash=binding)
+                    record.update(call_id=cid, product_ids=[pid], context_hash=binding)
                     if "events" in record:
                         record["events"][0]["thread_id"] = cid
                         payload = {"decisions": [result["decision"]]}
                         record.update(parsed_response=payload, raw_response=policy.encoded(payload))
                     (folder / path.name).write_text(policy.encoded(record) + "\n")
         return folder
+
+    def test_disjoint_new_sources_preserve_both_cohorts_and_reject_duplicate_ids(self):
+        self.add_website_review()
+        original = (self.root / "supplement/manifest.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, "already reviewed"):
+            self.add_website_review()
+        self.add_website_review(chicken=True)
+        self.activate()
+        self.activate(True)
+        self.assertEqual((self.output / "supplement/manifest.json").read_bytes(), original)
+        self.assertEqual(verify.read_json(self.output / "supplement-2/accounting.json")["reviewed"], 1)
+        self.assertEqual(self.export()["KNOWN_NON_VEGAN_PRODUCT_IDS"], ["3", "4"])
 
     def test_new_evidence_is_scoped_independent_and_both_readings_survive(self):
         self.add_website_review()
@@ -456,6 +482,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_portable_check_reconstructs_without_local_databases_and_rejects_runtime_edits(self):
         self.add_website_review()
+        self.add_website_review(chicken=True)
         self.activate()
         self.activate(True)
         generator = prep.exporter
@@ -471,6 +498,7 @@ class CandidateTests(unittest.TestCase):
         ):
             stats = verify.verify(self.output, script)
             self.assertEqual(stats["reviewed"], 2)
+            self.assertEqual(stats["additional_manufacturer_readings_for"], 2)
             self.assertEqual(stats["current"], {"vegan": 2, "nonvegan": 1})
             self.assertEqual(stats["all_known"], {"vegan": 2, "nonvegan": 2})
             script.write_text(updated + "void 0;\n")

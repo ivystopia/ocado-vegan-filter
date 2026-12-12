@@ -327,8 +327,6 @@ def check_selection(fresh, review, root, manifest, parent=None):
 
 def additional_readings(fresh, directory, manifest, sources, parent):
     """Use every result from the additional evidence cohort. Preserve the initial readings."""
-    if not directory.exists():
-        return {}, None
     with closing(prep.readonly(directory / "review.sqlite")) as db:
         cohort, extra, frozen = check_selection(fresh, db, directory, manifest, parent)
         combined = prep.combined_sources(sources, extra)
@@ -391,7 +389,13 @@ def validate_activation(conn):
 
 def write_candidates(root, output, fresh, review, manifest, apply, completed):
     cohort, sources, frozen = check_selection(fresh, review, root, manifest)
-    additions, supplement = additional_readings(fresh, root.parent / "supplement", manifest, sources, frozen)
+    additions, supplement = {}, {}
+    for directory in prep.supplement_directories(root.parent):
+        results, stamp = additional_readings(fresh, directory, manifest, sources, frozen)
+        if results.keys() & additions.keys():
+            raise ValueError("Overlapping manufacturer reviews")
+        additions.update(results)
+        supplement[directory.name] = stamp
     holds = json.loads((root / "holds.json").read_text()) if (root / "holds.json").exists() else {}
     if set(holds) - cohort.keys():
         raise ValueError("Hold outside cohort")
@@ -516,6 +520,12 @@ def write_candidates(root, output, fresh, review, manifest, apply, completed):
     return receipt
 
 
+def review_directories(root, output):
+    yield root / "review", output
+    for directory in prep.supplement_directories(root):
+        yield directory, output / directory.name
+
+
 def portable_records(root, output, fresh):
     """Retain the selection and public evidence without local capture databases or provider logs."""
     with gzip.GzipFile(filename=str(output / "scope.jsonl.gz"), mode="wb", mtime=0) as stream:
@@ -524,10 +534,9 @@ def portable_records(root, output, fresh):
     for name in ("stage.json", "sitemap-captures.json"):
         if (root / name).exists():
             shutil.copyfile(root / name, output / name)
-    for path, dest in ((root / "review", output), (root / "supplement", output / "supplement")):
-        if path.exists():
-            for name in ("manifest.json", "sources.json"):
-                shutil.copyfile(path / name, dest / name)
+    for path, dest in review_directories(root, output):
+        for name in ("manifest.json", "sources.json"):
+            shutil.copyfile(path / name, dest / name)
     for name in ("holds.json", "confirmations.json"):
         path = root / "review" / name
         reviewer.write_json(output / name, json.loads(path.read_text()) if path.exists() else {})
@@ -540,9 +549,7 @@ def activate(db, root, output, apply=False):
         raise ValueError("Preview required before activation")
     with ExitStack() as stack:
         completed, threads = {}, set()
-        for work, report in [(directory, output), (root / "supplement", output / "supplement")]:
-            if work != directory and not work.exists():
-                continue
+        for work, report in review_directories(root, output):
             lock = stack.enter_context((work / "coordinator.lock").open("a"))
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if (work / "STOP").exists():

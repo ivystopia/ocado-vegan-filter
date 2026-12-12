@@ -180,12 +180,17 @@ def verify(audit, userscript):
     initial = review_contract(audit, primary)
     if initial["stage_hash"] != receipt["stage_hash"] or initial["cohort_hash"] != receipt["cohort_hash"]:
         raise ValueError("Incorrect initial review")
-    if supplement:
-        extra = review_contract(audit / "supplement", supplement)
-        if extra["parent"] != policy.digest(initial) or receipt["supplement"] != policy.digest(extra):
+    extra_hashes, pending = {}, dict(supplement)
+    for directory in prep.supplement_directories(audit):
+        ids = {pid for page in read_json(directory / "sources.json") for pid in page["products"]}
+        if not ids or not ids <= pending.keys():
+            raise ValueError("Overlapping or unknown manufacturer evidence")
+        extra = review_contract(directory, [[pid, pending.pop(pid)] for pid in sorted(ids)])
+        if extra["parent"] != policy.digest(initial):
             raise ValueError("Incorrect additional review")
-    elif receipt["supplement"]:
-        raise ValueError("Missing additional review")
+        extra_hashes[directory.name] = policy.digest(extra)
+    if pending or extra_hashes != receipt["supplement"]:
+        raise ValueError("Missing or mismatched additional review")
     original = subprocess.check_output(["git", "show", prep.RELEASE + ":ocado-vegan-filter.user.js"], cwd=prep.ROOT)
     script = userscript.read_bytes()
     groups = check_script(original.decode(), script.decode(), expected)
