@@ -135,6 +135,15 @@ def update_counts(source: str, allowlists: dict[str, list[str]]) -> str:
     ingredients = len(allowlists["INGREDIENTS_VEGAN_PRODUCT_IDS"])
     nonvegan = len(allowlists["KNOWN_NON_VEGAN_PRODUCT_IDS"])
     total = official + manufacturer + ingredients
+    # Count historical and current IDs together, as the script does.
+    rounded = total // 1000 * 1000
+    label = f"over {rounded:,}" if 0 < rounded < total else f"{total:,}"
+    source = re.sub(
+        r"(?m)^(// @description\s+.* with )(?:over )?[\d,]+ recognised vegan product(?:s| IDs)\.$",
+        rf"\g<1>{label} recognised vegan product IDs.",
+        source,
+        count=1,
+    )
     replacements = {
         "Recognised vegan product IDs": total,
         "Official Ocado vegan product IDs": official,

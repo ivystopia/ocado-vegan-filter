@@ -34,6 +34,20 @@ class UpdateUserscriptAllowlistsTests(unittest.TestCase):
         updated = generator.replace_set(source, "IDS", ["10", "30", "40"])
         self.assertIn("  30 10\n  40", updated)
 
+    def test_description_counts_the_embedded_vegan_ids_only(self) -> None:
+        source = generator.DEFAULT_USERSCRIPT.read_text()
+        groups = {k: [] for k in (*generator.SET_QUERIES, "BLOCKED_UNKNOWN_PRODUCT_IDS")}
+        groups["OFFICIAL_VEGAN_PRODUCT_IDS"] = ["1"]
+        groups["KNOWN_NON_VEGAN_PRODUCT_IDS"] = ["2"]
+        groups["BLOCKED_UNKNOWN_PRODUCT_IDS"] = ["3"]
+        groups["INGREDIENTS_VEGAN_PRODUCT_IDS"] = list(map(str, range(4, 25003)))
+        source = generator.update_counts(source, groups)
+        self.assertIn("with 25,000 recognised vegan product IDs.", source)
+        groups["MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS"] = ["25003"]
+        updated = generator.update_counts(source, groups)
+        self.assertIn("with over 25,000 recognised vegan product IDs.", updated)
+        self.assertEqual(updated, generator.update_counts(updated, groups))
+
     def test_regenerate_uses_only_canonical_vegan_rows(self) -> None:
         conn = sqlite3.connect(":memory:")
         self.addCleanup(conn.close)
