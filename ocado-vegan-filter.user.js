@@ -126,8 +126,17 @@
   const CARD_SELECTOR = ".product-card-container, [data-test^='fop-wrapper:'], [data-testid^='fop-wrapper:']";
   const MUTED_CARD_CLASS = "ocado-vegan-filter-muted";
   const MUTED_ADD_BUTTON_CLASS = "ocado-vegan-filter-muted-add";
-  const MANAGED_BUTTON_SELECTOR = `${ADD_BUTTON_SELECTOR}, button.${MUTED_ADD_BUTTON_CLASS}`;
   const STYLE_ID = "ocado-vegan-filter-style";
+  const PRODUCT_LINK_SELECTOR = 'a[href*="/products/"]';
+  const TITLE_SELECTORS = [
+    '[data-test="fop-title"]',
+    '[data-testid="fop-title"]',
+    '[data-test="product-title"]',
+    '[data-testid="product-title"]',
+    'a[data-test="fop-product-link"]',
+    'a[data-testid="fop-product-link"]',
+  ];
+  const VEGAN_TAG_SELECTOR = '[data-test="product-card-lifestyle-vegan"], [data-testid="product-card-lifestyle-vegan"], svg#vegan, svg[data-icon="icon__vegan"]';
   const PRODUCT_IMAGE_SELECTORS = [
     'a[data-test="fop-product-link"] img',
     'a[data-testid="fop-product-link"] img',
@@ -143,7 +152,6 @@
   const MUTED_IMAGE_OPACITY = "0.42";
   const MUTED_PROMOTION_COLOR = "#654348";
   const HYDRATION_ROOT_NAMES = ["__INITIAL_STATE__", "__QUERY_INITIAL_STATE__", "__staticRouterHydrationData", "__staticRouterHydrationData__"];
-  const HYDRATION_INDEX_REFRESH_MS = 1000;
   const FRAME_WORK_BUDGET_MS = 8;
   const MUTED_IMAGE_STYLES = {
     filter: MUTED_IMAGE_FILTER,
@@ -155,16 +163,8 @@
 
   const MUTED_IMAGE_STYLE_ENTRIES = Object.entries(MUTED_IMAGE_STYLES);
 
-  // This cache avoids repeatedly scanning Ocado's page data on every small page update.
-  let hydrationProductIndex = {
-    roots: [],
-    productsByRetailerId: new Map(),
-    indexedAt: 0,
-  };
-  let hydrationIndexRefreshedInRun = false;
-
-  // Weak maps keep cosmetic state out of Ocado's DOM and release detached nodes.
-  const buttonStates = new WeakMap();
+  // Keep cosmetic state out of Ocado's DOM and release detached nodes.
+  const buttonLabels = new WeakMap();
   const imageStyleOverrides = new WeakMap();
 
   // Products Ocado officially tagged vegan.
@@ -5969,87 +5969,49 @@
     document.documentElement.append(style);
   }
 
-  function textOf(element) {
-    return (element.textContent || "").replace(/\s+/g, " ").trim();
-  }
-
-  function findProductCard(element) {
-    const card = element.closest(CARD_SELECTOR);
-
-    if (!card) {
-      return null;
+  function onButtonInteraction(event) {
+    const button = event.currentTarget;
+    const label = buttonLabels.get(button);
+    if (label) {
+      updateAddButton(button, label);
     }
-
-    return card.matches(".product-card-container") ? card : card.querySelector(".product-card-container") || card;
   }
 
-  function isAddButton(button) {
-    return button.matches(ADD_BUTTON_SELECTOR) && /^Add\b/i.test(button.getAttribute("aria-label") || "") && (Boolean(buttonStates.get(button)?.label) || button.classList.contains(MUTED_ADD_BUTTON_CLASS) || textOf(button) === "Add");
-  }
-
-  function updateAddButtonText(button, state) {
-    if (!state.label || !isAddButton(button)) {
+  function updateAddButton(button, label) {
+    const managed = buttonLabels.has(button) || button.classList.contains(MUTED_ADD_BUTTON_CLASS);
+    if (!label && !managed) {
       return;
     }
-    const label = button.matches(":hover, :focus-visible") ? ADD_ANYWAY_LABEL : state.label;
-    if (textOf(button) !== label) {
-      button.textContent = label;
-    }
-  }
 
-  function styleMutedAddButtons(card, label) {
-    for (const button of card.querySelectorAll(MANAGED_BUTTON_SELECTOR)) {
-      if (!isAddButton(button)) {
-        restoreAddButton(button);
-        continue;
-      }
-
-      let state = buttonStates.get(button);
-      if (!state) {
-        state = { label: "" };
-        buttonStates.set(button, state);
-        for (const event of ["mouseenter", "mouseleave", "focus", "blur"]) {
-          button.addEventListener(event, () => updateAddButtonText(button, state));
+    // A clone may retain our class and text but have no WeakMap entry. A
+    // recycled "+" control can still have an aria-label starting with "Add".
+    const text = button.textContent.trim();
+    const ourText = managed && (text === NON_VEGAN_LABEL || text === UNKNOWN_VEGAN_LABEL || text === ADD_ANYWAY_LABEL);
+    const add = /^Add\b/i.test(button.getAttribute("aria-label") || "");
+    if (!label || !add || (text !== "Add" && !ourText) || !button.matches(ADD_BUTTON_SELECTOR)) {
+      if (managed) {
+        buttonLabels.delete(button);
+        button.classList.toggle(MUTED_ADD_BUTTON_CLASS, false);
+        if (add && ourText) {
+          button.textContent = "Add";
         }
       }
-      state.label = label;
-
-      // Keep Ocado's layout classes, original button and click handlers. Our
-      // CSS changes only its palette; quantity controls keep their native style.
-      if (!button.classList.contains(MUTED_ADD_BUTTON_CLASS)) {
-        button.classList.add(MUTED_ADD_BUTTON_CLASS);
-      }
-      updateAddButtonText(button, state);
-    }
-  }
-
-  function restoreAddButton(button) {
-    const state = buttonStates.get(button);
-    const marked = button.classList.contains(MUTED_ADD_BUTTON_CLASS);
-    if (!state?.label && !marked) {
       return;
     }
-    if (marked) {
-      button.classList.remove(MUTED_ADD_BUTTON_CLASS);
-    }
-    // Clones can retain our class/text without a WeakMap entry. Restore those
-    // too, while preserving a host-owned quantity control's current label.
-    if (/^Add\b/i.test(button.getAttribute("aria-label") || "") && [NON_VEGAN_LABEL, UNKNOWN_VEGAN_LABEL, ADD_ANYWAY_LABEL].includes(textOf(button))) {
-      button.textContent = "Add";
-    }
-    if (state) {
-      state.label = "";
-    }
-  }
 
-  function restoreAddButtonAppearance(card) {
-    for (const button of card.querySelectorAll(MANAGED_BUTTON_SELECTOR)) {
-      restoreAddButton(button);
+    // Share handlers across buttons. Keep Ocado's native button, layout
+    // classes, accessible name and click handlers intact.
+    if (!buttonLabels.has(button)) {
+      for (const event of ["mouseenter", "mouseleave", "focus", "blur"]) {
+        button.addEventListener(event, onButtonInteraction);
+      }
     }
-  }
-
-  function productImages(card) {
-    return card.querySelectorAll(PRODUCT_IMAGE_SELECTOR);
+    buttonLabels.set(button, label);
+    button.classList.toggle(MUTED_ADD_BUTTON_CLASS, true);
+    const next = button.matches(":hover, :focus-visible") ? ADD_ANYWAY_LABEL : label;
+    if (text !== next) {
+      button.textContent = next;
+    }
   }
 
   function restoreImageAttribute(image, name, value) {
@@ -6060,49 +6022,35 @@
     }
   }
 
-  function muteProductImages(card) {
-    for (const image of productImages(card)) {
-      if (!image.style.cssText.includes("!important")) {
-        imageStyleOverrides.delete(image);
+  function updateProductImage(image, muted) {
+    // Ordinary images are styled by CSS. Only conflicting inline !important
+    // declarations need an override. Restore just the values we still own.
+    let saved = imageStyleOverrides.get(image);
+    if (!saved && (!muted || !image.hasAttribute("style"))) {
+      return;
+    }
+
+    const override = muted && image.matches(PRODUCT_IMAGE_SELECTOR);
+    const style = image.style;
+    for (const [property, value] of MUTED_IMAGE_STYLE_ENTRIES) {
+      if (style.getPropertyPriority(property) !== "important") {
+        saved?.delete(property);
         continue;
       }
-      let overrides = imageStyleOverrides.get(image);
-      for (const [property, value] of MUTED_IMAGE_STYLE_ENTRIES) {
-        const currentValue = image.style.getPropertyValue(property);
-        const priority = image.style.getPropertyPriority(property);
-        if (currentValue === value && priority === "important") {
-          continue;
+      const current = style.getPropertyValue(property);
+      if (override && current !== value) {
+        if (!saved) {
+          saved = new Map();
+          imageStyleOverrides.set(image, saved);
         }
-
-        // A subsequent Ocado write supersedes any value we previously saved.
-        overrides?.delete(property);
-        if (priority !== "important") {
-          continue;
-        }
-
-        // The stylesheet handles ordinary inline styles and lazy images. Only
-        // inline !important declarations need a stronger inline override.
-        if (!overrides) {
-          overrides = new Map();
-          imageStyleOverrides.set(image, overrides);
-        }
-        overrides.set(property, currentValue);
-        image.style.setProperty(property, value, "important");
+        // A later Ocado write supersedes the original value.
+        saved.set(property, current);
+        style.setProperty(property, value, "important");
+      } else if (!override && current === value && saved?.has(property)) {
+        style.setProperty(property, saved.get(property), "important");
       }
     }
-  }
-
-  function restoreProductImages(card) {
-    for (const image of productImages(card)) {
-      const overrides = imageStyleOverrides.get(image);
-      if (!overrides) {
-        continue;
-      }
-      for (const [property, originalValue] of overrides) {
-        if (image.style.getPropertyValue(property) === MUTED_IMAGE_STYLES[property] && image.style.getPropertyPriority(property) === "important") {
-          image.style.setProperty(property, originalValue, "important");
-        }
-      }
+    if (!override || !saved?.size) {
       imageStyleOverrides.delete(image);
     }
   }
@@ -6142,316 +6090,239 @@
     }
   }
 
-  function productIdFromUrl(url) {
-    const match = String(url || "").match(/\/products\/(?:[^/?#]*[-/])?(\d+)(?:\/details)?(?:[/?#]|$)/);
-    return match ? match[1] : null;
+  function productPath(link) {
+    // HTML links expose a resolved path, SVG links have an animated href.
+    return link?.pathname || link?.getAttribute("href") || "";
   }
 
-  function productIdFromAttribute(value) {
-    const match = String(value || "").match(/(?:^|:)(\d+)(?:$|:)/);
-    return match ? match[1] : null;
-  }
-
-  function productIdForCard(card) {
-    // Ocado product cards expose the product ID inconsistently: sometimes in a
-    // data-test attribute, sometimes only in the product link URL.
-    for (const attributeName of ["data-test", "data-testid"]) {
-      const id = productIdFromAttribute(card.getAttribute(attributeName));
-
+  function productIdForCard(card, links) {
+    for (const attribute of ["data-test", "data-testid"]) {
+      const id = card.getAttribute(attribute)?.match(/(?:^|:)(\d+)(?:$|:)/)?.[1];
       if (id) {
         return id;
       }
     }
-
-    for (const link of card.querySelectorAll('a[href*="/products/"]')) {
-      const id = productIdFromUrl(link.href || link.getAttribute("href"));
-
+    for (const link of links) {
+      const id = productPath(link).match(/\/products\/(?:[^/?#]*[-/])?(\d+)(?:\/details)?(?:[/?#]|$)/)?.[1];
       if (id) {
         return id;
       }
     }
-
     return null;
   }
 
-  function isKnownVeganProductId(productId) {
-    // Embedded vegan-set lookup. The official set is also checked because Ocado
-    // does not render its vegan badge consistently on product cards.
-    return productId ? OFFICIAL_VEGAN_PRODUCT_IDS.has(productId) || MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS.has(productId) || INGREDIENTS_VEGAN_PRODUCT_IDS.has(productId) : false;
-  }
-
-  function isKnownNonVeganProductId(productId) {
-    return productId ? KNOWN_NON_VEGAN_PRODUCT_IDS.has(productId) : false;
-  }
-
-  function hydrationRoots() {
-    // Ocado's React/Next hydration objects contain product attributes that may
-    // include "vegan" even when the icon is not visible in the grid.
-    return HYDRATION_ROOT_NAMES.map((name) => window[name]).filter((root) => root && typeof root === "object");
-  }
-
-  function hydrationRootsChanged(roots) {
-    if (roots.length !== hydrationProductIndex.roots.length) {
-      return true;
-    }
-
-    return roots.some((root, index) => root !== hydrationProductIndex.roots[index]);
+  function isVeganAttribute(value) {
+    return typeof value === "string" && value.trim().toLowerCase() === "vegan";
   }
 
   function productAttributesContainVegan(attributes) {
-    if (!Array.isArray(attributes)) {
-      return false;
-    }
-    return attributes.some((attribute) => {
-      if (!attribute || typeof attribute !== "object") {
-        return false;
-      }
-      const icon = String(attribute.icon || attribute.file || "")
-        .trim()
-        .toLowerCase();
-      const label = String(attribute.label || "")
-        .trim()
-        .toLowerCase();
-
-      return icon === "vegan" || label === "vegan";
-    });
+    return Array.isArray(attributes) && attributes.some((a) => isVeganAttribute(a?.icon || a?.file) || isVeganAttribute(a?.label));
   }
 
   function indexHydrationProducts(roots) {
-    // The hydration shape changes over time, so walk it generically and index
-    // every object that looks like a product by retailerProductId.
+    const products = new Map();
+    // Process the initial page state before the secondary query caches.
+    const stack = roots.slice().reverse();
     const seen = new WeakSet();
-    const productsByRetailerId = new Map();
-    const stack = roots.slice();
+    const catalogue = window.__INITIAL_STATE__?.data;
+    const entities = catalogue?.products?.productEntities;
+    if (entities && typeof entities === "object") {
+      // Use the catalogue's full records. Search campaigns can repeat these
+      // IDs without product attributes. Skip the rest of this catalogue tree.
+      for (const product of Object.values(entities)) {
+        if (product?.retailerProductId) {
+          products.set(String(product.retailerProductId), product);
+        }
+      }
+      if (products.size) {
+        seen.add(catalogue);
+      }
+    }
 
+    // Other page layouts and query caches may nest products differently.
     while (stack.length) {
       const value = stack.pop();
-
       if (!value || typeof value !== "object" || seen.has(value)) {
         continue;
       }
-
       seen.add(value);
-
       if (value.retailerProductId) {
-        // Retain the live product object so in-place hydration updates remain
-        // visible without rebuilding the full index.
-        productsByRetailerId.set(String(value.retailerProductId), value);
+        const id = String(value.retailerProductId);
+        if (!products.has(id)) {
+          products.set(id, value);
+        }
+        continue;
       }
-
-      for (const child of Object.values(value)) {
+      for (const key of Object.keys(value)) {
+        const child = value[key];
         if (child && typeof child === "object") {
           stack.push(child);
         }
       }
     }
-
-    return productsByRetailerId;
-  }
-
-  function hydrationProductsByRetailerId(forceRefresh = false) {
-    const roots = hydrationRoots();
-    const now = Date.now();
-    const shouldRefresh = forceRefresh || hydrationRootsChanged(roots) || now - hydrationProductIndex.indexedAt > HYDRATION_INDEX_REFRESH_MS;
-
-    if (shouldRefresh) {
-      hydrationProductIndex = {
-        roots,
-        productsByRetailerId: indexHydrationProducts(roots),
-        indexedAt: now,
-      };
-    }
-
-    return hydrationProductIndex.productsByRetailerId;
+    return products;
   }
 
   function hydrationProductHasVeganAttribute(productId) {
-    // Product grids may hide the vegan icon when too many badges exist, but the
-    // hidden page data can still contain Ocado's full vegan attribute.
     if (!productId) {
       return false;
     }
-
-    const previousProductsByRetailerId = hydrationProductIndex.productsByRetailerId;
-    const productsByRetailerId = hydrationProductsByRetailerId();
-    const indexWasRefreshed = productsByRetailerId !== previousProductsByRetailerId;
-
-    if (indexWasRefreshed) {
-      hydrationIndexRefreshedInRun = true;
-    }
-
-    let product = productsByRetailerId.get(productId);
-
-    if (!product && !hydrationIndexRefreshedInRun) {
-      /*
-       * Ocado sometimes mutates its hydration object in place. Do at most one
-       * re-index per run: enough to catch newly loaded products without
-       * walking the full hydration tree repeatedly for missing products.
-       */
-      hydrationIndexRefreshedInRun = true;
-      product = hydrationProductsByRetailerId(true).get(productId);
-    }
-
-    if (!product) {
-      return false;
-    }
-
-    return productAttributesContainVegan(product.attributes) || productAttributesContainVegan(product.iconAttributes);
+    // Build lazily, at most once per batch of host edits. A new batch can
+    // replace or delete records even when the root objects stay the same.
+    hydrationProducts ??= indexHydrationProducts(observedHydrationRoots);
+    const product = hydrationProducts.get(productId);
+    return product && (productAttributesContainVegan(product.attributes) || productAttributesContainVegan(product.iconAttributes));
   }
 
-  function productNameForCard(card) {
-    const nameSelectors = [
-      '[data-test="fop-title"]',
-      '[data-testid="fop-title"]',
-      '[data-test="product-title"]',
-      '[data-testid="product-title"]',
-      'a[data-test="fop-product-link"]',
-      'a[data-testid="fop-product-link"]',
-      'a[href*="/products/"]',
-    ];
-
-    for (const selector of nameSelectors) {
-      const element = card.querySelector(selector);
-      const name = textOf(element || {});
-
+  function productNameOrSlugSaysVegan(card, link) {
+    const slug = productPath(link).match(/\/products\/([^/?#]+)/)?.[1] || "";
+    if (/\bvegan\b/i.test(slug.replace(/[-_]+/g, " "))) {
+      return true;
+    }
+    // Use the first nonempty title in priority order. A link further down
+    // the card may include unrelated promotional copy.
+    for (const selector of TITLE_SELECTORS) {
+      const name = card.querySelector(selector)?.textContent.trim();
       if (name) {
-        return name;
+        return /\bvegan\b/i.test(name);
       }
     }
-
-    return "";
-  }
-
-  function productUrlSlugForCard(card) {
-    const link = card.querySelector('a[href*="/products/"]');
-    const href = link ? link.href || link.getAttribute("href") : "";
-    const match = String(href || "").match(/\/products\/([^/?#]+)/);
-    return match ? match[1].replace(/[-_]+/g, " ") : "";
-  }
-
-  function productNameOrSlugSaysVegan(card) {
-    // Cheap fallback for products whose rendered name or URL slug is explicit,
-    // e.g. "vegan mozzarella". This deliberately requires the standalone word.
-    return /\bvegan\b/i.test(`${productNameForCard(card)} ${productUrlSlugForCard(card)}`);
+    return /\bvegan\b/i.test(link?.textContent || "");
   }
 
   function hasOfficialVeganTag(card) {
-    // Prefer Ocado's own metadata/icon when it is present in the card DOM.
-    if (card.querySelector(['[data-test="product-card-lifestyle-vegan"]', '[data-testid="product-card-lifestyle-vegan"]', "svg#vegan", 'svg[data-icon="icon__vegan"]'].join(","))) {
+    if (card.querySelector(VEGAN_TAG_SELECTOR)) {
       return true;
     }
-
-    return Array.from(card.querySelectorAll("use")).some((use) => {
+    for (const use of card.querySelectorAll("use")) {
       const href = use.getAttribute("href") || use.getAttribute("xlink:href") || "";
-      return href.endsWith("#vegan");
-    });
+      if (href.endsWith("#vegan")) {
+        return true;
+      }
+    }
+    return false;
   }
 
-  function veganStatusForCard(card) {
-    const productId = productIdForCard(card);
-
-    // These source-reviewed safeguards apply to every positive route, including
-    // live tags, hydration metadata, names and stale embedded positive entries.
-    if (isKnownNonVeganProductId(productId)) {
-      return "nonvegan";
+  function labelForCard(card, links) {
+    const id = productIdForCard(card, links);
+    // Reviewed exclusions take precedence over every positive route.
+    if (KNOWN_NON_VEGAN_PRODUCT_IDS.has(id)) {
+      return NON_VEGAN_LABEL;
     }
-    if (BLOCKED_UNKNOWN_PRODUCT_IDS.has(productId)) {
-      return "unknown";
+    if (BLOCKED_UNKNOWN_PRODUCT_IDS.has(id)) {
+      return UNKNOWN_VEGAN_LABEL;
     }
-    if (isKnownVeganProductId(productId) || hasOfficialVeganTag(card) || productNameOrSlugSaysVegan(card) || hydrationProductHasVeganAttribute(productId)) {
-      return "vegan";
+    if (
+      OFFICIAL_VEGAN_PRODUCT_IDS.has(id) ||
+      MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS.has(id) ||
+      INGREDIENTS_VEGAN_PRODUCT_IDS.has(id) ||
+      hasOfficialVeganTag(card) ||
+      productNameOrSlugSaysVegan(card, links[0]) ||
+      hydrationProductHasVeganAttribute(id)
+    ) {
+      return null;
     }
-
-    return "unknown";
+    return UNKNOWN_VEGAN_LABEL;
   }
 
   function processCard(card) {
-    const status = veganStatusForCard(card);
-
-    // Vegan products are left exactly as Ocado rendered them.
-    if (status === "vegan") {
-      if (card.classList.contains(MUTED_CARD_CLASS)) {
-        card.classList.remove(MUTED_CARD_CLASS);
-      }
-      restoreAddButtonAppearance(card);
-      restoreProductImages(card);
+    const links = card.querySelectorAll(PRODUCT_LINK_SELECTOR);
+    const targets = card.querySelectorAll("button, img");
+    // Ocado virtualises long lists. Empty placeholders have no product to
+    // classify, and filling them will queue the card again.
+    if (!links.length && !targets.length && !card.textContent.trim()) {
+      card.classList.toggle(MUTED_CARD_CLASS, false);
       return;
     }
 
-    // Known non-vegan and unknown products are still usable, but visually muted.
-    const label = status === "nonvegan" ? NON_VEGAN_LABEL : UNKNOWN_VEGAN_LABEL;
-    if (!card.classList.contains(MUTED_CARD_CLASS)) {
-      card.classList.add(MUTED_CARD_CLASS);
+    const label = labelForCard(card, links);
+    const muted = label !== null;
+    card.classList.toggle(MUTED_CARD_CLASS, muted);
+    for (const element of targets) {
+      if (element.localName === "button") {
+        updateAddButton(element, label);
+      } else {
+        updateProductImage(element, muted);
+      }
     }
-    muteProductImages(card);
-    styleMutedAddButtons(card, label);
-  }
-
-  function productCards(root = document) {
-    // Normalise wrappers and their inner cards to one processing target.
-    const cards = new Set();
-    if (root.nodeType === Node.ELEMENT_NODE && root.matches(CARD_SELECTOR)) {
-      cards.add(findProductCard(root));
-    }
-    for (const element of root.querySelectorAll(CARD_SELECTOR)) {
-      cards.add(findProductCard(element));
-    }
-    return cards;
   }
 
   let scheduled = false;
   let observer;
-  let needsFullScan = true;
-  let observedHydrationRoots = hydrationRoots();
+  let observedHydrationRoots;
+  let hydrationProducts;
   const pendingCards = new Set();
-  const relevantAttributes = new Set(["alt", "class", "data-test", "data-testid", "href", "src", "srcset", "sizes", "style", "id", "data-icon", "aria-label"]);
+  const relevantAttributes = new Set(["alt", "class", "data-test", "data-testid", "href", "xlink:href", "src", "srcset", "sizes", "style", "id", "data-icon", "aria-label"]);
 
-  function collectAddedCards(element) {
-    if (element.nodeType !== Node.ELEMENT_NODE) {
+  function hydrationRootsChanged() {
+    return !observedHydrationRoots || HYDRATION_ROOT_NAMES.some((name, i) => window[name] !== observedHydrationRoots[i]);
+  }
+
+  function queueCard(card) {
+    if (!card.classList.contains("product-card-container")) {
+      const inner = card.querySelector(".product-card-container");
+      if (inner) {
+        // A previously standalone wrapper must stop muting its new child.
+        card.classList.toggle(MUTED_CARD_CLASS, false);
+        pendingCards.delete(card);
+        card = inner;
+      }
+    }
+    pendingCards.add(card);
+  }
+
+  function collectCards(root) {
+    if (root !== document && root.matches(CARD_SELECTOR)) {
+      queueCard(root);
+    }
+    for (const card of root.querySelectorAll(CARD_SELECTOR)) {
+      queueCard(card);
+    }
+  }
+
+  function queueMutation(record) {
+    if (record.type === "attributes" && !relevantAttributes.has(record.attributeName)) {
       return;
     }
-    for (const card of productCards(element)) {
-      pendingCards.add(card);
+    const element = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+    const card = element?.closest(CARD_SELECTOR);
+    if (card) {
+      queueCard(card);
+    }
+    if (record.type === "childList") {
+      for (const node of record.addedNodes) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          collectCards(node);
+        }
+      }
     }
   }
 
   function queueMutations(records) {
-    const roots = hydrationRoots();
-    if (roots.length !== observedHydrationRoots.length || roots.some((root, index) => root !== observedHydrationRoots[index])) {
-      observedHydrationRoots = roots;
-      needsFullScan = true;
+    if (hydrationRootsChanged()) {
+      observedHydrationRoots = null;
+    } else {
+      records.forEach(queueMutation);
     }
-    for (const record of records) {
-      if (record.type === "attributes" && !relevantAttributes.has(record.attributeName)) {
-        continue;
-      }
-      const element = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
-      const card = element && findProductCard(element);
-      if (card) {
-        pendingCards.add(card);
-      }
-      for (const added of record.addedNodes) {
-        collectAddedCards(added);
-      }
-    }
-    if (needsFullScan || pendingCards.size || !document.getElementById(STYLE_ID)) {
-      hydrationIndexRefreshedInRun = false;
+    if (!observedHydrationRoots || pendingCards.size || !document.getElementById(STYLE_ID)) {
+      hydrationProducts = null;
       scheduleRun();
     }
   }
 
   function run() {
     scheduled = false;
+    const startedAt = performance.now();
     addStyles();
 
-    if (needsFullScan) {
-      needsFullScan = false;
-      for (const card of productCards()) {
-        pendingCards.add(card);
-      }
+    // Ocado can replace the page state between observation and this frame.
+    if (hydrationRootsChanged()) {
+      observedHydrationRoots = HYDRATION_ROOT_NAMES.map((name) => window[name]);
+      hydrationProducts = null;
+      pendingCards.clear();
+      collectCards(document);
     }
 
-    const startedAt = performance.now();
     try {
       for (const card of pendingCards) {
         pendingCards.delete(card);

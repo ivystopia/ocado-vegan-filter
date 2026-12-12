@@ -18,6 +18,9 @@ import published_baseline as policy
 import update_userscript_allowlists as exporter
 
 VERSION = "1.9.0"
+# Only this browser-tested build may supply a new runtime. The catalogue-only
+# candidate is still reconstructed from the published 1.8.0 script verbatim.
+TESTED_SCRIPT_SHA = "5d02700dfa14586c3d38849d8da9207c59a381a37f8e5ae97d1c87a791305cba"
 GROUPS = {
     ("vegan", "tagged", 0): "OFFICIAL_VEGAN_PRODUCT_IDS",
     ("vegan", "manufacturer", 0): "MANUFACTURER_OR_NAME_VEGAN_PRODUCT_IDS",
@@ -29,10 +32,27 @@ GROUPS = {
 }
 
 
+def with_tested_runtime(original, script):
+    """Keep the published metadata, counts and ordered ID blocks as the export inputs."""
+    if hashlib.sha256(script.encode()).hexdigest() != TESTED_SCRIPT_SHA:
+        return original
+
+    def parts(source):
+        code = source.index("(function () {")
+        ids = source.index("  // Products Ocado officially tagged vegan.", code)
+        tail = source.index("  function addStyles()", ids)
+        return source[:code], source[code:ids], source[ids:tail], source[tail:]
+
+    header, _, ids, _ = parts(original)
+    _, setup, _, runtime = parts(script)
+    return header + setup + ids + runtime
+
+
 def check_script(original, script, expected):
     if hashlib.sha256(original.encode()).hexdigest() != prep.SCRIPT_SHA:
         raise ValueError("Incorrect starting script")
-    if script != exporter.regenerate(original, expected, VERSION):
+    template = with_tested_runtime(original, script)
+    if script != exporter.regenerate(template, expected, VERSION):
         raise ValueError("Script differs from the exact reviewed upgrade")
     if re.findall(r"^// @version\s+(\S+)$", script, re.M) != [VERSION]:
         raise ValueError("Version metadata mismatch")
@@ -48,7 +68,7 @@ def check_script(original, script, expected):
         stats[group] = dict(
             before=len(before), after=len(current), added=len(current - before), removed=len(before - current)
         )
-    return stats
+    return stats, template == original
 
 
 def read_json(path):
@@ -201,7 +221,7 @@ def verify(audit, userscript):
         raise ValueError("Missing or mismatched additional review")
     original = subprocess.check_output(["git", "show", prep.RELEASE + ":ocado-vegan-filter.user.js"], cwd=prep.ROOT)
     script = userscript.read_bytes()
-    groups = check_script(original.decode(), script.decode(), expected)
+    groups, runtime_unchanged = check_script(original.decode(), script.decode(), expected)
     return dict(
         version=VERSION,
         script_sha256=hashlib.sha256(script).hexdigest(),
@@ -212,7 +232,7 @@ def verify(audit, userscript):
         additional_manufacturer_readings_for=len(supplement),
         holds=len(holds),
         exact_regeneration=True,
-        runtime_unchanged=True,
+        runtime_unchanged=runtime_unchanged,
     )
 
 

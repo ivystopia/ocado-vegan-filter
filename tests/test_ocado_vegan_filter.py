@@ -836,6 +836,153 @@ def additional_vegan_search_smoke_test() -> None:
 
 
 class UserscriptTests(unittest.TestCase):
+    def open_grid(self, html):
+        driver = headless_browser()
+        self.addCleanup(driver.quit)
+        page = "<!doctype html><style>body{padding-top:100px}</style>" + html
+        driver.get("data:text/html;base64," + base64.b64encode(page.encode()).decode())
+        driver.execute_script(userscript())
+        self.update_grid(driver)
+        return driver
+
+    def update_grid(self, driver, changes=""):
+        # Let the observer receive the host write, then wait for the small
+        # fixture's scheduled work before checking both changes and no-ops.
+        driver.execute_async_script(changes + """
+          const done = arguments[0];
+          requestAnimationFrame(() => requestAnimationFrame(() => done()));
+        """)
+
+    def test_virtual_grid_skips_placeholders_and_releases_old_wrappers(self):
+        driver = self.open_grid("""
+          <div data-test="fop-wrapper:first" id="outer">
+            <a href="https://www.ocado.com/products/17959011"><img></a>
+            <button data-test="counter-button" aria-label="Add item">Add</button>
+          </div>
+          <div class="product-card-container" id="shell"><div class="image-container"></div></div>
+        """)
+        self.assertEqual(driver.find_element(By.TAG_NAME, "button").text, "Not vegan")
+        with self.subTest("empty shell"):
+            self.assertEqual(driver.find_element(By.ID, "shell").get_attribute("class"), "product-card-container")
+        self.update_grid(driver, """
+          const outer = document.querySelector('#outer');
+          const inner = document.createElement('article');
+          inner.className = 'product-card-container';
+          inner.append(...outer.childNodes);
+          inner.querySelector('a').href = 'https://www.ocado.com/products/511102011';
+          outer.append(inner);
+          document.querySelector('#shell').innerHTML = '<img alt="Loading"><button data-testid="counter-button" aria-label="Add item">Add</button>';
+        """)
+        self.assertEqual(driver.find_element(By.CSS_SELECTOR, "#outer button").text, "Add")
+        self.assertEqual(driver.find_element(By.CSS_SELECTOR, "#outer img").value_of_css_property("opacity"), "1")
+        self.assertEqual(driver.find_element(By.CSS_SELECTOR, "#shell button").text, "Unknown vegan")
+        self.update_grid(driver, """
+          document.querySelector('#shell').setAttribute('data-testid', 'fop-wrapper:17959011');
+          document.querySelector('#outer article').remove();
+        """)
+        self.assertEqual(driver.find_element(By.CSS_SELECTOR, "#shell button").text, "Not vegan")
+
+    def test_add_one_more_counter_retains_host_content_and_action(self):
+        driver = self.open_grid("""
+          <article class="product-card-container">
+            <a href="https://www.ocado.com/products/17959011">Item</a>
+            <button class="native" data-test="counter-button" aria-label="Add item">Add</button>
+          </article>
+        """)
+        button = driver.find_element(By.TAG_NAME, "button")
+        self.assertEqual(button.text, "Not vegan")
+        self.update_grid(driver, """
+          const button = document.querySelector('button');
+          button.innerHTML = '<span>+</span>';
+          window.increments = 0;
+          button.firstChild.addEventListener('click', () => window.increments++);
+          button.setAttribute('aria-label', 'Add one more to trolley');
+          button.dispatchEvent(new MouseEvent('mouseenter'));
+        """)
+        self.assertEqual((button.text, button.get_attribute("class")), ("+", "native"))
+        button.find_element(By.TAG_NAME, "span").click()
+        self.assertEqual(driver.execute_script("return window.increments"), 1)
+        self.update_grid(driver, """
+          const button = document.querySelector('button');
+          button.textContent = 'Add';
+          button.setAttribute('aria-label', 'Add item');
+        """)
+        self.assertEqual(button.text, "Add anyway")
+        ActionChains(driver).move_to_element(driver.find_element(By.TAG_NAME, "a")).perform()
+        self.assertEqual(button.text, "Not vegan")
+
+    def test_hydration_reads_replaced_and_removed_entities_in_the_same_grid(self):
+        driver = self.open_grid("""
+          <script>
+            window.product = {retailerProductId: '999880011', attributes: [{icon: 'vegan'}]};
+            window.entities = {first: product};
+            window.__INITIAL_STATE__ = {data: {products: {productEntities: entities}}};
+          </script>
+          <article class="product-card-container">
+            <a href="https://www.ocado.com/products/999880011">Item</a>
+            <button data-test="counter-button" aria-label="Add item">Add</button>
+          </article>
+        """)
+        button = driver.find_element(By.TAG_NAME, "button")
+        self.assertEqual(button.text, "Add")
+        for change, label in [
+            ("entities.first = {...product, attributes: []}", "Unknown vegan"),
+            ("entities.first.iconAttributes = [{file:'vegan'}]", "Add"),
+            ("delete entities.first", "Unknown vegan"),
+            ("entities.newKey = product", "Add"),
+            ("window.__INITIAL_STATE__.data.products.productEntities = {}", "Unknown vegan"),
+            ("window.__QUERY_INITIAL_STATE__ = {nested:[product]}", "Add"),
+            ("window.__QUERY_INITIAL_STATE__.nested.length = 0", "Unknown vegan"),
+            ("window.__QUERY_INITIAL_STATE__.nested.push(product)", "Add"),
+        ]:
+            with self.subTest(change=change):
+                self.update_grid(driver, change + "; document.querySelector('article').classList.toggle('changed');")
+                self.assertEqual(button.text, label)
+
+    def test_hydration_prefers_products_to_campaigns_and_sees_late_root_changes(self):
+        driver = self.open_grid("""
+          <script>
+            const featured = {retailerProductId: 999880011, attributes: [{label: ' Vegan '}],
+              featuredProductCampaign: {retailerProductId: 999880011}};
+            const other = {retailerProductId: 999880012, iconAttributes: [{file: 'vegan'}]};
+            window.__INITIAL_STATE__ = {data: {products: {productEntities: {featured}}}, shelf: [other]};
+            window.__INITIAL_STATE__.shelf.push(window.__INITIAL_STATE__);
+          </script>
+          <article class="product-card-container">
+            <a href="/products/999880011">Featured</a><button data-test="counter-button" aria-label="Add featured">Add</button>
+          </article>
+          <article class="product-card-container">
+            <a href="/products/999880012">Other</a><button data-test="counter-button" aria-label="Add other">Add</button>
+          </article>
+        """)
+        buttons = driver.find_elements(By.TAG_NAME, "button")
+        self.assertEqual([b.text for b in buttons], ["Add", "Add"])
+        self.update_grid(driver, """
+          document.querySelector('article').classList.add('updated');
+          Promise.resolve().then(() => { window.__INITIAL_STATE__ = {}; });
+        """)
+        self.assertEqual([b.text for b in buttons], ["Unknown vegan", "Unknown vegan"])
+
+    def test_svg_product_links_and_dynamic_literal_xlink_badges(self):
+        driver = self.open_grid("""
+          <article class="product-card-container">
+            <svg><a href="/products/17959011"></a></svg>
+            <span data-test="fop-title">Vegan item</span>
+            <button data-test="counter-button" aria-label="Add first">Add</button>
+          </article>
+          <article class="product-card-container">
+            <svg><use></use></svg>
+            <a href="/products/999880012">Other</a>
+            <button data-test="counter-button" aria-label="Add second">Add</button>
+          </article>
+        """)
+        buttons = driver.find_elements(By.TAG_NAME, "button")
+        self.assertEqual([b.text for b in buttons], ["Not vegan", "Unknown vegan"])
+        self.update_grid(driver, "document.querySelector('use').setAttribute('xlink:href', '#vegan');")
+        self.assertEqual(buttons[1].text, "Add")
+        self.update_grid(driver, "document.querySelector('use').removeAttribute('xlink:href');")
+        self.assertEqual(buttons[1].text, "Unknown vegan")
+
     def test_safety_precedence_survives_hydration_stale_lists_and_card_reuse(self) -> None:
         html = '''<!doctype html><main>
           <article class="product-card-container" id="conflict">

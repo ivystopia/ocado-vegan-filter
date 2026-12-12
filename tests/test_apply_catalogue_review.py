@@ -490,6 +490,25 @@ class CandidateTests(unittest.TestCase):
         self.activate(True)
         self.assertNotIn("2", set().union(*self.export().values()))
 
+    def test_runtime_pin_cannot_change_reviewed_metadata_or_ordered_ids(self):
+        generator = prep.exporter
+        groups = {name: [] for name in (*generator.SET_QUERIES, "BLOCKED_UNKNOWN_PRODUCT_IDS")}
+        groups["INGREDIENTS_VEGAN_PRODUCT_IDS"] = ["11", "22"]
+        original = generator.regenerate(generator.DEFAULT_USERSCRIPT.read_text(), groups, prep.RELEASE)
+        updated = generator.regenerate(original, groups, verify.VERSION)
+        tested = updated.replace("function addStyles() {", "function addStyles() { /* tested */")
+        self.assertNotEqual(tested, updated)
+        with patch.object(prep, "SCRIPT_SHA", hashlib.sha256(original.encode()).hexdigest()):
+            with patch.object(verify, "TESTED_SCRIPT_SHA", hashlib.sha256(tested.encode()).hexdigest()):
+                self.assertFalse(verify.check_script(original, tested, groups)[1])
+                with self.assertRaisesRegex(ValueError, "exact reviewed upgrade"):
+                    verify.check_script(original, tested + "void 0;\n", groups)
+            for edit in (tested.replace("11 22", "22 11"), tested.replace("@grant", "@changed")):
+                self.assertNotEqual(edit, tested)
+                with patch.object(verify, "TESTED_SCRIPT_SHA", hashlib.sha256(edit.encode()).hexdigest()):
+                    with self.assertRaisesRegex(ValueError, "exact reviewed upgrade"):
+                        verify.check_script(original, edit, groups)
+
     def test_portable_check_reconstructs_without_local_databases_and_rejects_runtime_edits(self):
         self.add_website_review()
         self.add_website_review(chicken=True)
@@ -507,6 +526,7 @@ class CandidateTests(unittest.TestCase):
             patch.object(prep.subprocess, "check_output", return_value=original.encode()),
         ):
             stats = verify.verify(self.output, script)
+            self.assertTrue(stats["runtime_unchanged"])
             self.assertEqual(stats["reviewed"], 2)
             self.assertEqual(stats["additional_manufacturer_readings_for"], 2)
             self.assertEqual(stats["current"], {"vegan": 2, "nonvegan": 1})
