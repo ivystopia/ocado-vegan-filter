@@ -897,7 +897,13 @@ class UserscriptTests(unittest.TestCase):
         self.assertEqual(driver.execute_script("return window.addClicks"), 2)
 
     def test_safety_evidence_precedes_live_vegan_tags(self) -> None:
-        cases = [("17959011", "Not vegan"), ("527870011", "Not vegan"), ("563256011", "Unknown vegan")]
+        cases = [
+            ("17959011", "Not vegan"),
+            ("527870011", "Not vegan"),
+            ("563256011", "Unknown vegan"),
+            ("11260011", "Not vegan"),     # Canderel now lists lactose from milk.
+            ("512221011", "Unknown vegan"),  # Chianti with conflicting stock information.
+        ]
         html = '<!doctype html><main>' + ''.join(
             f'''<article class="product-card-container" id="p{pid}">
               <a href="https://www.ocado.com/products/vegan-sample/{pid}" onclick="window.linkClicks++;return false">Vegan sample<img></a>
@@ -917,8 +923,38 @@ class UserscriptTests(unittest.TestCase):
                 self.assertTrue(button.is_enabled())
                 driver.execute_script("arguments[0].click()", button)
                 driver.find_element(By.CSS_SELECTOR, f"#p{pid} a").click()
-        self.assertEqual(driver.execute_script("return window.addClicks"), 3)
-        self.assertEqual(driver.execute_script("return window.linkClicks"), 3)
+        self.assertEqual(driver.execute_script("return window.addClicks"), len(cases))
+        self.assertEqual(driver.execute_script("return window.linkClicks"), len(cases))
+
+    def test_catalogue_refresh_labels_without_live_tags(self) -> None:
+        cases = [
+            ("313619011", "Kleenex Ultra Soft Cube Tissues", "Unknown vegan"),
+            ("709615011", "Who Gives A Crap Super Soft Gift Bamboo Tissues", "Add"),
+            ("247519011", "Nairn's Chocolate Biscuit Breaks", "Add"),
+            ("702174011", "Wild Nutrition Multi Strain Biotic", "Not vegan"),
+        ]
+        html = '<!doctype html><main>' + ''.join(
+            f'''<article class="product-card-container" id="p{pid}">
+              <a href="https://www.ocado.com/products/{pid}">{name}<img></a>
+              <button data-test="counter-button" aria-label="Add {name}" onclick="window.clicks.push('{pid}')">Add</button>
+            </article>''' for pid, name, _ in cases
+        ) + '</main><script>window.clicks=[];</script>'
+        with headless_browser() as driver:
+            driver.get("data:text/html;base64," + base64.b64encode(html.encode()).decode())
+            driver.execute_script(userscript())
+            WebDriverWait(driver, 5).until(
+                lambda d: d.find_element(By.CSS_SELECTOR, "#p313619011 button").text == "Unknown vegan"
+            )
+            for pid, name, expected in cases:
+                with self.subTest(product=name):
+                    card = driver.find_element(By.ID, "p" + pid)
+                    button = card.find_element(By.TAG_NAME, "button")
+                    self.assertEqual(button.text, expected)
+                    self.assertTrue(button.is_enabled())
+                    self.assertEqual(card.find_element(By.TAG_NAME, "a").get_attribute("href"),
+                                     f"https://www.ocado.com/products/{pid}")
+                    button.click()
+            self.assertEqual(driver.execute_script("return window.clicks"), [pid for pid, _, _ in cases])
 
     def test_cloned_muted_buttons_can_be_reclassified(self) -> None:
         html = """<!doctype html><main><article class="product-card-container">

@@ -1,10 +1,12 @@
 # Working in this repository
 
-Read [AGENTS.md](../AGENTS.md) first. The completed additive review preserves published 1.7.2 and adds 3,593 supported products after reviewing all 20,931 current Unknowns. See the [completion report](../audit/current-unknown-review/README.md) before resuming work; classification and export are finished. The [classifier design](vegan-classifier-design.md) describes the evidence policy; [maintenance](monthly-maintenance.md) describes future refreshes. Older reports and restored release-era tools are not current execution instructions.
+Read [AGENTS.md](../AGENTS.md) first. The [1.9.0 testing candidate](../audit/catalogue-1.9.0/README.md) starts from public 1.8.0. It uses a separate refreshed database for the new, unknown and changed products. The original database still contains the previous snapshot. The [earlier additive review](../audit/current-unknown-review/README.md) and its [classifier design](vegan-classifier-design.md) document the foundation of 1.8.0.
 
 ## Code map
 
-- `ocado-vegan-filter.user.js`: development version 1.8.0, with recorded nonvegan and reviewed conflict states ahead of every positive route. Unrelated shopping behaviour is preserved.
+- `ocado-vegan-filter.user.js` is the self-contained local 1.9.0 candidate. It retains the 1.8.0 runtime and shopping behaviour.
+- `tools/capture_ocado_catalogue.py` and `tools/prepare_catalogue_review.py` collect full details in temporary Chromium, compare the SQLite snapshots and freeze the review inputs.
+- `tools/apply_catalogue_review.py` checks the independent readings, exact evidence and preview before writing to the isolated database. `tools/verify_catalogue_candidate.py` reconstructs the script from the 1.8.0 Git tag and portable records.
 - `tools/review_current_unknowns.py`: frozen complete current-Unknown queue, fresh independent readings, per-product outcomes and guarded additive activation.
 - `tools/report_unknown_review.py`: read-only reconciliation of complete cohort coverage, independent reading provenance, attempts, token usage and tag/animal contradictions.
 - `tools/codex_evidence.py`: isolated included-plan model calls, admission guards and retained token usage.
@@ -17,7 +19,7 @@ Read [AGENTS.md](../AGENTS.md) first. The completed additive review preserves pu
 - `tools/sync_ocado_database.py`: release-era scraper; use only an isolated database for future refresh work.
 - `tools/classify_ocado_vegan.py`, `tools/research_ocado_manufacturers.py`: release-era bulk tools; not the active canonical writers. The classifier CLI rejects the protected database. Do not use the restored historical model default.
 - `tools/build_ocado_database.py`: historical importer, destructive to its target. Never use against the source-of-truth database for setup or inspection.
-- `tests/`: discoverable unittest tests, including real headless Firefox fixtures. The optional live test is separately gated.
+- `tests/` includes temporary browser fixtures. Set `OCADO_TEST_BROWSER=chromium` for Chromium. The optional live test is separately gated.
 
 ## Inspect without changing data
 
@@ -31,7 +33,9 @@ git log -5 --oneline
 
 Keep all-known/current counts separate. Existing detailed records and raw SQLite evidence are retained. Current decisions live in products; previous audit rows are history. A restored decision does not mean that its modern source fields were freshly reclassified. A membership refresh discovers new and removed products while retaining existing detailed records; it does not claim to detect recipe changes on every existing product.
 
-## Review and apply clear unknowns
+## Earlier additive reviews
+
+The following workflow applies to the previous database. The 1.9.0 candidate uses the [full refresh workflow](../audit/catalogue-1.9.0/README.md). The exporter selects the local candidate by its application receipt when the repository script is at 1.9.0.
 
 1. Select unknown candidates and inspect full relevant SQLite fields, flags and categories. Select by name/category only to find candidates, never as automatic proof. Retain exact source snapshots, quotations, scope and rationale in a JSON review file using the existing produce review as its schema example.
 2. Confirm that each accepted item is outside every published set, has unambiguous product identity/composition and no evidenced material concern. Do not confuse a selected batch with completion of the full current-Unknown queue. Record manufacturer precedence if applicable.
@@ -51,12 +55,13 @@ The initial restoration is one-time and refuses to overwrite subsequent reviews.
 ## Verification
 
 ```sh
-.venv/bin/python -m unittest discover -s tests
+OCADO_TEST_BROWSER=chromium .venv/bin/python -m unittest discover -s tests
 node --check ocado-vegan-filter.user.js
+.venv/bin/python tools/verify_catalogue_candidate.py
 .venv/bin/python tools/update_userscript_allowlists.py --dry-run
 ```
 
-The suite uses Selenium with temporary headless Firefox; `FIREFOX_BINARY` chooses the browser. `OCADO_LIVE_TESTS=1` enables live Ocado checks. Report skipped live checks. Injecting a script in temporary Firefox does not verify installed FireMonkey.
+The suite defaults to temporary headless Firefox if the browser variable is omitted. `OCADO_LIVE_TESTS=1` enables live Ocado checks. Report skipped live checks. Script injection in a temporary profile leaves the installed userscript manager untested. The export dry run needs the local reviewed database. The portable verifier runs without any local databases.
 
 Browser behaviour tests must preserve clickable native Add buttons and links, responsive images and host DOM changes. Reproduce a runtime bug before editing; measure performance changes with `tools/benchmark_ocado_userscript.py`. The 1.8.0 safety precedence change is deliberately narrow; no catalogue review or model benchmark is repeated for it.
 
